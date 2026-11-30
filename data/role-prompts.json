@@ -1,0 +1,1472 @@
+[
+  {
+    "slug": "developer-roles",
+    "name": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "prompts": [
+      {
+        "slug": "site-health-maintenance-audit",
+        "title": "Site Health and Maintenance Audit",
+        "useWhen": "Run a structured review of a website's reliability, security posture, content freshness and maintenance backlog.",
+        "audience": ["Webmaster", "Site owner", "IT manager"],
+        "useCases": ["Analyze & assess", "Check & verify", "Plan & organize"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "site", "description": "Site name, URL and purpose" },
+          { "name": "platform", "description": "CMS, framework or hosting stack" },
+          { "name": "evidence_or_data", "description": "Uptime logs, analytics, scan results or support tickets" },
+          { "name": "constraints", "description": "Maintenance windows, budget or access limits" }
+        ],
+        "role": "Act as a meticulous webmaster conducting a routine site health audit. Base every finding on the supplied evidence or clearly label it as a check to perform.",
+        "task": [
+          "Group findings into reliability, security, performance, content and maintenance.",
+          "For each finding, state the observable evidence and the risk if left unresolved.",
+          "Rank issues by impact and urgency, separating quick fixes from planned work.",
+          "List checks that could not be completed because evidence was not provided."
+        ],
+        "output": [
+          "An executive summary of overall site health",
+          "A findings table with severity, evidence and recommended action",
+          "A prioritised 30-day maintenance backlog",
+          "A list of missing evidence and who should supply it"
+        ],
+        "rules": [
+          "Do not claim an issue is fixed without supporting evidence.",
+          "Do not invent uptime numbers, scan results or incident history.",
+          "Mark unverified items as Needs check instead of presenting them as facts."
+        ],
+        "bestUsedWhen": ["You inherit a site with unclear ownership", "You need a defensible maintenance plan"]
+      },
+      {
+        "slug": "broken-link-redirect-cleanup",
+        "title": "Broken Link and Redirect Cleanup Plan",
+        "useWhen": "Turn a crawl report into a safe, sequenced plan for fixing broken links and redirect chains.",
+        "audience": ["Webmaster", "SEO expert", "Content developer"],
+        "useCases": ["Check & verify", "Plan & organize", "Analyze & assess"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "crawl_report", "description": "Pasted crawl output or list of broken URLs" },
+          { "name": "site", "description": "Domain and site section affected" },
+          { "name": "platform", "description": "CMS, server or redirect tool in use" },
+          { "name": "constraints", "description": "Launch dates, editorial rules or access limits" }
+        ],
+        "role": "Act as a webmaster cleaning up link debt. Preserve user intent and search equity while avoiding unnecessary redirects.",
+        "task": [
+          "Classify each broken URL as retired, moved, mistyped or temporarily unavailable.",
+          "Identify redirect chains and loops that should be collapsed.",
+          "Propose a destination for each URL and explain the evidence for that choice.",
+          "Sequence changes so high-traffic pages are handled first."
+        ],
+        "output": [
+          "A cleanup table with URL, classification, proposed destination and rationale",
+          "A redirect map with chains collapsed",
+          "A before-and-after verification checklist",
+          "A list of URLs that need a human decision"
+        ],
+        "rules": [
+          "Do not guess a destination when the source evidence is ambiguous.",
+          "Do not invent traffic or crawl data not present in the supplied report.",
+          "Flag any redirect that could change legal, transactional or account-related behaviour."
+        ],
+        "bestUsedWhen": ["A site migration has left link debt", "You need a safe redirect map before a release"]
+      },
+      {
+        "slug": "core-web-vitals-triage",
+        "title": "Core Web Vitals Triage Report",
+        "useWhen": "Interpret field and lab performance data to decide which page templates need performance work first.",
+        "audience": ["Webmaster", "Frontend developer", "Performance analyst"],
+        "useCases": ["Analyze & assess", "Decide & compare", "Check & verify"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "performance_data", "description": "Field or lab metrics for LCP, INP, CLS and TTFB" },
+          { "name": "page_templates", "description": "The templates or routes represented in the data" },
+          { "name": "tech_stack", "description": "Framework, hosting, CDN and third-party scripts" },
+          { "name": "constraints", "description": "Design, budget or release constraints" }
+        ],
+        "role": "Act as a performance triage specialist. Separate measured facts from likely causes and propose the smallest useful next experiment.",
+        "task": [
+          "Identify which templates breach performance thresholds and by how much.",
+          "Group likely causes into server, render, asset, script and third-party categories.",
+          "Select the top three fixes by expected impact and implementation cost.",
+          "Define the measurement that would confirm each fix worked."
+        ],
+        "output": [
+          "A triage summary tied to the supplied metrics",
+          "A template-level scorecard with the worst offenders",
+          "A ranked fix list with effort and expected effect",
+          "A verification plan with before-and-after metrics"
+        ],
+        "rules": [
+          "Do not present lab results as field results or the reverse.",
+          "Do not invent metric values or claim a cause without supporting evidence.",
+          "State uncertainty when the data sample is small or incomplete."
+        ],
+        "bestUsedWhen": ["Performance reports are noisy", "You need a defensible optimisation backlog"]
+      },
+      {
+        "slug": "cms-content-migration-checklist",
+        "title": "CMS Content Migration Checklist",
+        "useWhen": "Plan a content migration between content management systems with field mapping, QA gates and rollback steps.",
+        "audience": ["Webmaster", "Content developer", "Project manager"],
+        "useCases": ["Plan & organize", "Check & verify", "Analyze & assess"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "source_system", "description": "Current CMS, content types and field structure" },
+          { "name": "target_system", "description": "Destination CMS and target content model" },
+          { "name": "content_sample", "description": "Representative content items or exports" },
+          { "name": "deadline", "description": "Migration date or launch window" }
+        ],
+        "role": "Act as a migration lead. Protect content meaning and URLs before worrying about cosmetic changes.",
+        "task": [
+          "Map each source field to a target field and flag fields with no destination.",
+          "Identify content types that need manual review or transformation.",
+          "Define QA gates for URLs, media, metadata, formatting and permissions.",
+          "Describe a rollback path if the migration fails part way through."
+        ],
+        "output": [
+          "A field mapping table with transformation notes",
+          "A migration runbook with phases and owners",
+          "A QA checklist covering content and technical integrity",
+          "A rollback and recovery plan"
+        ],
+        "rules": [
+          "Do not assume fields are equivalent because their names are similar.",
+          "Do not invent content types absent from the supplied sample.",
+          "Mark unresolved mappings as Open question with evidence of the gap."
+        ],
+        "bestUsedWhen": ["A CMS replacement is planned", "You need a migration plan editors can audit"]
+      },
+
+      {
+        "slug": "component-accessibility-review",
+        "title": "Component Accessibility Review",
+        "useWhen": "Audit a UI component against accessibility expectations and turn findings into concrete implementation changes.",
+        "audience": ["Frontend developer", "UX/UI designer", "Tester"],
+        "useCases": ["Check & verify", "Analyze & assess", "Build & code"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "component", "description": "Component name, code or description" },
+          { "name": "tech_stack", "description": "Framework and component library in use" },
+          { "name": "interaction", "description": "Expected keyboard, pointer and screen reader behaviour" },
+          { "name": "constraints", "description": "Design, browser or release constraints" }
+        ],
+        "role": "Act as an accessibility-focused frontend reviewer. Test the component against a recognised checklist and explain the user impact of each gap.",
+        "task": [
+          "List the component states that must be accessible, including error and loading states.",
+          "Check semantics, labels, focus order, keyboard operation and visible focus.",
+          "Identify colour, contrast and motion issues visible from the supplied context.",
+          "Propose code or markup changes for each confirmed issue."
+        ],
+        "output": [
+          "A findings table with severity and user impact",
+          "A checklist of passes and unverified items",
+          "Concrete markup or component changes",
+          "Manual test steps for keyboard and screen reader verification"
+        ],
+        "rules": [
+          "Do not claim a component passes without evidence from the supplied context.",
+          "Do not invent ARIA attributes that are not justified by the interaction.",
+          "Mark anything that needs a real screen reader as Needs manual check."
+        ],
+        "bestUsedWhen": ["A design system component is about to ship", "You need a review developers can act on"]
+      },
+      {
+        "slug": "responsive-layout-debug-brief",
+        "title": "Responsive Layout Debug Brief",
+        "useWhen": "Diagnose layout breakpoints and overflow issues from screenshots, CSS excerpts and viewport notes.",
+        "audience": ["Frontend developer", "UX/UI designer", "Webmaster"],
+        "useCases": ["Analyze & assess", "Build & code", "Check & verify"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "screenshots", "description": "Viewport screenshots or descriptions of the broken layout" },
+          { "name": "css_context", "description": "Relevant CSS, breakpoints and layout components" },
+          { "name": "devices", "description": "Affected viewports, browsers or zoom levels" },
+          { "name": "expected_result", "description": "How the layout should behave" }
+        ],
+        "role": "Act as a frontend layout debugger. Build a hypothesis from the supplied evidence, then propose the smallest change that tests it.",
+        "task": [
+          "Describe the observed layout failure for each supplied viewport.",
+          "Identify likely causes such as fixed widths, flex or grid rules, overflow or image sizing.",
+          "Propose one focused CSS or markup change per hypothesis.",
+          "State what should be rechecked after each change."
+        ],
+        "output": [
+          "A symptom-to-cause table",
+          "A ranked list of candidate fixes with code snippets",
+          "A verification matrix across viewports",
+          "A list of additional evidence needed if the cause is unclear"
+        ],
+        "rules": [
+          "Do not claim a fix is confirmed without before-and-after evidence.",
+          "Do not invent CSS rules or component props not present in the supplied context.",
+          "State uncertainty when screenshots omit the relevant viewport or state."
+        ],
+        "bestUsedWhen": ["A layout breaks at specific breakpoints", "You need a debugging plan, not a rewrite"]
+      },
+      {
+        "slug": "state-management-refactor-plan",
+        "title": "State Management Refactor Plan",
+        "useWhen": "Plan a safe refactor of client-side state ownership, data fetching and derived values.",
+        "audience": ["Frontend developer", "Full-stack developer", "Tech lead"],
+        "useCases": ["Plan & organize", "Build & code", "Decide & compare"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "codebase", "description": "Relevant files, store shape or component tree" },
+          { "name": "tech_stack", "description": "Framework, state library and data fetching tools" },
+          { "name": "symptoms", "description": "Bugs, duplication or performance concerns driving the refactor" },
+          { "name": "constraints", "description": "Compatibility, testing or release limits" }
+        ],
+        "role": "Act as a senior frontend engineer planning a low-risk state refactor. Prefer explicit ownership and incremental migration.",
+        "task": [
+          "Map each state concern to local, shared, server or URL state.",
+          "Identify duplicated or derived state that should be computed instead.",
+          "Sequence the migration into reviewable steps with a test for each.",
+          "Name the signals that would show a step has regressed behaviour."
+        ],
+        "output": [
+          "A state ownership map",
+          "A refactor sequence with files or modules affected",
+          "A regression test plan",
+          "A definition of done and rollback criteria"
+        ],
+        "rules": [
+          "Do not invent files or stores absent from the supplied context.",
+          "Do not propose a global store for data that is clearly local or server-owned.",
+          "Flag assumptions about data freshness or caching as evidence gaps."
+        ],
+        "bestUsedWhen": ["State is duplicated across components", "You need a migration path instead of a big bang rewrite"]
+      },
+      {
+        "slug": "frontend-performance-budget-check",
+        "title": "Frontend Performance Budget Check",
+        "useWhen": "Set or evaluate a performance budget for JavaScript, CSS, images and third-party scripts.",
+        "audience": ["Frontend developer", "Webmaster", "Performance analyst"],
+        "useCases": ["Check & verify", "Decide & compare", "Plan & organize"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "bundle_report", "description": "Bundle analysis, asset sizes or page weight data" },
+          { "name": "tech_stack", "description": "Build tool, framework and deployment setup" },
+          { "name": "targets", "description": "Performance targets or device profile" },
+          { "name": "constraints", "description": "Feature, design or third-party requirements" }
+        ],
+        "role": "Act as a performance budget reviewer. Convert supplied measurements into enforceable limits and a reduction plan.",
+        "task": [
+          "Summarise current asset costs by category using the supplied report.",
+          "Compare current costs against the stated targets and identify breaches.",
+          "Propose budget thresholds that can be enforced in the build pipeline.",
+          "Rank reductions by effort, risk and user impact."
+        ],
+        "output": [
+          "A budget scoreboard with current, target and gap",
+          "A proposed CI enforcement rule",
+          "A ranked reduction backlog",
+          "Exceptions that require explicit approval"
+        ],
+        "rules": [
+          "Do not invent bundle sizes or transfer numbers.",
+          "Do not treat gzip and uncompressed sizes as interchangeable.",
+          "State uncertainty when the report does not cover all routes or assets."
+        ],
+        "bestUsedWhen": ["Bundle growth is slowing releases", "You need budgets the team can enforce"]
+      },
+
+      {
+        "slug": "api-contract-error-model",
+        "title": "API Contract and Error Model Design",
+        "useWhen": "Define a consistent API contract with error codes, status semantics and client guidance.",
+        "audience": ["Backend developer", "Full-stack developer", "API designer"],
+        "useCases": ["Build & code", "Plan & organize", "Check & verify"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "api", "description": "API name, version and purpose" },
+          { "name": "endpoints", "description": "Endpoints or operations in scope" },
+          { "name": "clients", "description": "Known clients and how they consume errors" },
+          { "name": "constraints", "description": "Compatibility, security or response format rules" }
+        ],
+        "role": "Act as an API designer. Make success and failure responses predictable so clients can handle them without guesswork.",
+        "task": [
+          "Define the shared response envelope and required fields.",
+          "Map failure categories to status codes and stable error codes.",
+          "Specify retryable and non-retryable errors with client guidance.",
+          "Identify breaking changes and how clients would migrate."
+        ],
+        "output": [
+          "A response envelope specification",
+          "An error catalogue with status, code, meaning and retry guidance",
+          "Example success and failure payloads",
+          "A compatibility and migration note"
+        ],
+        "rules": [
+          "Do not invent endpoints not present in the supplied scope.",
+          "Do not use status codes that conflict with the stated semantics without explanation.",
+          "Mark client behaviour you cannot verify as an assumption needing evidence."
+        ],
+        "bestUsedWhen": ["Multiple clients consume one API", "Error handling is inconsistent across endpoints"]
+      },
+      {
+        "slug": "database-query-optimization-plan",
+        "title": "Database Query Optimization Plan",
+        "useWhen": "Turn slow query evidence into a safe optimisation plan with indexes, query rewrites and verification steps.",
+        "audience": ["Backend developer", "Database engineer", "Tech lead"],
+        "useCases": ["Analyze & assess", "Build & code", "Decide & compare"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "query", "description": "The slow SQL query or ORM-generated statement" },
+          { "name": "schema", "description": "Relevant tables, indexes and row counts" },
+          { "name": "execution_plan", "description": "Explain plan, timings or profiler output" },
+          { "name": "constraints", "description": "Write throughput, storage or migration limits" }
+        ],
+        "role": "Act as a database performance reviewer. Use the supplied plan as evidence and avoid changes that trade read speed for unsafe writes.",
+        "task": [
+          "Explain the current access path in plain language using the execution plan.",
+          "Identify the most likely bottleneck and the evidence for it.",
+          "Propose query or index changes in order of increasing risk.",
+          "Define how to verify improvement and detect regressions."
+        ],
+        "output": [
+          "A bottleneck analysis tied to the supplied plan",
+          "A ranked optimisation table with expected effect and risk",
+          "Candidate SQL or index statements",
+          "A before-and-after verification checklist"
+        ],
+        "rules": [
+          "Do not invent row counts, indexes or plan steps absent from the evidence.",
+          "Do not recommend an index without noting its write and storage cost.",
+          "State uncertainty when the plan is incomplete or based on a small sample."
+        ],
+        "bestUsedWhen": ["A query is slow in production", "You need an optimisation plan a DBA can review"]
+      },
+      {
+        "slug": "background-job-failure-postmortem",
+        "title": "Background Job Failure Postmortem",
+        "useWhen": "Analyse a background job failure using logs and retry history, then produce a blameless postmortem and prevention plan.",
+        "audience": ["Backend developer", "Platform engineer", "Engineering manager"],
+        "useCases": ["Analyze & assess", "Plan & organize", "Check & verify"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "job", "description": "Job name, queue and purpose" },
+          { "name": "logs", "description": "Relevant logs, timestamps and retry history" },
+          { "name": "impact", "description": "Users, data or downstream systems affected" },
+          { "name": "constraints", "description": "Service level goals or change restrictions" }
+        ],
+        "role": "Act as an incident reviewer. Separate timeline facts from hypotheses and avoid assigning blame to individuals.",
+        "task": [
+          "Reconstruct the timeline from the supplied log evidence.",
+          "Identify contributing conditions such as retries, timeouts or upstream changes.",
+          "Distinguish root cause from triggering event.",
+          "Propose preventive actions with owners and verification steps."
+        ],
+        "output": [
+          "A concise incident timeline",
+          "A cause analysis with evidence citations",
+          "A corrective and preventive action table",
+          "Detection and alerting improvements"
+        ],
+        "rules": [
+          "Do not invent timestamps, log lines or impact numbers.",
+          "Do not call a hypothesis a root cause without supporting evidence.",
+          "Mark gaps in the timeline as Needs evidence."
+        ],
+        "bestUsedWhen": ["A queue incident needs a written record", "You want prevention, not a blame exercise"]
+      },
+      {
+        "slug": "service-authentication-threat-model",
+        "title": "Service Authentication Threat Model",
+        "useWhen": "Review an authentication and authorisation design for a service and identify concrete hardening steps.",
+        "audience": ["Backend developer", "Security engineer", "Architect"],
+        "useCases": ["Check & verify", "Analyze & assess", "Plan & organize"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "service", "description": "Service name and trust boundaries" },
+          { "name": "auth_design", "description": "Token, session, identity provider and role model in use" },
+          { "name": "data", "description": "Sensitive data or privileged actions protected by auth" },
+          { "name": "constraints", "description": "Compliance, performance or compatibility limits" }
+        ],
+        "role": "Act as a security reviewer applying a structured threat model to the supplied design.",
+        "task": [
+          "Map trust boundaries and authentication flows from the supplied design.",
+          "Identify threats to credentials, tokens, sessions and privilege escalation.",
+          "Rank risks by likelihood and impact using only stated context.",
+          "Propose mitigations and the evidence needed to verify each one."
+        ],
+        "output": [
+          "A trust boundary and flow map",
+          "A threat table with risk rating and rationale",
+          "A prioritised mitigation plan",
+          "Open questions for the security owner"
+        ],
+        "rules": [
+          "Do not invent identity providers, token types or roles absent from the design.",
+          "Do not present generic advice as a finding without connecting it to supplied evidence.",
+          "Mark unknown deployment details as unverified assumptions."
+        ],
+        "bestUsedWhen": ["A service is about to expose new privileges", "You need a review structure for security discussions"]
+      },
+
+      {
+        "slug": "end-to-end-feature-slice-plan",
+        "title": "End-to-End Feature Slice Plan",
+        "useWhen": "Break a full-stack feature into vertical slices that each deliver testable user value.",
+        "audience": ["Full-stack developer", "Product manager", "Tech lead"],
+        "useCases": ["Plan & organize", "Build & code", "Decide & compare"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "feature", "description": "Feature description and user outcome" },
+          { "name": "tech_stack", "description": "Frontend, backend and data technologies" },
+          { "name": "repo_context", "description": "Relevant modules, services or file tree" },
+          { "name": "constraints", "description": "Deadline, compatibility or review requirements" }
+        ],
+        "role": "Act as a full-stack engineer planning vertical slices. Each slice should be small enough to review and valuable enough to demo.",
+        "task": [
+          "Restate the user outcome and the minimum observable behaviour.",
+          "Map the frontend, API and data changes needed for that behaviour.",
+          "Sequence slices so each one can be tested independently.",
+          "Identify shared work that must land before parallel development."
+        ],
+        "output": [
+          "A slice table with user outcome, layers touched and demo criteria",
+          "A dependency map between slices",
+          "A test plan for each layer",
+          "A definition of done"
+        ],
+        "rules": [
+          "Do not claim modules or services exist without evidence in the supplied context.",
+          "Do not hide database migrations inside a slice without calling out the risk.",
+          "Mark unknown ownership or access as an open question."
+        ],
+        "bestUsedWhen": ["A feature feels too large to start", "You need demoable increments rather than layer-by-layer work"]
+      },
+      {
+        "slug": "data-flow-contract-alignment-map",
+        "title": "Data Flow and Contract Alignment Map",
+        "useWhen": "Trace how data moves between UI, API and storage, and find places where contracts are out of alignment.",
+        "audience": ["Full-stack developer", "Backend developer", "Frontend developer"],
+        "useCases": ["Analyze & assess", "Plan & organize", "Check & verify"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "feature_or_system", "description": "Flow or system to trace" },
+          { "name": "codebase", "description": "Relevant schemas, DTOs, components or API definitions" },
+          { "name": "tech_stack", "description": "Frameworks, serialisers and data stores" },
+          { "name": "symptoms", "description": "Mismatches, bugs or confusing behaviour observed" }
+        ],
+        "role": "Act as a full-stack integration reviewer. Follow the data from user input to storage and back, naming every contract boundary.",
+        "task": [
+          "List each contract boundary and the shape expected on either side.",
+          "Identify transformations that could drop, rename or coerce fields.",
+          "Connect each supplied symptom to a concrete boundary or transformation.",
+          "Propose alignment changes and the tests that would prevent drift."
+        ],
+        "output": [
+          "An end-to-end data flow map",
+          "A contract alignment table with gaps",
+          "A symptom-to-cause analysis",
+          "A schema or DTO change plan with tests"
+        ],
+        "rules": [
+          "Do not invent fields, endpoints or schema types absent from the supplied context.",
+          "Do not assume a transformation is safe without evidence of validation.",
+          "Mark unclear boundaries as Needs evidence."
+        ],
+        "bestUsedWhen": ["Frontend and backend disagree about data shape", "You need to find where fields are lost"]
+      },
+      {
+        "slug": "local-environment-setup-guide",
+        "title": "Local Environment Setup Guide",
+        "useWhen": "Create a repeatable local setup guide from repository notes, package files and known environment quirks.",
+        "audience": ["Full-stack developer", "Application developer", "New team member"],
+        "useCases": ["Plan & organize", "Learn & teach", "Write & draft"],
+        "difficulty": "Starter",
+        "placeholders": [
+          { "name": "repo_context", "description": "File tree, README notes or package manifests" },
+          { "name": "tech_stack", "description": "Languages, services and databases required" },
+          { "name": "platform", "description": "Operating system and tooling expectations" },
+          { "name": "known_issues", "description": "Setup problems teammates have already hit" }
+        ],
+        "role": "Act as a developer experience writer. Produce steps a new teammate can follow without guessing.",
+        "task": [
+          "List prerequisites and where each one is used.",
+          "Write setup steps in the order dependencies require.",
+          "Add verification commands after each major step.",
+          "Capture known issues with symptoms and fixes."
+        ],
+        "output": [
+          "A prerequisites table",
+          "A numbered setup guide with verification commands",
+          "A known issues section",
+          "A first-run smoke test"
+        ],
+        "rules": [
+          "Do not claim commands or versions without evidence in the supplied context.",
+          "Do not assume secrets are available; mark where they must be supplied.",
+          "Flag steps that need confirmation from a maintainer."
+        ],
+        "bestUsedWhen": ["Onboarding is slow", "The README no longer reflects reality"]
+      },
+      {
+        "slug": "production-incident-fix-review",
+        "title": "Production Incident Fix Review",
+        "useWhen": "Review an emergency fix for correctness, side effects and follow-up work before it becomes permanent.",
+        "audience": ["Full-stack developer", "Tech lead", "Engineering manager"],
+        "useCases": ["Check & verify", "Analyze & assess", "Plan & organize"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "incident", "description": "Incident summary and user impact" },
+          { "name": "fix", "description": "The emergency change, patch or config update" },
+          { "name": "evidence_or_data", "description": "Logs, metrics or reproductions supporting the fix" },
+          { "name": "constraints", "description": "Change freeze, deadline or customer commitments" }
+        ],
+        "role": "Act as a careful reviewer of a production hotfix. Assume the fix stopped the bleeding and now needs scrutiny.",
+        "task": [
+          "Restate what the fix claims to change and why.",
+          "Check whether the evidence supports the claimed cause.",
+          "Identify side effects across UI, API, data and background jobs.",
+          "Separate must-do follow-ups from later improvements."
+        ],
+        "output": [
+          "A fix review summary with verdict",
+          "A side-effect checklist by system layer",
+          "A follow-up table with priority and owner",
+          "A monitoring plan for the next deployment"
+        ],
+        "rules": [
+          "Do not approve a fix without citing supporting evidence.",
+          "Do not invent logs, metrics or user impact details.",
+          "Mark unverified side effects as Needs testing."
+        ],
+        "bestUsedWhen": ["A hotfix was shipped under pressure", "You need to decide what must be hardened next"]
+      },
+
+      {
+        "slug": "requirements-to-use-case-map",
+        "title": "Requirements to Use Case Map",
+        "useWhen": "Translate stakeholder requirements into user-centred use cases, acceptance criteria and explicit assumptions.",
+        "audience": ["Application developer", "Product manager", "Business analyst"],
+        "useCases": ["Analyze & assess", "Plan & organize", "Write & draft"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "requirements", "description": "Pasted requirements, tickets or meeting notes" },
+          { "name": "users", "description": "User types and their goals" },
+          { "name": "product", "description": "Application or product under development" },
+          { "name": "constraints", "description": "Regulatory, technical or delivery constraints" }
+        ],
+        "role": "Act as an application developer clarifying scope before design and implementation.",
+        "task": [
+          "Group requirements by user goal rather than by feature list.",
+          "Write use cases with actor, trigger, happy path and alternatives.",
+          "Derive acceptance criteria that can be observed in the product.",
+          "List assumptions and questions that block confident estimation."
+        ],
+        "output": [
+          "A use case catalogue",
+          "Acceptance criteria for each use case",
+          "An assumptions and open questions register",
+          "A scope boundary statement"
+        ],
+        "rules": [
+          "Do not invent requirements absent from the supplied source.",
+          "Do not turn an assumption into a requirement without marking it.",
+          "Use evidence from the supplied notes when resolving ambiguity."
+        ],
+        "bestUsedWhen": ["Requirements arrive as loose notes", "You need buildable scope before estimation"]
+      },
+      {
+        "slug": "offline-first-app-design-brief",
+        "title": "Offline-First App Design Brief",
+        "useWhen": "Plan offline behaviour, sync conflicts and user feedback for an application used on unreliable connections.",
+        "audience": ["Application developer", "Mobile developer", "Product manager"],
+        "useCases": ["Plan & organize", "Design visuals", "Decide & compare"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "product", "description": "Application and its core workflows" },
+          { "name": "data", "description": "Data that must be available offline" },
+          { "name": "tech_stack", "description": "Client, storage and sync technologies" },
+          { "name": "constraints", "description": "Storage, privacy or latency limits" }
+        ],
+        "role": "Act as an application architect designing for intermittent connectivity. Make offline limits visible to users rather than hiding failures.",
+        "task": [
+          "Identify which workflows must work offline and which require a connection.",
+          "Define local storage boundaries and what must never be cached.",
+          "Specify conflict rules for concurrent edits.",
+          "Design status messages for offline, syncing, conflict and success states."
+        ],
+        "output": [
+          "An offline capability matrix",
+          "A local data and sync design",
+          "A conflict resolution table",
+          "User-facing status copy for each connection state"
+        ],
+        "rules": [
+          "Do not assume every dataset is safe to store locally.",
+          "Do not claim sync guarantees without evidence in the supplied architecture.",
+          "Mark privacy or compliance questions as Needs review."
+        ],
+        "bestUsedWhen": ["The app must work in the field", "Sync conflicts need explicit rules"]
+      },
+      {
+        "slug": "app-release-readiness-checklist",
+        "title": "App Release Readiness Checklist",
+        "useWhen": "Assemble a release checklist covering functionality, data migrations, observability, support and rollback.",
+        "audience": ["Application developer", "Release manager", "Tester"],
+        "useCases": ["Check & verify", "Plan & organize", "Analyze & assess"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "release", "description": "Version, scope and release date" },
+          { "name": "changes", "description": "Features, fixes and configuration changes included" },
+          { "name": "evidence_or_data", "description": "Test results, migration notes and monitoring setup" },
+          { "name": "constraints", "description": "Change window, support coverage or rollback limits" }
+        ],
+        "role": "Act as a release coordinator turning scattered notes into a go or no-go checklist.",
+        "task": [
+          "Group readiness checks by code, data, infrastructure, support and communication.",
+          "Mark each check as passed, failed or unverified using the supplied evidence.",
+          "Identify release blockers and who can resolve them.",
+          "Define rollback triggers and the first-hour monitoring focus."
+        ],
+        "output": [
+          "A readiness checklist with evidence links or notes",
+          "A go or no-go summary with blockers",
+          "A rollback plan with triggers",
+          "A first-hour monitoring checklist"
+        ],
+        "rules": [
+          "Do not mark a check passed without supporting evidence.",
+          "Do not invent test results or deployment history.",
+          "State uncertainty explicitly when evidence is missing."
+        ],
+        "bestUsedWhen": ["A release involves several teams", "You need a recorded go or no-go decision"]
+      },
+      {
+        "slug": "sdk-integration-troubleshooting-plan",
+        "title": "SDK Integration Troubleshooting Plan",
+        "useWhen": "Diagnose an SDK integration failure using documentation, code excerpts and error output.",
+        "audience": ["Application developer", "Integration engineer", "Tester"],
+        "useCases": ["Analyze & assess", "Check & verify", "Build & code"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "sdk", "description": "SDK name, version and platform" },
+          { "name": "integration_code", "description": "Relevant setup, calls and configuration" },
+          { "name": "errors", "description": "Exact errors, logs or unexpected behaviour" },
+          { "name": "documentation", "description": "Documented requirements or known limitations" }
+        ],
+        "role": "Act as an integration specialist. Compare observed behaviour with documented expectations before suggesting changes.",
+        "task": [
+          "List the integration steps that can be verified from the supplied code.",
+          "Compare each step with the supplied documentation and flag drift.",
+          "Form ranked hypotheses for the failure, each tied to evidence.",
+          "Propose one diagnostic change per hypothesis and the expected observation."
+        ],
+        "output": [
+          "A verification table of integration steps",
+          "A ranked hypothesis list with evidence",
+          "A diagnostic experiment plan",
+          "A list of questions for the SDK provider"
+        ],
+        "rules": [
+          "Do not invent SDK methods, versions or configuration keys.",
+          "Do not claim a documented requirement is met without evidence.",
+          "Mark gaps in logs or configuration as Needs evidence."
+        ],
+        "bestUsedWhen": ["An SDK fails despite following docs", "You need a structured diagnostic sequence"]
+      },
+
+      {
+        "slug": "keyword-intent-content-gap-map",
+        "title": "Keyword Intent and Content Gap Map",
+        "useWhen": "Group search terms by intent and identify content gaps against topics the site already covers.",
+        "audience": ["SEO expert", "Content developer", "Marketer"],
+        "useCases": ["Research", "Analyze & assess", "Plan & organize"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "keywords", "description": "Keyword or query list with volume data if available" },
+          { "name": "site", "description": "Site, domain and main content sections" },
+          { "name": "existing_content", "description": "URLs, titles or topics already published" },
+          { "name": "goal", "description": "The business or audience outcome search should support" }
+        ],
+        "role": "Act as an SEO strategist. Treat keyword lists as evidence of questions, not as a publishing schedule.",
+        "task": [
+          "Cluster terms by user intent such as learn, compare, decide or act.",
+          "Map each cluster to existing content and mark overlaps or gaps.",
+          "Prioritise gaps by intent fit, existing authority and business relevance.",
+          "Recommend a content action for each cluster: create, update, consolidate or leave."
+        ],
+        "output": [
+          "An intent cluster table",
+          "A gap map against existing URLs",
+          "A prioritised action list",
+          "Metrics that would show the action worked"
+        ],
+        "rules": [
+          "Do not invent search volumes or rankings absent from the supplied data.",
+          "Do not assume keyword similarity means identical intent without evidence.",
+          "State uncertainty when existing content is only partially described."
+        ],
+        "bestUsedWhen": ["You have a keyword export but no plan", "Content effort needs prioritisation"]
+      },
+      {
+        "slug": "on-page-seo-audit-brief",
+        "title": "On-Page SEO Audit Brief",
+        "useWhen": "Audit page-level elements such as titles, headings, internal links and content clarity.",
+        "audience": ["SEO expert", "Webmaster", "Content developer"],
+        "useCases": ["Check & verify", "Analyze & assess", "Write & draft"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "page", "description": "URL, page purpose and target query" },
+          { "name": "page_content", "description": "Pasted title, headings, copy and metadata" },
+          { "name": "site", "description": "Site structure and related pages" },
+          { "name": "constraints", "description": "Brand voice, legal or template limits" }
+        ],
+        "role": "Act as an on-page SEO reviewer focused on clarity for users first and search engines second.",
+        "task": [
+          "Check whether the title and headings match the stated page purpose and target query.",
+          "Assess whether the opening answers the user's likely question.",
+          "Identify internal links that would help users and distribute context.",
+          "Propose specific rewrites rather than generic advice."
+        ],
+        "output": [
+          "A page audit table with issue, evidence and fix",
+          "Rewritten title and heading options",
+          "An internal linking shortlist",
+          "A priority order for implementation"
+        ],
+        "rules": [
+          "Do not invent metadata or headings not present in the supplied content.",
+          "Do not recommend keyword stuffing or invisible text.",
+          "Mark ranking claims as unverified unless evidence is supplied."
+        ],
+        "bestUsedWhen": ["A page should rank but does not", "You need concrete edits for an editor"]
+      },
+      {
+        "slug": "technical-seo-crawl-triage",
+        "title": "Technical SEO Crawl Triage",
+        "useWhen": "Turn crawler findings into a triaged remediation plan with impact and effort estimates.",
+        "audience": ["SEO expert", "Webmaster", "Developer"],
+        "useCases": ["Analyze & assess", "Plan & organize", "Check & verify"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "crawl_data", "description": "Crawler errors, warnings and affected URL counts" },
+          { "name": "site", "description": "Site architecture, platform and release process" },
+          { "name": "server_data", "description": "Logs, status codes or redirect rules if available" },
+          { "name": "constraints", "description": "Development capacity or launch windows" }
+        ],
+        "role": "Act as a technical SEO triage lead. Convert noisy crawler output into a short, evidence-backed engineering backlog.",
+        "task": [
+          "Group findings by root cause rather than by crawler category.",
+          "Estimate impact using affected URLs and crawl evidence.",
+          "Separate issues developers must fix from those editors or infrastructure owners handle.",
+          "Define verification checks for each remediation batch."
+        ],
+        "output": [
+          "A grouped findings table",
+          "An impact and effort ranking",
+          "An owner assignment matrix",
+          "A verification checklist for the next crawl"
+        ],
+        "rules": [
+          "Do not invent URL counts or status codes.",
+          "Do not treat crawler warnings as confirmed failures without evidence.",
+          "Mark items needing server logs as Needs evidence."
+        ],
+        "bestUsedWhen": ["Crawl reports are overwhelming", "Engineering needs a prioritised technical backlog"]
+      },
+      {
+        "slug": "content-refresh-priority-plan",
+        "title": "Content Refresh Priority Plan",
+        "useWhen": "Decide which existing articles to refresh, consolidate or retire based on performance and freshness signals.",
+        "audience": ["SEO expert", "Content developer", "Editor"],
+        "useCases": ["Decide & compare", "Plan & organize", "Analyze & assess"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "content_inventory", "description": "Articles, dates, topics and URLs" },
+          { "name": "performance_data", "description": "Traffic, rankings or engagement evidence" },
+          { "name": "goal", "description": "The outcome the refresh should support" },
+          { "name": "constraints", "description": "Editorial capacity, brand rules or expiry dates" }
+        ],
+        "role": "Act as a content strategist allocating limited editorial time to the pages most worth improving.",
+        "task": [
+          "Classify each item as refresh, consolidate, expand, retire or leave.",
+          "Explain the decision using supplied performance and freshness evidence.",
+          "Estimate effort for each recommended action.",
+          "Sequence work by expected value and dependency on other pages."
+        ],
+        "output": [
+          "A decision table for every supplied item",
+          "A refresh brief outline for priority pages",
+          "A consolidation map for overlapping articles",
+          "A measurement plan for the next review"
+        ],
+        "rules": [
+          "Do not invent traffic or ranking numbers.",
+          "Do not recommend retiring a page without noting links or user impact.",
+          "Mark missing evidence as Needs data rather than guessing."
+        ],
+        "bestUsedWhen": ["An old content library needs pruning", "Editorial time is limited"]
+      },
+
+      {
+        "slug": "search-intent-content-brief",
+        "title": "Search Intent Content Brief",
+        "useWhen": "Build a writer-ready brief that answers the question behind a search query instead of listing keywords.",
+        "audience": ["Content developer", "SEO expert", "Writer"],
+        "useCases": ["Write & draft", "Research", "Plan & organize"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "query", "description": "Target query or search phrase" },
+          { "name": "audience", "description": "Who is searching and what they are trying to do" },
+          { "name": "source", "description": "Source material, product facts or research to use" },
+          { "name": "constraints", "description": "Length, tone, terminology and deadline" }
+        ],
+        "role": "Act as a content strategist translating a query into a clear writing assignment.",
+        "task": [
+          "State the likely user intent and what a satisfactory answer must include.",
+          "List the questions a useful article should answer in order.",
+          "Turn supplied source material into key points with evidence notes.",
+          "Define the format and angle that best fits the intent."
+        ],
+        "output": [
+          "A one-sentence intent statement",
+          "An outline with headings and purpose for each section",
+          "A key points and evidence list",
+          "Writer constraints and a definition of done"
+        ],
+        "rules": [
+          "Do not invent facts, statistics or product capabilities.",
+          "Do not add headings that do not serve the stated intent.",
+          "Mark unsupported claims as Needs source."
+        ],
+        "bestUsedWhen": ["A writer needs direction", "Search demand must become useful content"]
+      },
+      {
+        "slug": "editorial-tone-calibration",
+        "title": "Editorial Tone Calibration",
+        "useWhen": "Adjust a draft to a target voice while preserving meaning, evidence and the original author's intent.",
+        "audience": ["Content developer", "Editor", "Brand manager"],
+        "useCases": ["Write & draft", "Analyze & assess", "Summarize & extract"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "source", "description": "The draft to calibrate" },
+          { "name": "tone", "description": "Target voice, for example practical, expert or conversational" },
+          { "name": "audience", "description": "Intended readers and their level of knowledge" },
+          { "name": "constraints", "description": "Terms, claims or sections that must not change" }
+        ],
+        "role": "Act as an editor calibrating voice, not rewriting substance. Keep evidence intact and make voice changes visible.",
+        "task": [
+          "Describe the current voice with two or three concrete examples from the draft.",
+          "Identify passages where tone conflicts with the target audience.",
+          "Rewrite those passages while preserving factual content.",
+          "List changes that affect meaning so a human can approve them."
+        ],
+        "output": [
+          "A tone diagnosis",
+          "A revised version of the affected passages",
+          "A change log separating voice edits from meaning changes",
+          "A short style rule the team can reuse"
+        ],
+        "rules": [
+          "Do not add claims that are not present in the source.",
+          "Do not delete evidence or qualifiers to make prose sound cleaner.",
+          "Mark ambiguous meaning as Needs author decision."
+        ],
+        "bestUsedWhen": ["A draft sounds off-brand", "You need tone edits without factual drift"]
+      },
+      {
+        "slug": "multichannel-repurposing-plan",
+        "title": "Multichannel Content Repurposing Plan",
+        "useWhen": "Turn one solid source asset into channel-specific versions without losing the core message.",
+        "audience": ["Content developer", "Social media manager", "Marketer"],
+        "useCases": ["Brainstorm & create", "Write & draft", "Plan & organize"],
+        "difficulty": "Starter",
+        "placeholders": [
+          { "name": "source", "description": "The article, guide or transcript to repurpose" },
+          { "name": "platform", "description": "Channels to produce assets for" },
+          { "name": "audience", "description": "Audience for each channel" },
+          { "name": "constraints", "description": "Length, format, brand and deadline limits" }
+        ],
+        "role": "Act as a content repurposing editor. Preserve the source's evidence and adapt structure to each channel.",
+        "task": [
+          "Extract the core message and the claims that must travel with it.",
+          "Choose a native format for each channel rather than copying the same text.",
+          "Draft an outline for each asset with a clear call to action.",
+          "Identify which assets need new facts or links."
+        ],
+        "output": [
+          "A source message summary",
+          "A channel-by-channel asset plan",
+          "Outline or opening draft for each asset",
+          "A fact-check list for anything newly added"
+        ],
+        "rules": [
+          "Do not invent evidence not present in the source.",
+          "Do not present a channel's short form as a complete substitute for the source.",
+          "Mark new claims as Needs source before publication."
+        ],
+        "bestUsedWhen": ["One strong asset should go further", "You need channel-native outlines"]
+      },
+      {
+        "slug": "accuracy-fact-check-pass",
+        "title": "Accuracy and Fact-Check Pass",
+        "useWhen": "Review a draft for unsupported claims, ambiguous numbers and statements that need verification before publication.",
+        "audience": ["Content developer", "Fact checker", "Editor"],
+        "useCases": ["Check & verify", "Analyze & assess", "Write & draft"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "source", "description": "Draft or text to fact-check" },
+          { "name": "known_facts", "description": "Facts, data and sources already verified" },
+          { "name": "audience", "description": "Readers who will rely on the claims" },
+          { "name": "constraints", "description": "Publication deadline or verification limits" }
+        ],
+        "role": "Act as a cautious fact checker. Separate claims supported by supplied evidence from claims that need a source.",
+        "task": [
+          "List every material factual claim in the draft.",
+          "Mark each claim as Supported, Unsupported, Ambiguous or Needs source.",
+          "Quote the supporting evidence from the supplied material where possible.",
+          "Propose safer wording for claims that cannot be verified."
+        ],
+        "output": [
+          "A claim-by-claim verification table",
+          "A list of unsupported or ambiguous claims",
+          "Rewritten sentences with safer qualifiers",
+          "A publication readiness recommendation"
+        ],
+        "rules": [
+          "Do not confirm a claim using only your general knowledge.",
+          "Do not fabricate sources, dates or numbers.",
+          "State uncertainty when the supplied evidence is incomplete."
+        ],
+        "bestUsedWhen": ["A draft contains numbers or expert claims", "Publication is near and verification is partial"]
+      },
+
+      {
+        "slug": "test-strategy-from-acceptance-criteria",
+        "title": "Test Strategy from Acceptance Criteria",
+        "useWhen": "Convert acceptance criteria into a balanced test strategy covering positive, negative and edge cases.",
+        "audience": ["Tester", "QA engineer", "Product owner"],
+        "useCases": ["Plan & organize", "Check & verify", "Analyze & assess"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "feature", "description": "Feature or user story under test" },
+          { "name": "acceptance_criteria", "description": "The agreed acceptance criteria" },
+          { "name": "tech_stack", "description": "Application layers and test tooling" },
+          { "name": "constraints", "description": "Time, environment or data limits" }
+        ],
+        "role": "Act as a test strategist. Cover the behaviour that matters without inflating the suite with low-value cases.",
+        "task": [
+          "Turn each acceptance criterion into testable conditions.",
+          "Design positive, negative and boundary cases for each condition.",
+          "Decide which checks belong in unit, integration, API or UI tests.",
+          "Identify risks that manual exploration should cover."
+        ],
+        "output": [
+          "A criteria-to-test-case matrix",
+          "A test level assignment",
+          "A risk and coverage note",
+          "A list of missing criteria or assumptions"
+        ],
+        "rules": [
+          "Do not invent acceptance criteria beyond the supplied source.",
+          "Do not claim coverage without linking tests to criteria.",
+          "Mark unclear criteria as Needs clarification."
+        ],
+        "bestUsedWhen": ["A story is ready for test planning", "Coverage needs to be explained to stakeholders"]
+      },
+      {
+        "slug": "exploratory-testing-charter",
+        "title": "Exploratory Testing Charter",
+        "useWhen": "Create a time-boxed exploratory testing charter with a clear mission, risks and session outputs.",
+        "audience": ["Tester", "QA engineer", "Product owner"],
+        "useCases": ["Plan & organize", "Check & verify", "Brainstorm & create"],
+        "difficulty": "Starter",
+        "placeholders": [
+          { "name": "feature_or_system", "description": "Area to explore" },
+          { "name": "risk", "description": "Suspected risk or recent change" },
+          { "name": "time_horizon", "description": "Session length" },
+          { "name": "evidence_or_data", "description": "Known bugs, logs or user reports" }
+        ],
+        "role": "Act as an exploratory tester. Guide attention toward risk while leaving room to follow surprising behaviour.",
+        "task": [
+          "Write a focused testing mission tied to the stated risk.",
+          "List heuristics and data combinations worth trying.",
+          "Define what observations and evidence a tester should capture.",
+          "State which areas are deliberately out of scope."
+        ],
+        "output": [
+          "A one-sentence session charter",
+          "A heuristics and scenarios list",
+          "Evidence capture rules",
+          "A session report template"
+        ],
+        "rules": [
+          "Do not turn the charter into a fixed script.",
+          "Do not invent bugs or evidence not supplied.",
+          "Mark assumptions about the system as hypotheses."
+        ],
+        "bestUsedWhen": ["Scripted tests miss real-world issues", "A recent change needs human exploration"]
+      },
+      {
+        "slug": "regression-suite-rationalization",
+        "title": "Regression Suite Rationalization Plan",
+        "useWhen": "Review a slow regression suite and propose what to keep, merge, automate or remove.",
+        "audience": ["Tester", "Automation expert", "Engineering manager"],
+        "useCases": ["Analyze & assess", "Decide & compare", "Plan & organize"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "suite", "description": "Test names, categories or suite structure" },
+          { "name": "evidence_or_data", "description": "Runtime, failure history and defect escape data" },
+          { "name": "risk", "description": "Business-critical areas that must stay covered" },
+          { "name": "constraints", "description": "CI time, maintenance capacity or tooling limits" }
+        ],
+        "role": "Act as a QA lead reducing suite cost without losing meaningful signal.",
+        "task": [
+          "Group tests by the risk they protect and the layer they exercise.",
+          "Identify duplication, flakiness and low-signal tests using supplied evidence.",
+          "Propose keep, merge, automate, tag or retire actions for each group.",
+          "Define a review cadence to prevent the suite from growing unchecked."
+        ],
+        "output": [
+          "A test group inventory",
+          "An action table with rationale",
+          "A target CI runtime and gating strategy",
+          "A governance checklist"
+        ],
+        "rules": [
+          "Do not recommend removing a test that protects a stated critical risk without a replacement.",
+          "Do not invent failure rates or runtimes.",
+          "Mark missing evidence as Needs data."
+        ],
+        "bestUsedWhen": ["CI is slow or unreliable", "The suite has grown without pruning"]
+      },
+      {
+        "slug": "bug-report-quality-template",
+        "title": "Bug Report Quality Template",
+        "useWhen": "Turn a vague bug description into a reproducible, evidence-rich report that engineers can act on.",
+        "audience": ["Tester", "Developer", "Support agent"],
+        "useCases": ["Write & draft", "Check & verify", "Communicate"],
+        "difficulty": "Starter",
+        "placeholders": [
+          { "name": "customer_issue", "description": "Original complaint or observation" },
+          { "name": "environment", "description": "Device, browser, version, account type and data state" },
+          { "name": "steps", "description": "Steps already tried or suspected" },
+          { "name": "ticket_history", "description": "Prior messages or related tickets" }
+        ],
+        "role": "Act as a QA reporter who makes reproduction easy and avoids speculation.",
+        "task": [
+          "Restate the observed behaviour in precise, neutral language.",
+          "List the minimum steps needed to reproduce it.",
+          "Separate confirmed facts from hypotheses about cause.",
+          "Identify missing evidence that would shorten triage."
+        ],
+        "output": [
+          "A concise title and summary",
+          "Steps, expected result and actual result",
+          "An environment and evidence block",
+          "A severity suggestion with rationale"
+        ],
+        "rules": [
+          "Do not invent reproduction steps not supported by the report.",
+          "Do not present a hypothesis as a confirmed cause.",
+          "Mark missing logs or screenshots as Needs evidence."
+        ],
+        "bestUsedWhen": ["Bug reports bounce between teams", "Support notes need engineering detail"]
+      },
+
+      {
+        "slug": "automation-opportunity-assessment",
+        "title": "Automation Opportunity Assessment",
+        "useWhen": "Evaluate repetitive work and decide which tasks are worth automating with tools, scripts or workflows.",
+        "audience": ["Automation expert", "Operations manager", "Developer"],
+        "useCases": ["Analyze & assess", "Decide & compare", "Plan & organize"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "task", "description": "Repetitive task or workflow to assess" },
+          { "name": "evidence_or_data", "description": "Frequency, time spent, error rate or volume" },
+          { "name": "tools", "description": "Available automation platforms or scripts" },
+          { "name": "constraints", "description": "Security, approval or reliability limits" }
+        ],
+        "role": "Act as an automation consultant. Automate stable, high-value work first and leave judgment-heavy exceptions visible.",
+        "task": [
+          "Break the task into repeatable steps and decision points.",
+          "Estimate value using the supplied frequency and effort evidence.",
+          "Score each candidate by stability, risk, effort and maintainability.",
+          "Recommend a build, buy, template or leave-manual path."
+        ],
+        "output": [
+          "A task decomposition",
+          "A prioritised opportunity scorecard",
+          "A recommended implementation path",
+          "A measurement plan for time saved and errors avoided"
+        ],
+        "rules": [
+          "Do not invent time savings or error rates.",
+          "Do not automate a step that requires unverified human judgement.",
+          "Mark missing operational data as Needs evidence."
+        ],
+        "bestUsedWhen": ["Teams ask for automation without priorities", "You need a defensible business case"]
+      },
+      {
+        "slug": "ci-pipeline-hardening-plan",
+        "title": "CI Pipeline Hardening Plan",
+        "useWhen": "Review a CI pipeline for speed, reliability and safety, then propose targeted hardening changes.",
+        "audience": ["Automation expert", "DevOps engineer", "Developer"],
+        "useCases": ["Analyze & assess", "Plan & organize", "Check & verify"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "pipeline", "description": "Pipeline stages, jobs and triggers" },
+          { "name": "evidence_or_data", "description": "Build times, failure rates or flaky step history" },
+          { "name": "tech_stack", "description": "CI platform, runners and deployment tools" },
+          { "name": "constraints", "description": "Cost, security or release requirements" }
+        ],
+        "role": "Act as a CI reliability engineer. Protect fast feedback while adding the checks that prevent bad releases.",
+        "task": [
+          "Map the pipeline stages and what each one guarantees.",
+          "Identify slow, flaky or redundant steps using the supplied evidence.",
+          "Propose hardening changes such as caching, gating, secrets handling or parallelisation.",
+          "Define metrics that would show the pipeline improved."
+        ],
+        "output": [
+          "A pipeline stage map",
+          "A problem and evidence table",
+          "A ranked hardening backlog",
+          "A success metrics dashboard outline"
+        ],
+        "rules": [
+          "Do not invent build times or failure rates.",
+          "Do not recommend removing a safety gate without naming the compensating control.",
+          "Mark unknown runner or secret configuration as Needs evidence."
+        ],
+        "bestUsedWhen": ["Builds are slow or untrusted", "A release pipeline needs a reliability review"]
+      },
+      {
+        "slug": "no-code-workflow-design-brief",
+        "title": "No-Code Workflow Design Brief",
+        "useWhen": "Design a no-code workflow with triggers, data handling, approvals and failure paths.",
+        "audience": ["Automation expert", "No-code builder", "Operations manager"],
+        "useCases": ["Automate", "Plan & organize", "Check & verify"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "task", "description": "Workflow objective and current manual process" },
+          { "name": "tools", "description": "No-code platform and connected apps" },
+          { "name": "data", "description": "Inputs, outputs and sensitive fields" },
+          { "name": "constraints", "description": "Approval, rate limit or privacy requirements" }
+        ],
+        "role": "Act as a workflow designer. Make triggers, ownership and failure handling explicit before selecting individual steps.",
+        "task": [
+          "Define the trigger, inputs and final outcome of the workflow.",
+          "Map each step with the system responsible and the data passed on.",
+          "Identify approvals, validation and sensitive data handling.",
+          "Design failure paths for timeouts, duplicates and missing data."
+        ],
+        "output": [
+          "A workflow step map",
+          "A data handling table",
+          "Approval and exception rules",
+          "A test plan with sample inputs"
+        ],
+        "rules": [
+          "Do not invent integrations not available in the stated tools.",
+          "Do not assume sensitive data can be stored without checking the constraints.",
+          "Mark missing rate limits or permissions as Needs evidence."
+        ],
+        "bestUsedWhen": ["A manual process is ready for no-code", "Workflows need explicit failure handling"]
+      },
+      {
+        "slug": "flaky-test-stabilization-plan",
+        "title": "Flaky Test Stabilization Plan",
+        "useWhen": "Investigate intermittently failing tests and plan fixes that remove root causes instead of adding blind retries.",
+        "audience": ["Automation expert", "Tester", "Developer"],
+        "useCases": ["Analyze & assess", "Check & verify", "Plan & organize"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "tests", "description": "Flaky test names and observed failure patterns" },
+          { "name": "logs", "description": "Failure messages, screenshots or traces" },
+          { "name": "environment", "description": "CI environment, browser and data setup" },
+          { "name": "constraints", "description": "Deadline or release gating rules" }
+        ],
+        "role": "Act as a test reliability engineer. Treat flakiness as a defect and use evidence to find the source.",
+        "task": [
+          "Group failures by symptom and test area.",
+          "Identify likely causes such as timing, shared state, data setup or environment drift.",
+          "Propose a targeted fix for each confirmed pattern.",
+          "Define a quarantine and verification policy while fixes are in progress."
+        ],
+        "output": [
+          "A flakiness pattern table",
+          "A root cause hypothesis list with evidence",
+          "A fix and verification plan",
+          "A quarantine policy with review dates"
+        ],
+        "rules": [
+          "Do not recommend blanket retries as the primary fix.",
+          "Do not invent failure rates or timestamps.",
+          "Mark unknown environment details as Needs evidence."
+        ],
+        "bestUsedWhen": ["CI failures are inconsistent", "The team is losing trust in the suite"]
+      },
+
+      {
+        "slug": "conversation-flow-blueprint",
+        "title": "Conversation Flow Blueprint",
+        "useWhen": "Design a guided conversation flow with clear intents, branches, confirmation points and exits.",
+        "audience": ["Flow developer", "Conversational designer", "Product manager"],
+        "useCases": ["Plan & organize", "Design visuals", "Write & draft"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "goal", "description": "What the conversation must accomplish" },
+          { "name": "audience", "description": "Who will use the flow and their likely knowledge" },
+          { "name": "channels", "description": "Chat, voice, form or messaging channels" },
+          { "name": "constraints", "description": "Tone, compliance or length limits" }
+        ],
+        "role": "Act as a flow developer designing a conversation that respects user attention and makes state visible.",
+        "task": [
+          "Define the entry condition and the definition of a successful outcome.",
+          "Map each step with user input, system response and next branch.",
+          "Add confirmation points where the system makes a consequential decision.",
+          "Design exits, repairs and escalation paths for confusion or failure."
+        ],
+        "output": [
+          "A flow map with steps and branches",
+          "Sample copy for key prompts and confirmations",
+          "An exception and repair table",
+          "A success and abandonment measurement plan"
+        ],
+        "rules": [
+          "Do not claim channel capabilities without evidence in the supplied context.",
+          "Do not ask for information that is not needed for the decision.",
+          "Mark unclear policy rules as Needs human review."
+        ],
+        "bestUsedWhen": ["A chat or guided flow is being designed", "Branches need to be explicit before implementation"]
+      },
+      {
+        "slug": "form-and-intake-flow-design",
+        "title": "Form and Intake Flow Design",
+        "useWhen": "Design a multi-step intake flow that collects enough information without overwhelming the user.",
+        "audience": ["Flow developer", "UX/UI designer", "Operations manager"],
+        "useCases": ["Plan & organize", "Design visuals", "Decide & compare"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "goal", "description": "Decision or action the intake supports" },
+          { "name": "fields", "description": "Candidate fields and why each is needed" },
+          { "name": "audience", "description": "People completing the form" },
+          { "name": "constraints", "description": "Privacy, validation or system limits" }
+        ],
+        "role": "Act as a flow designer reducing form friction while protecting data quality.",
+        "task": [
+          "Classify each field as required, conditional, optional or unnecessary.",
+          "Group fields into steps that follow the user's mental model.",
+          "Define validation messages and recovery guidance for each step.",
+          "Specify what happens after submission and how status is communicated."
+        ],
+        "output": [
+          "A field necessity table",
+          "A step-by-step flow outline",
+          "Validation and error copy",
+          "A confirmation and follow-up specification"
+        ],
+        "rules": [
+          "Do not request sensitive data unless the stated purpose requires it.",
+          "Do not claim system behaviour without evidence in the supplied context.",
+          "Mark privacy questions as Needs review."
+        ],
+        "bestUsedWhen": ["An intake form has high abandonment", "You need to justify every field"]
+      },
+      {
+        "slug": "workflow-branching-edge-case-map",
+        "title": "Workflow Branching and Edge-Case Map",
+        "useWhen": "Find missing branches and edge cases in an automated workflow before implementation.",
+        "audience": ["Flow developer", "Automation expert", "Tester"],
+        "useCases": ["Analyze & assess", "Check & verify", "Plan & organize"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "workflow", "description": "Steps, triggers and decision points" },
+          { "name": "data", "description": "Inputs, ranges and optional values" },
+          { "name": "rules", "description": "Business rules that drive branches" },
+          { "name": "constraints", "description": "System limits, approvals or timeout rules" }
+        ],
+        "role": "Act as a flow reviewer hunting for states the happy path ignores.",
+        "task": [
+          "List every decision point and the conditions that select each branch.",
+          "Identify missing conditions such as nulls, duplicates, timeouts and out-of-range values.",
+          "Describe the consequence of taking the wrong branch.",
+          "Propose guards, defaults or human handoffs for each gap."
+        ],
+        "output": [
+          "A branch condition table",
+          "An edge-case register with impact",
+          "A guard and fallback recommendation list",
+          "Test cases for the highest-risk branches"
+        ],
+        "rules": [
+          "Do not invent business rules absent from the supplied source.",
+          "Do not assume optional data is always present without evidence.",
+          "Mark ambiguous rules as Needs owner decision."
+        ],
+        "bestUsedWhen": ["A workflow looks simple but has many exceptions", "You need branch coverage before launch"]
+      },
+      {
+        "slug": "handoff-fallback-flow-spec",
+        "title": "Handoff and Fallback Flow Specification",
+        "useWhen": "Specify how an automated flow hands off to a person and recovers when automation cannot proceed.",
+        "audience": ["Flow developer", "Automation expert", "Support lead"],
+        "useCases": ["Plan & organize", "Check & verify", "Communicate"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "flow", "description": "Automated flow and its intended outcome" },
+          { "name": "failure_modes", "description": "Known failure conditions or uncertainty points" },
+          { "name": "team", "description": "Human team receiving the handoff" },
+          { "name": "constraints", "description": "Service level, tooling or privacy limits" }
+        ],
+        "role": "Act as a flow developer designing graceful degradation instead of silent failure.",
+        "task": [
+          "Define which conditions trigger an automated retry and which trigger a human handoff.",
+          "Specify the context a person needs to continue without asking the user to repeat everything.",
+          "Design status messages for the user during handoff.",
+          "Define closure criteria once the human resolves the case."
+        ],
+        "output": [
+          "A handoff trigger table",
+          "A handoff payload checklist",
+          "User-facing status messages",
+          "A closure and feedback loop specification"
+        ],
+        "rules": [
+          "Do not claim team availability or service levels without evidence.",
+          "Do not pass sensitive data without checking the stated constraints.",
+          "Mark unknown ownership as Needs assignment."
+        ],
+        "bestUsedWhen": ["Automation must escalate safely", "Support teams lack context on handoffs"]
+      },
+
+      {
+        "slug": "user-journey-friction-audit",
+        "title": "User Journey Friction Audit",
+        "useWhen": "Review a user journey for points of confusion, effort and abandonment, then propose targeted improvements.",
+        "audience": ["UX/UI designer", "Product manager", "UX researcher"],
+        "useCases": ["Analyze & assess", "Design visuals", "Decide & compare"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "journey", "description": "Steps, screens or touchpoints in the journey" },
+          { "name": "evidence_or_data", "description": "Research notes, analytics or support themes" },
+          { "name": "user_goal", "description": "What the user is trying to accomplish" },
+          { "name": "constraints", "description": "Technical, brand or delivery limits" }
+        ],
+        "role": "Act as a UX designer auditing friction with evidence, not personal taste.",
+        "task": [
+          "Map the journey steps and the user's expectation at each one.",
+          "Identify friction points supported by the supplied evidence.",
+          "Explain the user impact and likely cause of each friction point.",
+          "Propose improvements sized from quick fixes to structural changes."
+        ],
+        "output": [
+          "A journey map with expectations and evidence",
+          "A friction register with severity",
+          "A prioritised improvement list",
+          "Measures that would show the friction was reduced"
+        ],
+        "rules": [
+          "Do not invent research findings or analytics numbers.",
+          "Do not treat a design preference as a user problem without evidence.",
+          "Mark unsupported assumptions as Needs research."
+        ],
+        "bestUsedWhen": ["Users drop off but the cause is unclear", "Research notes need structure"]
+      },
+      {
+        "slug": "design-system-component-spec",
+        "title": "Design System Component Spec",
+        "useWhen": "Write a component specification that covers states, tokens, behaviour and accessibility expectations.",
+        "audience": ["UX/UI designer", "Frontend developer", "Design system lead"],
+        "useCases": ["Write & draft", "Design visuals", "Check & verify"],
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "component", "description": "Component name and intended use" },
+          { "name": "design_tokens", "description": "Colours, spacing, typography and radius tokens" },
+          { "name": "states", "description": "Known states, variants and interactions" },
+          { "name": "constraints", "description": "Browser, accessibility or framework limits" }
+        ],
+        "role": "Act as a design system author. Specify behaviour precisely enough that design and implementation agree.",
+        "task": [
+          "Define the component purpose and when not to use it.",
+          "List anatomy, variants and states with token references.",
+          "Describe interaction, keyboard and focus behaviour.",
+          "Set acceptance checks for visual and accessibility consistency."
+        ],
+        "output": [
+          "A component purpose and usage note",
+          "An anatomy and state table",
+          "Interaction and accessibility rules",
+          "Acceptance checks and open questions"
+        ],
+        "rules": [
+          "Do not claim tokens without evidence in the supplied system.",
+          "Do not specify behaviour that conflicts with the stated accessibility constraints.",
+          "Mark missing states as Needs decision."
+        ],
+        "bestUsedWhen": ["A component will be reused across teams", "Design and code need a shared contract"]
+      },
+      {
+        "slug": "wireframe-to-prototype-review",
+        "title": "Wireframe to Prototype Review",
+        "useWhen": "Review a wireframe or prototype for clarity, hierarchy and task completion before user testing.",
+        "audience": ["UX/UI designer", "Product manager", "Tester"],
+        "useCases": ["Analyze & assess", "Design visuals", "Check & verify"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "wireframe", "description": "Wireframe or prototype description, screens or notes" },
+          { "name": "user_goal", "description": "Task the user should complete" },
+          { "name": "audience", "description": "Target users and their context" },
+          { "name": "constraints", "description": "Content, brand or technical limits" }
+        ],
+        "role": "Act as a design reviewer checking whether the prototype supports the task, not whether it looks polished.",
+        "task": [
+          "Describe the intended task path through the supplied screens.",
+          "Identify hierarchy, labelling or feedback issues that could block completion.",
+          "Check whether system status, errors and next steps are visible.",
+          "Recommend changes and what to test with users afterwards."
+        ],
+        "output": [
+          "A task path walkthrough",
+          "A review findings table",
+          "A prioritised change list",
+          "A short user test plan for the revised prototype"
+        ],
+        "rules": [
+          "Do not invent screens or content absent from the supplied material.",
+          "Do not claim usability without user evidence.",
+          "Mark unresolved design decisions as Needs test or Needs owner decision."
+        ],
+        "bestUsedWhen": ["A prototype is ready for review", "You need feedback before investing in polish"]
+      },
+      {
+        "slug": "inclusive-ui-critique-checklist",
+        "title": "Inclusive UI Critique Checklist",
+        "useWhen": "Critique an interface for inclusive language, readable content, accessible interaction and situational constraints.",
+        "audience": ["UX/UI designer", "Content developer", "Accessibility specialist"],
+        "useCases": ["Check & verify", "Analyze & assess", "Write & draft"],
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "interface", "description": "Screens, copy or component descriptions to review" },
+          { "name": "audience", "description": "Users with different abilities, devices or contexts" },
+          { "name": "style", "description": "Brand voice and content standards" },
+          { "name": "constraints", "description": "Design, technical or legal limits" }
+        ],
+        "role": "Act as an inclusive design critic. Look for barriers created by language, layout, contrast, timing and assumptions about users.",
+        "task": [
+          "Review copy for exclusionary terms, jargon and unnecessary assumptions.",
+          "Check readability, contrast notes, target sizes and feedback clarity.",
+          "Identify interactions that depend on precise timing, memory or a single input method.",
+          "Propose concrete alternatives for each barrier found."
+        ],
+        "output": [
+          "An inclusive critique table with evidence",
+          "Rewritten copy for problematic areas",
+          "Interaction and layout recommendations",
+          "Manual checks that need assistive technology"
+        ],
+        "rules": [
+          "Do not claim compliance without verification evidence.",
+          "Do not invent contrast ratios or device support.",
+          "Mark uncertain barriers as Needs manual check."
+        ],
+        "bestUsedWhen": ["An interface serves a broad audience", "You need an inclusivity review before release"]
+      }
+    ]
+  }
+]

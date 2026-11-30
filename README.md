@@ -2,7 +2,7 @@
 
 **by [Peabox Labs](https://peabox.in)**
 
-> **1,074 structured AI prompt templates across 81 categories, with a fast, filterable web app. Stored as Markdown and designed for real work.**
+> **1,118 structured AI prompt templates across 82 categories, with a fast, filterable web app. Stored as Markdown and designed for real work.**
 
 AI Prompts Library is an open-source, Markdown-first prompt knowledge base for research, software development, business strategy, HR, finance, marketing, analytics, regulated industries, professional operations, everyday life, and personal productivity.
 
@@ -34,11 +34,12 @@ The result is a library that works as both a ready-to-use collection and a refer
 
 ## Library at a glance
 
-- **1,074** individual prompt templates
-- **81** categories
+- **1,118** individual prompt templates
+- **82** categories
 - **1 Markdown page per prompt**
 - **A local web app** with search, filters, collections, variable forms and saved prompts
 - **Mostly model-agnostic** templates, plus **24 model playbooks** for six assistant families
+- **44 role playbooks** for webmasters, frontend, backend, full-stack, application, SEO, content, testing, automation, flow and UX/UI work
 - **Model fit metadata** for filtering prompts by Claude, ChatGPT / GPT, Gemini, Perplexity, Grok or open models
 - **Reusable placeholders** using `{{placeholder_name}}` (legacy single-brace variables are normalized in the app catalog)
 - **Derived metadata** for every prompt: audience, use cases, output type, difficulty, estimated time and a structural quality score
@@ -78,6 +79,10 @@ Life admin, household and personal planning, everyday decisions, image and visua
 
 Short, task-focused prompts shaped around published model capabilities: long-context analysis for Claude, template-faithful documents and spreadsheet work for GPT, multimodal and very-long-context work for Gemini, source-grounded answers for Perplexity, fast live-signal work for Grok, and efficient or offline work with DeepSeek and other open models.
 
+### Developer roles
+
+Dedicated playbooks for webmasters, frontend developers, backend developers, full-stack developers, application developers, SEO experts, content developers, testers, automation experts, flow developers and UX/UI designers. Each role gets audits, planning prompts, troubleshooting briefs and quality checks that fit its actual workflow.
+
 ### Finance and research
 
 Finance, investing, banking, insurance, fintech, company intelligence, investment research, academic research, advanced research methods, economics, and social sciences.
@@ -110,6 +115,7 @@ promptvault/
 │   ├── customer-support/
 │   ├── community-nonprofit/
 │   ├── model-playbooks/
+│   ├── developer-roles/
 │   └── ... 70 more categories
 ├── src/                      # React + TypeScript web app
 │   ├── components/
@@ -121,7 +127,8 @@ promptvault/
 │   └── build-catalog.mjs     # Rebuilds app data from Markdown + prompts.json
 ├── data/
 │   ├── new-prompts.json      # Source for the 50 added task prompts
-│   └── model-prompts.json    # Source for the 24 model playbooks
+│   ├── model-prompts.json    # Source for the 24 model playbooks
+│   └── role-prompts.json     # Source for the 44 role playbooks
 ├── public/data/catalog.json  # Generated catalog consumed by the app
 ├── docs/
 │   ├── USER_GUIDE.md
@@ -347,6 +354,8 @@ A catalog entry follows this general shape:
   "title": "Prompt title",
   "category": "Category name",
   "path": "prompts/category/01-prompt-title.md",
+  "source": "model",
+  "audience": ["AI practitioner", "Researcher"],
   "models": ["Claude"],
   "modelNote": "Why this prompt suits that model family",
   "placeholders": [
@@ -442,6 +451,8 @@ Most prompts are intentionally model-agnostic. They can be adapted for tools suc
 
 A separate **Model Playbooks** collection contains prompts written for particular capability profiles. Each one carries a `Best with` note explaining why it suits that family, and the app shows it as a model badge with a link to browse similar prompts. These notes are guidelines derived from published model features, **not** head-to-head benchmarks or claims that a prompt was tested in every model or version.
 
+A **Developer Playbooks** collection groups prompts by working role. These are workflow templates built around common responsibilities and evidence rules, not tested claims that one role or toolchain produces better results than another.
+
 Results will vary by model version, enabled tools, context-window limits, access to external sources, and organization-level policies. A prompt requiring current research will only produce source-grounded results when the chosen tool has appropriate search or document access. Confirm feature availability in your own plan before relying on a capability.
 
 ---
@@ -469,7 +480,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for the repository contribution process
 
 ## Roadmap
 
-Delivered in this release: metadata and task classification, difficulty levels, structural quality scores, related prompts, automated catalog generation, a local web interface, favourites, curated collections, model-specific playbooks and a product review.
+Delivered in this release: metadata and task classification, difficulty levels, structural quality scores, related prompts, automated catalog generation, a local web interface, favourites, curated collections, model-specific playbooks, developer role playbooks and a product review.
 
 Potential future improvements include:
 

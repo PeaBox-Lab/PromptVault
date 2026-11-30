@@ -49,6 +49,7 @@ export function QualityView({ catalog, onBack }: Props) {
             <li><Check size={14} /> All {formatNumber(catalog.quality.total)} prompts indexed for full-text search</li>
             <li><Check size={14} /> {catalog.stats.quickPrompts} new task-focused prompts added for uncovered use cases</li>
             <li><Check size={14} /> {catalog.stats.modelPrompts} model playbooks across {catalog.stats.models} assistant families</li>
+            <li><Check size={14} /> {catalog.stats.rolePrompts} role playbooks for 11 developer and delivery roles</li>
             <li><Check size={14} /> Related prompts computed from topic, use case and audience</li>
           </ul>
         </section>
@@ -70,6 +71,7 @@ export function QualityView({ catalog, onBack }: Props) {
             <li>A few titles repeat across categories; the category badge disambiguates them.</li>
             <li>Quality checks are automated structure checks, not independent expert review or model testing.</li>
             <li>Model fit notes describe published capabilities, not head-to-head benchmarks; availability changes between versions and plans.</li>
+            <li>Role playbooks are workflow guidance, not tested performance claims for a particular team or toolchain.</li>
             <li>Domain-specific prompts are decision support, not professional advice.</li>
           </ul>
           <a className="source-link" href="https://github.com/PeaBox-Lab/PromptVault/blob/main/docs/PRODUCT_REVIEW.md" target="_blank" rel="noreferrer">

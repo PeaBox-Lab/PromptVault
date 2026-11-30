@@ -24,7 +24,7 @@ This guide explains how to browse, select, customize, run, evaluate, organize, a
 
 ## 1. Understanding the library
 
-AI Prompts Library contains 1,074 individual Markdown prompt pages grouped into 81 categories. Most templates work with any assistant; a **Model Playbooks** category contains prompts written for particular model capability profiles. The web app lets you search, filter, fill variables and copy the result without reading raw Markdown.
+AI Prompts Library contains 1,118 individual Markdown prompt pages grouped into 82 categories. Most templates work with any assistant; a **Model Playbooks** category contains prompts written for particular capability profiles, and a **Developer Roles** category contains playbooks for 11 build and delivery roles. The web app lets you search, filter, fill variables and copy the result without reading raw Markdown.
 
 Start from one of three entry points:
 
@@ -79,6 +79,12 @@ Use `CATALOG.md` when you know the function or industry, such as:
 Use the **AI model** facet, or the model tiles on the home page, to narrow the library to prompts tagged for Claude, ChatGPT / GPT, Gemini, Perplexity, Grok or DeepSeek / open models. Each result shows a model badge, and the detail page has a **Model fit** panel explaining the rationale.
 
 Treat these tags as starting points, not performance guarantees. They reflect published capabilities such as long context, web citations, multimodal input, reasoning effort or offline use. Check that your model version and plan actually support the capability before relying on the prompt.
+
+### Filter by developer role in the web app
+
+Use the **Developer roles** tiles on the home page or the **Audience** facet to narrow the library to a specific working role: Webmaster, Frontend developer, Backend developer, Full-stack developer, Application developer, SEO expert, Content developer, Tester, Automation expert, Flow developer or UX/UI designer. The first audience tag on each card shows the primary role.
+
+Role prompts are workflow frameworks. They supply the structure, evidence rules and output contract; you still supply repository context, logs, metrics, research or policy details. They are not tested claims that one role or toolchain is better than another.
 
 ### Search by outcome
 
@@ -250,7 +256,7 @@ infer unavailable columns or silently remove records.
 
 ## 5. Running a prompt
 
-AI Prompts Library templates can be used with Microsoft Copilot, ChatGPT, Claude, Gemini, local models, or another compatible assistant. For model playbooks, enable the feature the prompt expects: browsing or search grounding for cited research, document or image upload for multimodal analysis, high reasoning effort for trade-off work, or a local/offline setup for private work.
+AI Prompts Library templates can be used with Microsoft Copilot, ChatGPT, Claude, Gemini, local models, or another compatible assistant. For model playbooks, enable the feature the prompt expects: browsing or search grounding for cited research, document or image upload for multimodal analysis, high reasoning effort for trade-off work, or a local/offline setup for private work. For developer role playbooks, attach the evidence the role actually uses: crawl output, repository excerpts, logs, schemas, test results, drafts or research notes.
 
 ### Basic workflow
 
@@ -676,7 +682,7 @@ from pathlib import Path
 root = Path(".")
 catalog = json.loads((root / "prompts.json").read_text(encoding="utf-8"))
 
-assert len(catalog) == 1074
+assert len(catalog) == 1118
 
 for item in catalog:
     prompt_file = root / item["path"]
@@ -710,6 +716,20 @@ playbooks = [
 
 for item in playbooks:
     print(item["title"], "->", item["modelNote"])
+```
+
+### Find prompts for a developer role
+
+Role playbook entries carry `source: "role"`, a primary `audience` value and curated `useCases`:
+
+```python
+role_playbooks = [
+    item for item in catalog
+    if item.get("source") == "role"
+]
+
+for item in role_playbooks:
+    print(item["audience"][0], "->", item["title"])
 ```
 
 ---
@@ -773,7 +793,7 @@ Make acceptance criteria observable.
 
 ### Step 6b: record model fit when it matters
 
-If a prompt depends on a particular capability, add `models` and `modelNote` to its source entry in `data/model-prompts.json` or the relevant generator source. Describe the capability, not a benchmark claim, and state what the user must enable. Run `npm run prepare-data` so the metadata reaches the app, the catalog and the Markdown page.
+If a prompt depends on a particular capability, add `models` and `modelNote` to its source entry in `data/model-prompts.json` or the relevant generator source. Describe the capability, not a benchmark claim, and state what the user must enable. If the prompt is built around a specific job role, add it to `data/role-prompts.json` with `audience`, `useCases` and evidence rules that fit that role. Run `npm run prepare-data` so the metadata reaches the app, the catalog and the Markdown page.
 
 ### Step 7: test
 
@@ -883,6 +903,10 @@ Use an exact Markdown outline or JSON schema and instruct the model not to add u
 
 Check the **Model fit** note: it may depend on browsing, file upload, extended thinking, a large context window or an offline deployment. Confirm the feature exists in your plan and model version, attach the required material, or switch to a model-agnostic prompt that fits the same use case.
 
+### A developer role playbook feels too generic
+
+Role playbooks expect role-specific evidence. Attach the material named in the prompt: crawl reports for webmasters, code excerpts for developers, metrics for testers, logs for incident reviews or drafts for content work. If the prompt still misses the mark, use the **Audience** filter to compare the same task from a neighbouring role.
+
 ---
 
 ## Final checklist
@@ -892,6 +916,7 @@ Before using a AI Prompts Library output for real work:
 - [ ] All placeholders were replaced.
 - [ ] The audience and decision are explicit.
 - [ ] Any model-specific capability is available in your current model version and plan.
+- [ ] Any role-specific evidence the prompt expects was supplied.
 - [ ] Relevant source material was supplied.
 - [ ] Facts and citations were verified.
 - [ ] Calculations were checked.

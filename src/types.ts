@@ -22,7 +22,7 @@ export type Prompt = {
   categorySlug: string
   collection: string
   path: string
-  source: 'quick' | 'library' | 'model'
+  source: 'quick' | 'library' | 'model' | 'role'
   domain: string
   audience: string[]
   useCases: string[]
@@ -61,6 +61,7 @@ export type Catalog = {
     useCases: number
     quickPrompts: number
     modelPrompts: number
+    rolePrompts: number
     models: number
   }
   categories: Category[]

@@ -22,7 +22,7 @@ The repository was an excellent **content archive** but not a product: 1,000 Mar
 
 ## The five tests we adopted
 
-1. **Findability over volume.** A smaller, well-organised set beats a pile of untested prompts. Our app indexes all 1,074 prompts for full-text search and adds nine filter facets, including AI model.
+1. **Findability over volume.** A smaller, well-organised set beats a pile of untested prompts. Our app indexes all 1,118 prompts for full-text search and adds nine filter facets, including AI model.
 2. **See the shape before committing.** Every card shows the use case, audience, difficulty, time and purpose before the prompt is opened.
 3. **Variables must be fillable.** The app builds a form from each prompt's variables, fills the prompt live and lets the user copy or open it in an assistant.
 4. **Free means free.** No account, no paywall, no API key. Favourites, recents and theme are local to the browser.
@@ -49,7 +49,8 @@ A structural audit of all 1,000 original prompts found:
 - Sort by best match, quality score, title, newest or shortest.
 - Detail view with a live variable form, progress indicator, editable filled prompt, copy/download actions and assistant deep links. Recommended assistants move to the front for model playbooks.
 - Local favourites, recently viewed and light/dark theme.
-- Curated collections: Start here, Deep research, Life admin, Visual ideas, Content engine and Model playbooks.
+- Curated collections: Start here, Deep research, Life admin, Visual ideas, Content engine, Model playbooks and Developer playbooks.
+- Dedicated home-page tiles for the 11 developer roles, linked to the audience filter.
 - Model badges on cards and a model fit panel that states why a prompt suits a family and how the capability note should be interpreted.
 - Related prompts computed from shared category, use case, audience and title tokens.
 
@@ -57,7 +58,7 @@ A structural audit of all 1,000 original prompts found:
 
 - Added **50 new task-focused prompts** across five previously uncovered categories: Everyday Life, Image & Visual Design, Social Media & Creator, Customer Support, and Community & Nonprofit. These follow Implicator's job-to-be-done style with bounded, evidence-aware instructions.
 - All new prompts are written to Markdown, indexed in `prompts.json`, listed in `CATALOG.md` and included in category READMEs by the generator.
-- Derived metadata for all 1,074 prompts: domain, target audience, use cases, output type, difficulty, estimated time and structural quality score.
+- Derived metadata for all 1,118 prompts: domain, target audience, use cases, output type, difficulty, estimated time and structural quality score.
 - Added **24 model playbooks** in a new Model Playbooks category, four prompts for each of six assistant families. These address the capability differences competitors highlight, without claiming benchmark superiority:
   - **Claude** — long-context document reconciliation, extended-thinking trade-off memos, spec-to-implementation planning and careful long-form editing.
   - **ChatGPT / GPT** — template-faithful deliverables, deep-research briefs, workbook/formula builds and paired visual campaign direction.
@@ -66,6 +67,8 @@ A structural audit of all 1,000 original prompts found:
   - **Grok** — real-time sentiment scans, breaking-news framing, tone-aware replies and multi-agent research briefs.
   - **DeepSeek / open models** — token-efficient reasoning, offline code review, small-model structured extraction and offline tutoring.
 - Model fit is based on publicly documented features and workflows (Anthropic model and extended-thinking announcements, OpenAI GPT-6.2 and deep-research notes, Google Gemini 4 documentation, Perplexity Sonar citation docs, xAI Grok and multi-agent docs, and DeepSeek reasoning-effort release notes). These are targeting hints, not rankings.
+- Added **44 developer role playbooks** in a new Developer Roles category, four prompts for each of 11 working roles: webmaster, frontend, backend, full-stack, application developer, SEO expert, content developer, tester, automation expert, flow developer and UX/UI designer. Each prompt includes bounded evidence rules and a role-specific audience, so role discovery works through the existing audience facet.
+- Role playbooks cover the unglamorous work competitors often miss: site audits, redirect cleanup, accessibility reviews, query plans, incident fix reviews, release readiness, fact-checking, exploratory testing, CI hardening, workflow edge cases and inclusive design critiques. They are workflow guidance, not claims that one role or toolchain is superior.
 
 ### Quality and honesty
 
@@ -73,10 +76,11 @@ A structural audit of all 1,000 original prompts found:
 - Prompts keep their anti-fabrication and human-review instructions in the app view.
 - No claims of model testing, expert review, accuracy or current rates are made where none exist.
 - Model playbook notes explicitly say they reflect published capabilities, not head-to-head testing, and that versions, plan access and behaviour change over time.
+- Role playbooks are hand-written workflow frameworks with structural quality checks; they have not been run against every toolchain or team process.
 
 ## What we would do next
 
-1. **Test a focused set on real models.** Start with the 24 model playbooks and 76 other high-use prompts, run each on the suggested model and a comparator with the same inputs, and publish the outputs with confidence ratings, like Implicator. Mark the rest as untested frameworks and revise any playbook whose suggested fit does not hold up.
+1. **Test a focused set on real models and roles.** Start with the 24 model playbooks, the 44 role playbooks and 32 other high-use prompts, run each with the suggested setup and a comparator using the same inputs, and publish the outputs with confidence ratings, like Implicator. Mark the rest as untested frameworks and revise any playbook whose suggested fit does not hold up.
 2. **Rewrite the generic Core templates** into task-specific prompts. The current wording asks for a "structured creative brief" even when the title promises a blog post or checklist.
 3. **Add a browser extension** that inserts a filled prompt into ChatGPT, Claude and Gemini, following the PromptVault.us workflow.
 4. **Add version history and personal collections** with export to Markdown/JSON for users who want a managed library.
@@ -91,3 +95,4 @@ A structural audit of all 1,000 original prompts found:
 - Metadata such as audience and use case is derived from category and title rules, not hand-labelled for every prompt.
 - The quality score measures structure, not correctness, usefulness or model performance.
 - Model fit is capability-based guidance, not a tested ranking. A feature documented for one model version may be absent from another plan or region.
+- Role fit is workflow-based guidance, not a validated claim about a team's tools, process or skill level.

@@ -20,6 +20,7 @@ const promptsDir = path.join(root, 'prompts')
 const catalogPath = path.join(root, 'prompts.json')
 const extrasPath = path.join(root, 'data', 'new-prompts.json')
 const modelExtrasPath = path.join(root, 'data', 'model-prompts.json')
+const roleExtrasPath = path.join(root, 'data', 'role-prompts.json')
 const webCatalogPath = path.join(root, 'public', 'data', 'catalog.json')
 
 const readText = (file) => fs.readFile(file, 'utf8')
@@ -176,6 +177,7 @@ const DOMAIN_BY_CATEGORY = {
   'customer-support': 'Business & Strategy',
   'community-and-nonprofit': 'Industry & Society',
   'model-playbooks': 'Technology & Engineering',
+  'developer-roles': 'Technology & Engineering',
 }
 
 const AUDIENCE_BY_CATEGORY = {
@@ -258,6 +260,7 @@ const AUDIENCE_BY_CATEGORY = {
   'customer-support': ['Support agent', 'Support lead', 'CX manager'],
   'community-and-nonprofit': ['Nonprofit leader', 'Grant writer', 'Volunteer coordinator'],
   'model-playbooks': ['AI practitioner', 'Developer', 'Prompt engineer'],
+  'developer-roles': ['Developer', 'Tech lead', 'Engineering manager'],
 }
 
 const USE_CASE_RULES = [
@@ -360,13 +363,14 @@ function parsePromptMarkdown(markdown) {
 function deriveMetadata(entry, parsed) {
   // Use the title and purpose only: generic instruction text in every template would
   // otherwise tag every prompt with every use case.
+  const hasCuratedMetadata = entry.source === 'model' || entry.source === 'role'
   const haystack = `${entry.title} ${parsed.purpose}`
   const derivedUseCases = USE_CASE_RULES.filter(([, pattern]) => pattern.test(haystack)).map(([tag]) => tag).slice(0, 4)
   if (!derivedUseCases.length) derivedUseCases.push('Analyze & assess')
-  const useCases = entry.source === 'model' && entry.useCases?.length ? entry.useCases : derivedUseCases
+  const useCases = hasCuratedMetadata && entry.useCases?.length ? entry.useCases : derivedUseCases
   const derivedOutputs = OUTPUT_RULES.filter(([, pattern]) => pattern.test(haystack)).map(([tag]) => tag).slice(0, 2)
   if (!derivedOutputs.length) derivedOutputs.push('Report')
-  const outputs = entry.source === 'model' && entry.outputs?.length ? entry.outputs : derivedOutputs
+  const outputs = hasCuratedMetadata && entry.outputs?.length ? entry.outputs : derivedOutputs
 
   const collection = entry.collection || 'Research Library'
   const difficulty = entry.difficulty || (
@@ -400,7 +404,7 @@ function deriveMetadata(entry, parsed) {
 
   return {
     domain: DOMAIN_BY_CATEGORY[path.posix.basename(path.posix.dirname(entry.path))] || 'Industry & Society',
-    audience: entry.source === 'model' && entry.audience?.length
+    audience: hasCuratedMetadata && entry.audience?.length
       ? entry.audience
       : AUDIENCE_BY_CATEGORY[path.posix.basename(path.posix.dirname(entry.path))] || ['Professional', 'Team lead'],
     useCases,
@@ -540,7 +544,11 @@ function renderCatalogMd(categories) {
 }
 
 async function materialiseExtras(baseEntries) {
-  const extras = [...await readJson(extrasPath), ...await readJson(modelExtrasPath)]
+  const extras = [
+    ...await readJson(extrasPath),
+    ...await readJson(modelExtrasPath),
+    ...await readJson(roleExtrasPath),
+  ]
   const existingIds = new Set(baseEntries.map((entry) => entry.id))
   const entries = [...baseEntries]
 
@@ -567,6 +575,7 @@ async function materialiseExtras(baseEntries) {
         ...(prompt.modelNote ? { modelNote: prompt.modelNote } : {}),
         ...(prompt.audience ? { audience: prompt.audience } : {}),
         ...(prompt.useCases ? { useCases: prompt.useCases } : {}),
+        ...(prompt.outputs ? { outputs: prompt.outputs } : {}),
       })
     }
     await writeText(path.join(dir, 'README.md'), renderCategoryReadme(group, group.prompts))
@@ -592,6 +601,7 @@ function selectCurated(prompts) {
     'create-visuals': pick((prompt) => prompt.domain === 'Writing & Communication' && prompt.useCases.includes('Design visuals'), 8),
     'content-engine': pick((prompt) => ['writing', 'marketing', 'social-media-and-creator', 'content-research'].includes(prompt.categorySlug), 8),
     'model-playbooks': pick((prompt) => prompt.categorySlug === 'model-playbooks', 8),
+    'developer-playbooks': pick((prompt) => prompt.source === 'role', 8),
   }
 }
 
@@ -672,6 +682,7 @@ async function main() {
       useCases: useCases.length,
       quickPrompts: prompts.filter((prompt) => prompt.source === 'quick').length,
       modelPrompts: prompts.filter((prompt) => prompt.source === 'model').length,
+      rolePrompts: prompts.filter((prompt) => prompt.source === 'role').length,
       models: models.length,
     },
     categories,
@@ -688,7 +699,7 @@ async function main() {
 
   await writeJson(webCatalogPath, catalog, false)
   await writeText(path.join(root, 'CATALOG.md'), renderCatalogMd(categories))
-  console.log(`Built catalog: ${prompts.length} prompts, ${categories.length} categories, ${catalog.stats.quickPrompts} task prompts, ${catalog.stats.modelPrompts} model playbooks.`)
+  console.log(`Built catalog: ${prompts.length} prompts, ${categories.length} categories, ${catalog.stats.quickPrompts} task prompts, ${catalog.stats.modelPrompts} model playbooks, ${catalog.stats.rolePrompts} role playbooks.`)
 }
 
 main().catch((error) => {

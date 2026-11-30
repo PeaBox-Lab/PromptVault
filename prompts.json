@@ -15750,5 +15750,1105 @@
       "Write & draft",
       "Check & verify"
     ]
+  },
+  {
+    "id": "developer-roles-01",
+    "title": "Site Health and Maintenance Audit",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/01-site-health-maintenance-audit.md",
+    "placeholders": [
+      "site",
+      "platform",
+      "evidence_or_data",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Webmaster",
+      "Site owner",
+      "IT manager"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Check & verify",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "developer-roles-02",
+    "title": "Broken Link and Redirect Cleanup Plan",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/02-broken-link-redirect-cleanup.md",
+    "placeholders": [
+      "crawl_report",
+      "site",
+      "platform",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Webmaster",
+      "SEO expert",
+      "Content developer"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Plan & organize",
+      "Analyze & assess"
+    ]
+  },
+  {
+    "id": "developer-roles-03",
+    "title": "Core Web Vitals Triage Report",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/03-core-web-vitals-triage.md",
+    "placeholders": [
+      "performance_data",
+      "page_templates",
+      "tech_stack",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Webmaster",
+      "Frontend developer",
+      "Performance analyst"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Decide & compare",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "developer-roles-04",
+    "title": "CMS Content Migration Checklist",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/04-cms-content-migration-checklist.md",
+    "placeholders": [
+      "source_system",
+      "target_system",
+      "content_sample",
+      "deadline"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Webmaster",
+      "Content developer",
+      "Project manager"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Check & verify",
+      "Analyze & assess"
+    ]
+  },
+  {
+    "id": "developer-roles-05",
+    "title": "Component Accessibility Review",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/05-component-accessibility-review.md",
+    "placeholders": [
+      "component",
+      "tech_stack",
+      "interaction",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Frontend developer",
+      "UX/UI designer",
+      "Tester"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Analyze & assess",
+      "Build & code"
+    ]
+  },
+  {
+    "id": "developer-roles-06",
+    "title": "Responsive Layout Debug Brief",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/06-responsive-layout-debug-brief.md",
+    "placeholders": [
+      "screenshots",
+      "css_context",
+      "devices",
+      "expected_result"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Frontend developer",
+      "UX/UI designer",
+      "Webmaster"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Build & code",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "developer-roles-07",
+    "title": "State Management Refactor Plan",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/07-state-management-refactor-plan.md",
+    "placeholders": [
+      "codebase",
+      "tech_stack",
+      "symptoms",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Frontend developer",
+      "Full-stack developer",
+      "Tech lead"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Build & code",
+      "Decide & compare"
+    ]
+  },
+  {
+    "id": "developer-roles-08",
+    "title": "Frontend Performance Budget Check",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/08-frontend-performance-budget-check.md",
+    "placeholders": [
+      "bundle_report",
+      "tech_stack",
+      "targets",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Frontend developer",
+      "Webmaster",
+      "Performance analyst"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Decide & compare",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "developer-roles-09",
+    "title": "API Contract and Error Model Design",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/09-api-contract-error-model.md",
+    "placeholders": [
+      "api",
+      "endpoints",
+      "clients",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Backend developer",
+      "Full-stack developer",
+      "API designer"
+    ],
+    "useCases": [
+      "Build & code",
+      "Plan & organize",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "developer-roles-10",
+    "title": "Database Query Optimization Plan",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/10-database-query-optimization-plan.md",
+    "placeholders": [
+      "query",
+      "schema",
+      "execution_plan",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Backend developer",
+      "Database engineer",
+      "Tech lead"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Build & code",
+      "Decide & compare"
+    ]
+  },
+  {
+    "id": "developer-roles-11",
+    "title": "Background Job Failure Postmortem",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/11-background-job-failure-postmortem.md",
+    "placeholders": [
+      "job",
+      "logs",
+      "impact",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Backend developer",
+      "Platform engineer",
+      "Engineering manager"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Plan & organize",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "developer-roles-12",
+    "title": "Service Authentication Threat Model",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/12-service-authentication-threat-model.md",
+    "placeholders": [
+      "service",
+      "auth_design",
+      "data",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Backend developer",
+      "Security engineer",
+      "Architect"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Analyze & assess",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "developer-roles-13",
+    "title": "End-to-End Feature Slice Plan",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/13-end-to-end-feature-slice-plan.md",
+    "placeholders": [
+      "feature",
+      "tech_stack",
+      "repo_context",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Full-stack developer",
+      "Product manager",
+      "Tech lead"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Build & code",
+      "Decide & compare"
+    ]
+  },
+  {
+    "id": "developer-roles-14",
+    "title": "Data Flow and Contract Alignment Map",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/14-data-flow-contract-alignment-map.md",
+    "placeholders": [
+      "feature_or_system",
+      "codebase",
+      "tech_stack",
+      "symptoms"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Full-stack developer",
+      "Backend developer",
+      "Frontend developer"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Plan & organize",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "developer-roles-15",
+    "title": "Local Environment Setup Guide",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/15-local-environment-setup-guide.md",
+    "placeholders": [
+      "repo_context",
+      "tech_stack",
+      "platform",
+      "known_issues"
+    ],
+    "difficulty": "Starter",
+    "audience": [
+      "Full-stack developer",
+      "Application developer",
+      "New team member"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Learn & teach",
+      "Write & draft"
+    ]
+  },
+  {
+    "id": "developer-roles-16",
+    "title": "Production Incident Fix Review",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/16-production-incident-fix-review.md",
+    "placeholders": [
+      "incident",
+      "fix",
+      "evidence_or_data",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Full-stack developer",
+      "Tech lead",
+      "Engineering manager"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Analyze & assess",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "developer-roles-17",
+    "title": "Requirements to Use Case Map",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/17-requirements-to-use-case-map.md",
+    "placeholders": [
+      "requirements",
+      "users",
+      "product",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Application developer",
+      "Product manager",
+      "Business analyst"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Plan & organize",
+      "Write & draft"
+    ]
+  },
+  {
+    "id": "developer-roles-18",
+    "title": "Offline-First App Design Brief",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/18-offline-first-app-design-brief.md",
+    "placeholders": [
+      "product",
+      "data",
+      "tech_stack",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Application developer",
+      "Mobile developer",
+      "Product manager"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Design visuals",
+      "Decide & compare"
+    ]
+  },
+  {
+    "id": "developer-roles-19",
+    "title": "App Release Readiness Checklist",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/19-app-release-readiness-checklist.md",
+    "placeholders": [
+      "release",
+      "changes",
+      "evidence_or_data",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Application developer",
+      "Release manager",
+      "Tester"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Plan & organize",
+      "Analyze & assess"
+    ]
+  },
+  {
+    "id": "developer-roles-20",
+    "title": "SDK Integration Troubleshooting Plan",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/20-sdk-integration-troubleshooting-plan.md",
+    "placeholders": [
+      "sdk",
+      "integration_code",
+      "errors",
+      "documentation"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Application developer",
+      "Integration engineer",
+      "Tester"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Check & verify",
+      "Build & code"
+    ]
+  },
+  {
+    "id": "developer-roles-21",
+    "title": "Keyword Intent and Content Gap Map",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/21-keyword-intent-content-gap-map.md",
+    "placeholders": [
+      "keywords",
+      "site",
+      "existing_content",
+      "goal"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "SEO expert",
+      "Content developer",
+      "Marketer"
+    ],
+    "useCases": [
+      "Research",
+      "Analyze & assess",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "developer-roles-22",
+    "title": "On-Page SEO Audit Brief",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/22-on-page-seo-audit-brief.md",
+    "placeholders": [
+      "page",
+      "page_content",
+      "site",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "SEO expert",
+      "Webmaster",
+      "Content developer"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Analyze & assess",
+      "Write & draft"
+    ]
+  },
+  {
+    "id": "developer-roles-23",
+    "title": "Technical SEO Crawl Triage",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/23-technical-seo-crawl-triage.md",
+    "placeholders": [
+      "crawl_data",
+      "site",
+      "server_data",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "SEO expert",
+      "Webmaster",
+      "Developer"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Plan & organize",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "developer-roles-24",
+    "title": "Content Refresh Priority Plan",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/24-content-refresh-priority-plan.md",
+    "placeholders": [
+      "content_inventory",
+      "performance_data",
+      "goal",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "SEO expert",
+      "Content developer",
+      "Editor"
+    ],
+    "useCases": [
+      "Decide & compare",
+      "Plan & organize",
+      "Analyze & assess"
+    ]
+  },
+  {
+    "id": "developer-roles-25",
+    "title": "Search Intent Content Brief",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/25-search-intent-content-brief.md",
+    "placeholders": [
+      "query",
+      "audience",
+      "source",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Content developer",
+      "SEO expert",
+      "Writer"
+    ],
+    "useCases": [
+      "Write & draft",
+      "Research",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "developer-roles-26",
+    "title": "Editorial Tone Calibration",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/26-editorial-tone-calibration.md",
+    "placeholders": [
+      "source",
+      "tone",
+      "audience",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Content developer",
+      "Editor",
+      "Brand manager"
+    ],
+    "useCases": [
+      "Write & draft",
+      "Analyze & assess",
+      "Summarize & extract"
+    ]
+  },
+  {
+    "id": "developer-roles-27",
+    "title": "Multichannel Content Repurposing Plan",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/27-multichannel-repurposing-plan.md",
+    "placeholders": [
+      "source",
+      "platform",
+      "audience",
+      "constraints"
+    ],
+    "difficulty": "Starter",
+    "audience": [
+      "Content developer",
+      "Social media manager",
+      "Marketer"
+    ],
+    "useCases": [
+      "Brainstorm & create",
+      "Write & draft",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "developer-roles-28",
+    "title": "Accuracy and Fact-Check Pass",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/28-accuracy-fact-check-pass.md",
+    "placeholders": [
+      "source",
+      "known_facts",
+      "audience",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Content developer",
+      "Fact checker",
+      "Editor"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Analyze & assess",
+      "Write & draft"
+    ]
+  },
+  {
+    "id": "developer-roles-29",
+    "title": "Test Strategy from Acceptance Criteria",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/29-test-strategy-from-acceptance-criteria.md",
+    "placeholders": [
+      "feature",
+      "acceptance_criteria",
+      "tech_stack",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Tester",
+      "QA engineer",
+      "Product owner"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Check & verify",
+      "Analyze & assess"
+    ]
+  },
+  {
+    "id": "developer-roles-30",
+    "title": "Exploratory Testing Charter",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/30-exploratory-testing-charter.md",
+    "placeholders": [
+      "feature_or_system",
+      "risk",
+      "time_horizon",
+      "evidence_or_data"
+    ],
+    "difficulty": "Starter",
+    "audience": [
+      "Tester",
+      "QA engineer",
+      "Product owner"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Check & verify",
+      "Brainstorm & create"
+    ]
+  },
+  {
+    "id": "developer-roles-31",
+    "title": "Regression Suite Rationalization Plan",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/31-regression-suite-rationalization.md",
+    "placeholders": [
+      "suite",
+      "evidence_or_data",
+      "risk",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Tester",
+      "Automation expert",
+      "Engineering manager"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Decide & compare",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "developer-roles-32",
+    "title": "Bug Report Quality Template",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/32-bug-report-quality-template.md",
+    "placeholders": [
+      "customer_issue",
+      "environment",
+      "steps",
+      "ticket_history"
+    ],
+    "difficulty": "Starter",
+    "audience": [
+      "Tester",
+      "Developer",
+      "Support agent"
+    ],
+    "useCases": [
+      "Write & draft",
+      "Check & verify",
+      "Communicate"
+    ]
+  },
+  {
+    "id": "developer-roles-33",
+    "title": "Automation Opportunity Assessment",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/33-automation-opportunity-assessment.md",
+    "placeholders": [
+      "task",
+      "evidence_or_data",
+      "tools",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Automation expert",
+      "Operations manager",
+      "Developer"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Decide & compare",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "developer-roles-34",
+    "title": "CI Pipeline Hardening Plan",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/34-ci-pipeline-hardening-plan.md",
+    "placeholders": [
+      "pipeline",
+      "evidence_or_data",
+      "tech_stack",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Automation expert",
+      "DevOps engineer",
+      "Developer"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Plan & organize",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "developer-roles-35",
+    "title": "No-Code Workflow Design Brief",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/35-no-code-workflow-design-brief.md",
+    "placeholders": [
+      "task",
+      "tools",
+      "data",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Automation expert",
+      "No-code builder",
+      "Operations manager"
+    ],
+    "useCases": [
+      "Automate",
+      "Plan & organize",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "developer-roles-36",
+    "title": "Flaky Test Stabilization Plan",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/36-flaky-test-stabilization-plan.md",
+    "placeholders": [
+      "tests",
+      "logs",
+      "environment",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Automation expert",
+      "Tester",
+      "Developer"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Check & verify",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "developer-roles-37",
+    "title": "Conversation Flow Blueprint",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/37-conversation-flow-blueprint.md",
+    "placeholders": [
+      "goal",
+      "audience",
+      "channels",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Flow developer",
+      "Conversational designer",
+      "Product manager"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Design visuals",
+      "Write & draft"
+    ]
+  },
+  {
+    "id": "developer-roles-38",
+    "title": "Form and Intake Flow Design",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/38-form-and-intake-flow-design.md",
+    "placeholders": [
+      "goal",
+      "fields",
+      "audience",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Flow developer",
+      "UX/UI designer",
+      "Operations manager"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Design visuals",
+      "Decide & compare"
+    ]
+  },
+  {
+    "id": "developer-roles-39",
+    "title": "Workflow Branching and Edge-Case Map",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/39-workflow-branching-edge-case-map.md",
+    "placeholders": [
+      "workflow",
+      "data",
+      "rules",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "Flow developer",
+      "Automation expert",
+      "Tester"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Check & verify",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "developer-roles-40",
+    "title": "Handoff and Fallback Flow Specification",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/40-handoff-fallback-flow-spec.md",
+    "placeholders": [
+      "flow",
+      "failure_modes",
+      "team",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "Flow developer",
+      "Automation expert",
+      "Support lead"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Check & verify",
+      "Communicate"
+    ]
+  },
+  {
+    "id": "developer-roles-41",
+    "title": "User Journey Friction Audit",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/41-user-journey-friction-audit.md",
+    "placeholders": [
+      "journey",
+      "evidence_or_data",
+      "user_goal",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "UX/UI designer",
+      "Product manager",
+      "UX researcher"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Design visuals",
+      "Decide & compare"
+    ]
+  },
+  {
+    "id": "developer-roles-42",
+    "title": "Design System Component Spec",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/42-design-system-component-spec.md",
+    "placeholders": [
+      "component",
+      "design_tokens",
+      "states",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "audience": [
+      "UX/UI designer",
+      "Frontend developer",
+      "Design system lead"
+    ],
+    "useCases": [
+      "Write & draft",
+      "Design visuals",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "developer-roles-43",
+    "title": "Wireframe to Prototype Review",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/43-wireframe-to-prototype-review.md",
+    "placeholders": [
+      "wireframe",
+      "user_goal",
+      "audience",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "UX/UI designer",
+      "Product manager",
+      "Tester"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Design visuals",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "developer-roles-44",
+    "title": "Inclusive UI Critique Checklist",
+    "category": "Developer Roles",
+    "collection": "Developer Playbooks",
+    "source": "role",
+    "path": "prompts/developer-roles/44-inclusive-ui-critique-checklist.md",
+    "placeholders": [
+      "interface",
+      "audience",
+      "style",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "audience": [
+      "UX/UI designer",
+      "Content developer",
+      "Accessibility specialist"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Analyze & assess",
+      "Write & draft"
+    ]
   }
 ]

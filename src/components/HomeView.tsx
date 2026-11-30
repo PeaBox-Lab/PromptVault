@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, BookOpen, Bot, Compass, Heart, Layers3, Search, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { ArrowRight, BookOpen, Bot, Code2, Compass, Heart, Layers3, Search, ShieldCheck, Sparkles, Users } from 'lucide-react'
 import type { Catalog, Prompt } from '../types'
 import { formatNumber } from '../lib/prompt'
 import { PromptCard } from './PromptCard'
@@ -12,6 +12,7 @@ export const collectionInfo: Record<string, { title: string; description: string
   'create-visuals': { title: 'Visual ideas', description: 'Image prompts with art direction built in.', icon: Sparkles },
   'content-engine': { title: 'Content engine', description: 'Write, repurpose and distribute faster.', icon: BookOpen },
   'model-playbooks': { title: 'Model playbooks', description: 'Prompts shaped around what each assistant does well.', icon: Bot },
+  'developer-playbooks': { title: 'Developer playbooks', description: 'Role-specific prompts for the people who build and ship software.', icon: Code2 },
 }
 
 const roles = ['Founder', 'Developer', 'Marketer', 'Product manager', 'Researcher', 'HR manager', 'Student', 'Content creator']
@@ -23,6 +24,34 @@ const modelInitials: Record<string, string> = {
   Perplexity: 'Px',
   Grok: 'Gr',
   'DeepSeek / Open models': 'DS',
+}
+
+const developerRoles = [
+  'Webmaster',
+  'Frontend developer',
+  'Backend developer',
+  'Full-stack developer',
+  'Application developer',
+  'SEO expert',
+  'Content developer',
+  'Tester',
+  'Automation expert',
+  'Flow developer',
+  'UX/UI designer',
+]
+
+const roleInitials: Record<string, string> = {
+  Webmaster: 'WM',
+  'Frontend developer': 'FE',
+  'Backend developer': 'BE',
+  'Full-stack developer': 'FS',
+  'Application developer': 'AP',
+  'SEO expert': 'SE',
+  'Content developer': 'CO',
+  Tester: 'QA',
+  'Automation expert': 'AU',
+  'Flow developer': 'FL',
+  'UX/UI designer': 'UX',
 }
 
 type Props = {
@@ -42,7 +71,7 @@ export function HomeView({ catalog, recent, favorites, onSearch, onFilter, onOpe
   const byId = new Map(catalog.prompts.map((prompt) => [prompt.id, prompt]))
   const getPrompts = (ids: string[]) => ids.map((id) => byId.get(id)).filter((item): item is Prompt => Boolean(item))
   const newest = catalog.prompts
-    .filter((prompt) => prompt.source === 'quick' || prompt.source === 'model')
+    .filter((prompt) => prompt.source === 'quick' || prompt.source === 'model' || prompt.source === 'role')
     .slice(-6)
     .reverse()
   const useCaseCounts = new Map<string, number>()
@@ -104,6 +133,26 @@ export function HomeView({ catalog, recent, favorites, onSearch, onFilter, onOpe
               <span className="tile-icon">{role.slice(0, 1)}</span>
               <strong>{role}</strong>
               <small>Explore prompts</small>
+              <ArrowRight size={16} />
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-section">
+        <div className="section-head">
+          <div>
+            <span className="section-kicker"><Code2 size={14} /> Developer roles</span>
+            <h2>Prompts by build role</h2>
+          </div>
+          <p>Four focused playbooks each for webmasters, frontend, backend, full-stack, application, SEO, content, testing, automation, flow and UX/UI work.</p>
+        </div>
+        <div className="tile-grid role-tile-grid">
+          {developerRoles.map((role) => (
+            <button type="button" className="tile" key={role} onClick={() => onFilter('audience', role)}>
+              <span className="tile-icon">{roleInitials[role] || role.slice(0, 2)}</span>
+              <strong>{role}</strong>
+              <small>{catalog.prompts.filter((prompt) => prompt.audience.includes(role)).length} prompts</small>
               <ArrowRight size={16} />
             </button>
           ))}
@@ -221,7 +270,7 @@ export function HomeView({ catalog, recent, favorites, onSearch, onFilter, onOpe
             <span className="section-kicker"><Sparkles size={14} /> Just added</span>
             <h2>New use cases</h2>
           </div>
-          <p>Task-focused prompts for everyday life, visuals, creators, support and model-specific workflows.</p>
+          <p>Fresh task prompts, model playbooks and role-specific developer workflows.</p>
         </div>
         <div className="card-grid">
           {newest.map((prompt) => (
