@@ -14358,5 +14358,1397 @@
       "success_measures",
       "time_horizon"
     ]
+  },
+  {
+    "id": "everyday-life-01",
+    "title": "Suspicious Message Check",
+    "category": "Everyday Life",
+    "collection": "Quick Prompts",
+    "path": "prompts/everyday-life/01-suspicious-message-check.md",
+    "placeholders": [
+      "message",
+      "context",
+      "geography",
+      "constraints"
+    ]
+  },
+  {
+    "id": "everyday-life-02",
+    "title": "Subscription Audit",
+    "category": "Everyday Life",
+    "collection": "Quick Prompts",
+    "path": "prompts/everyday-life/02-subscription-audit.md",
+    "placeholders": [
+      "source",
+      "time_horizon",
+      "constraints",
+      "criteria"
+    ]
+  },
+  {
+    "id": "everyday-life-03",
+    "title": "Bill and Fee Audit",
+    "category": "Everyday Life",
+    "collection": "Quick Prompts",
+    "path": "prompts/everyday-life/03-bill-and-fee-audit.md",
+    "placeholders": [
+      "source",
+      "context",
+      "criteria",
+      "geography"
+    ]
+  },
+  {
+    "id": "everyday-life-04",
+    "title": "Emergency Fund Plan",
+    "category": "Everyday Life",
+    "collection": "Quick Prompts",
+    "path": "prompts/everyday-life/04-emergency-fund-plan.md",
+    "placeholders": [
+      "context",
+      "time_horizon",
+      "constraints",
+      "objective"
+    ]
+  },
+  {
+    "id": "everyday-life-05",
+    "title": "Travel Day Planner",
+    "category": "Everyday Life",
+    "collection": "Quick Prompts",
+    "path": "prompts/everyday-life/05-travel-day-planner.md",
+    "placeholders": [
+      "geography",
+      "constraints",
+      "audience",
+      "time_horizon",
+      "objective"
+    ]
+  },
+  {
+    "id": "everyday-life-06",
+    "title": "Home Maintenance Prioritizer",
+    "category": "Everyday Life",
+    "collection": "Quick Prompts",
+    "path": "prompts/everyday-life/06-home-maintenance-prioritizer.md",
+    "placeholders": [
+      "context",
+      "constraints",
+      "geography",
+      "objective"
+    ]
+  },
+  {
+    "id": "everyday-life-07",
+    "title": "Insurance Coverage Questions",
+    "category": "Everyday Life",
+    "collection": "Quick Prompts",
+    "path": "prompts/everyday-life/07-insurance-coverage-questions.md",
+    "placeholders": [
+      "source",
+      "objective",
+      "context",
+      "constraints"
+    ]
+  },
+  {
+    "id": "everyday-life-08",
+    "title": "Appointment Prep",
+    "category": "Everyday Life",
+    "collection": "Quick Prompts",
+    "path": "prompts/everyday-life/08-appointment-prep.md",
+    "placeholders": [
+      "context",
+      "audience",
+      "objective",
+      "constraints"
+    ]
+  },
+  {
+    "id": "everyday-life-09",
+    "title": "Pantry Recipe Planner",
+    "category": "Everyday Life",
+    "collection": "Quick Prompts",
+    "path": "prompts/everyday-life/09-pantry-recipe-planner.md",
+    "placeholders": [
+      "source",
+      "audience",
+      "constraints",
+      "objective"
+    ]
+  },
+  {
+    "id": "everyday-life-10",
+    "title": "Family Logistics Week",
+    "category": "Everyday Life",
+    "collection": "Quick Prompts",
+    "path": "prompts/everyday-life/10-family-logistics-week.md",
+    "placeholders": [
+      "source",
+      "constraints",
+      "audience",
+      "time_horizon"
+    ]
+  },
+  {
+    "id": "image-and-visual-design-01",
+    "title": "Photorealistic Portrait Prompt",
+    "category": "Image & Visual Design",
+    "collection": "Quick Prompts",
+    "path": "prompts/image-and-visual-design/01-photorealistic-portrait.md",
+    "placeholders": [
+      "image_subject",
+      "setting",
+      "light",
+      "lens",
+      "style",
+      "negative"
+    ]
+  },
+  {
+    "id": "image-and-visual-design-02",
+    "title": "Product Hero Shot",
+    "category": "Image & Visual Design",
+    "collection": "Quick Prompts",
+    "path": "prompts/image-and-visual-design/02-product-hero-shot.md",
+    "placeholders": [
+      "product",
+      "audience",
+      "style",
+      "background",
+      "light",
+      "platform",
+      "negative"
+    ]
+  },
+  {
+    "id": "image-and-visual-design-03",
+    "title": "Landing Page Hero Visual",
+    "category": "Image & Visual Design",
+    "collection": "Quick Prompts",
+    "path": "prompts/image-and-visual-design/03-landing-page-hero-visual.md",
+    "placeholders": [
+      "objective",
+      "audience",
+      "style",
+      "composition",
+      "platform",
+      "negative"
+    ]
+  },
+  {
+    "id": "image-and-visual-design-04",
+    "title": "Editorial Illustration",
+    "category": "Image & Visual Design",
+    "collection": "Quick Prompts",
+    "path": "prompts/image-and-visual-design/04-editorial-illustration.md",
+    "placeholders": [
+      "subject",
+      "audience",
+      "style",
+      "palette",
+      "composition",
+      "negative"
+    ]
+  },
+  {
+    "id": "image-and-visual-design-05",
+    "title": "Visual Identity Directions",
+    "category": "Image & Visual Design",
+    "collection": "Quick Prompts",
+    "path": "prompts/image-and-visual-design/05-visual-identity-directions.md",
+    "placeholders": [
+      "subject",
+      "audience",
+      "objective",
+      "style",
+      "constraints",
+      "negative"
+    ]
+  },
+  {
+    "id": "image-and-visual-design-06",
+    "title": "Social Carousel Visual Plan",
+    "category": "Image & Visual Design",
+    "collection": "Quick Prompts",
+    "path": "prompts/image-and-visual-design/06-social-carousel-visual.md",
+    "placeholders": [
+      "subject",
+      "audience",
+      "platform",
+      "style",
+      "objective",
+      "negative"
+    ]
+  },
+  {
+    "id": "image-and-visual-design-07",
+    "title": "Event Poster Visual",
+    "category": "Image & Visual Design",
+    "collection": "Quick Prompts",
+    "path": "prompts/image-and-visual-design/07-event-poster-visual.md",
+    "placeholders": [
+      "subject",
+      "audience",
+      "geography",
+      "style",
+      "composition",
+      "negative"
+    ]
+  },
+  {
+    "id": "image-and-visual-design-08",
+    "title": "Before and After Scene Pair",
+    "category": "Image & Visual Design",
+    "collection": "Quick Prompts",
+    "path": "prompts/image-and-visual-design/08-before-after-scene.md",
+    "placeholders": [
+      "subject",
+      "objective",
+      "style",
+      "light",
+      "composition",
+      "negative"
+    ]
+  },
+  {
+    "id": "image-and-visual-design-09",
+    "title": "Textured Background Prompt",
+    "category": "Image & Visual Design",
+    "collection": "Quick Prompts",
+    "path": "prompts/image-and-visual-design/09-textured-background.md",
+    "placeholders": [
+      "style",
+      "palette",
+      "light",
+      "platform",
+      "negative"
+    ]
+  },
+  {
+    "id": "image-and-visual-design-10",
+    "title": "Image Revision Brief",
+    "category": "Image & Visual Design",
+    "collection": "Quick Prompts",
+    "path": "prompts/image-and-visual-design/10-image-revision-brief.md",
+    "placeholders": [
+      "source",
+      "objective",
+      "constraints",
+      "negative",
+      "style"
+    ]
+  },
+  {
+    "id": "social-media-and-creator-01",
+    "title": "LinkedIn Post from Notes",
+    "category": "Social Media & Creator",
+    "collection": "Quick Prompts",
+    "path": "prompts/social-media-and-creator/01-linkedin-post-from-notes.md",
+    "placeholders": [
+      "source",
+      "audience",
+      "objective",
+      "tone",
+      "constraints"
+    ]
+  },
+  {
+    "id": "social-media-and-creator-02",
+    "title": "Thread from Article",
+    "category": "Social Media & Creator",
+    "collection": "Quick Prompts",
+    "path": "prompts/social-media-and-creator/02-x-thread-from-article.md",
+    "placeholders": [
+      "source",
+      "audience",
+      "objective",
+      "constraints"
+    ]
+  },
+  {
+    "id": "social-media-and-creator-03",
+    "title": "Instagram Caption Set",
+    "category": "Social Media & Creator",
+    "collection": "Quick Prompts",
+    "path": "prompts/social-media-and-creator/03-instagram-caption-set.md",
+    "placeholders": [
+      "subject",
+      "audience",
+      "objective",
+      "tone",
+      "constraints",
+      "negative"
+    ]
+  },
+  {
+    "id": "social-media-and-creator-04",
+    "title": "Short Video Hook Script",
+    "category": "Social Media & Creator",
+    "collection": "Quick Prompts",
+    "path": "prompts/social-media-and-creator/04-short-video-hook-script.md",
+    "placeholders": [
+      "subject",
+      "audience",
+      "platform",
+      "objective",
+      "constraints"
+    ]
+  },
+  {
+    "id": "social-media-and-creator-05",
+    "title": "Newsletter Issue Planner",
+    "category": "Social Media & Creator",
+    "collection": "Quick Prompts",
+    "path": "prompts/social-media-and-creator/05-newsletter-issue-planner.md",
+    "placeholders": [
+      "subject",
+      "audience",
+      "source",
+      "objective",
+      "constraints"
+    ]
+  },
+  {
+    "id": "social-media-and-creator-06",
+    "title": "Content Repurposing Map",
+    "category": "Social Media & Creator",
+    "collection": "Quick Prompts",
+    "path": "prompts/social-media-and-creator/06-content-repurposing-map.md",
+    "placeholders": [
+      "source",
+      "platform",
+      "audience",
+      "constraints"
+    ]
+  },
+  {
+    "id": "social-media-and-creator-07",
+    "title": "Brand Deal Question List",
+    "category": "Social Media & Creator",
+    "collection": "Quick Prompts",
+    "path": "prompts/social-media-and-creator/07-brand-deal-review.md",
+    "placeholders": [
+      "source",
+      "audience",
+      "objective",
+      "constraints",
+      "geography"
+    ]
+  },
+  {
+    "id": "social-media-and-creator-08",
+    "title": "Comment Reply Playbook",
+    "category": "Social Media & Creator",
+    "collection": "Quick Prompts",
+    "path": "prompts/social-media-and-creator/08-comment-reply-playbook.md",
+    "placeholders": [
+      "source",
+      "audience",
+      "tone",
+      "constraints",
+      "objective"
+    ]
+  },
+  {
+    "id": "social-media-and-creator-09",
+    "title": "30-Day Content Calendar",
+    "category": "Social Media & Creator",
+    "collection": "Quick Prompts",
+    "path": "prompts/social-media-and-creator/09-content-calendar-30-day.md",
+    "placeholders": [
+      "audience",
+      "platform",
+      "source",
+      "constraints",
+      "objective"
+    ]
+  },
+  {
+    "id": "customer-support-01",
+    "title": "Angry Customer Reply",
+    "category": "Customer Support",
+    "collection": "Quick Prompts",
+    "path": "prompts/customer-support/01-angry-customer-reply.md",
+    "placeholders": [
+      "customer_issue",
+      "ticket_history",
+      "policy",
+      "audience",
+      "constraints"
+    ]
+  },
+  {
+    "id": "customer-support-02",
+    "title": "Support Ticket Triage",
+    "category": "Customer Support",
+    "collection": "Quick Prompts",
+    "path": "prompts/customer-support/02-ticket-triage.md",
+    "placeholders": [
+      "source",
+      "criteria",
+      "context",
+      "constraints"
+    ]
+  },
+  {
+    "id": "customer-support-03",
+    "title": "Refund Decision Brief",
+    "category": "Customer Support",
+    "collection": "Quick Prompts",
+    "path": "prompts/customer-support/03-refund-decision-brief.md",
+    "placeholders": [
+      "ticket_history",
+      "policy",
+      "customer_issue",
+      "constraints"
+    ]
+  },
+  {
+    "id": "customer-support-04",
+    "title": "Escalation Handoff Note",
+    "category": "Customer Support",
+    "collection": "Quick Prompts",
+    "path": "prompts/customer-support/04-escalation-handoff.md",
+    "placeholders": [
+      "ticket_history",
+      "objective",
+      "constraints",
+      "audience"
+    ]
+  },
+  {
+    "id": "customer-support-05",
+    "title": "Support Macro Library",
+    "category": "Customer Support",
+    "collection": "Quick Prompts",
+    "path": "prompts/customer-support/05-support-macro-library.md",
+    "placeholders": [
+      "source",
+      "policy",
+      "tone",
+      "constraints",
+      "output_format"
+    ]
+  },
+  {
+    "id": "customer-support-06",
+    "title": "Service Outage Update",
+    "category": "Customer Support",
+    "collection": "Quick Prompts",
+    "path": "prompts/customer-support/06-service-outage-update.md",
+    "placeholders": [
+      "context",
+      "audience",
+      "time_horizon",
+      "constraints"
+    ]
+  },
+  {
+    "id": "customer-support-07",
+    "title": "Churn Risk Reply",
+    "category": "Customer Support",
+    "collection": "Quick Prompts",
+    "path": "prompts/customer-support/07-churn-save-reply.md",
+    "placeholders": [
+      "customer_issue",
+      "ticket_history",
+      "policy",
+      "constraints"
+    ]
+  },
+  {
+    "id": "customer-support-08",
+    "title": "Bug Report Request",
+    "category": "Customer Support",
+    "collection": "Quick Prompts",
+    "path": "prompts/customer-support/08-bug-report-request.md",
+    "placeholders": [
+      "customer_issue",
+      "context",
+      "constraints"
+    ]
+  },
+  {
+    "id": "customer-support-09",
+    "title": "CSAT Follow-Up",
+    "category": "Customer Support",
+    "collection": "Quick Prompts",
+    "path": "prompts/customer-support/09-csat-followup.md",
+    "placeholders": [
+      "context",
+      "audience",
+      "objective",
+      "constraints"
+    ]
+  },
+  {
+    "id": "customer-support-10",
+    "title": "Support Knowledge Article",
+    "category": "Customer Support",
+    "collection": "Quick Prompts",
+    "path": "prompts/customer-support/10-support-knowledge-article.md",
+    "placeholders": [
+      "ticket_history",
+      "source",
+      "audience",
+      "constraints"
+    ]
+  },
+  {
+    "id": "community-and-nonprofit-01",
+    "title": "Grant Proposal Outline",
+    "category": "Community & Nonprofit",
+    "collection": "Quick Prompts",
+    "path": "prompts/community-and-nonprofit/01-grant-proposal-outline.md",
+    "placeholders": [
+      "cause",
+      "grant",
+      "audience",
+      "objective",
+      "evidence_or_data",
+      "time_horizon",
+      "constraints"
+    ]
+  },
+  {
+    "id": "community-and-nonprofit-02",
+    "title": "Donor Update Email",
+    "category": "Community & Nonprofit",
+    "collection": "Quick Prompts",
+    "path": "prompts/community-and-nonprofit/02-donor-update-email.md",
+    "placeholders": [
+      "cause",
+      "audience",
+      "evidence_or_data",
+      "objective",
+      "constraints"
+    ]
+  },
+  {
+    "id": "community-and-nonprofit-03",
+    "title": "Volunteer Shift Plan",
+    "category": "Community & Nonprofit",
+    "collection": "Quick Prompts",
+    "path": "prompts/community-and-nonprofit/03-volunteer-shift-plan.md",
+    "placeholders": [
+      "cause",
+      "audience",
+      "constraints",
+      "objective",
+      "time_horizon"
+    ]
+  },
+  {
+    "id": "community-and-nonprofit-04",
+    "title": "Program Logic Model",
+    "category": "Community & Nonprofit",
+    "collection": "Quick Prompts",
+    "path": "prompts/community-and-nonprofit/04-program-logic-model.md",
+    "placeholders": [
+      "cause",
+      "audience",
+      "objective",
+      "constraints",
+      "evidence_or_data"
+    ]
+  },
+  {
+    "id": "community-and-nonprofit-05",
+    "title": "Community Survey Plan",
+    "category": "Community & Nonprofit",
+    "collection": "Quick Prompts",
+    "path": "prompts/community-and-nonprofit/05-community-survey-plan.md",
+    "placeholders": [
+      "objective",
+      "audience",
+      "constraints",
+      "time_horizon"
+    ]
+  },
+  {
+    "id": "community-and-nonprofit-06",
+    "title": "Board Paper Draft",
+    "category": "Community & Nonprofit",
+    "collection": "Quick Prompts",
+    "path": "prompts/community-and-nonprofit/06-board-paper.md",
+    "placeholders": [
+      "cause",
+      "objective",
+      "evidence_or_data",
+      "alternatives",
+      "constraints",
+      "time_horizon"
+    ]
+  },
+  {
+    "id": "community-and-nonprofit-07",
+    "title": "Impact Report Structure",
+    "category": "Community & Nonprofit",
+    "collection": "Quick Prompts",
+    "path": "prompts/community-and-nonprofit/07-impact-report.md",
+    "placeholders": [
+      "cause",
+      "audience",
+      "evidence_or_data",
+      "objective",
+      "constraints"
+    ]
+  },
+  {
+    "id": "community-and-nonprofit-08",
+    "title": "Fundraising Campaign Brief",
+    "category": "Community & Nonprofit",
+    "collection": "Quick Prompts",
+    "path": "prompts/community-and-nonprofit/08-fundraising-campaign-brief.md",
+    "placeholders": [
+      "cause",
+      "audience",
+      "objective",
+      "time_horizon",
+      "constraints",
+      "evidence_or_data"
+    ]
+  },
+  {
+    "id": "community-and-nonprofit-09",
+    "title": "Partnership Outreach Message",
+    "category": "Community & Nonprofit",
+    "collection": "Quick Prompts",
+    "path": "prompts/community-and-nonprofit/09-partnership-outreach.md",
+    "placeholders": [
+      "cause",
+      "audience",
+      "objective",
+      "constraints",
+      "context"
+    ]
+  },
+  {
+    "id": "community-and-nonprofit-10",
+    "title": "Volunteer Safety Checklist",
+    "category": "Community & Nonprofit",
+    "collection": "Quick Prompts",
+    "path": "prompts/community-and-nonprofit/10-volunteer-risk-checklist.md",
+    "placeholders": [
+      "cause",
+      "audience",
+      "geography",
+      "constraints",
+      "policy"
+    ]
+  },
+  {
+    "id": "social-media-and-creator-10",
+    "title": "Creator Performance Review",
+    "category": "Social Media & Creator",
+    "collection": "Quick Prompts",
+    "path": "prompts/social-media-and-creator/10-creator-performance-review.md",
+    "placeholders": [
+      "source",
+      "objective",
+      "audience",
+      "constraints",
+      "time_horizon"
+    ]
+  },
+  {
+    "id": "model-playbooks-01",
+    "title": "Long-Context Document Reconciliation",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/01-long-context-document-reconciliation.md",
+    "placeholders": [
+      "documents",
+      "decision",
+      "criteria",
+      "geography"
+    ],
+    "difficulty": "Advanced",
+    "models": [
+      "Claude"
+    ],
+    "modelNote": "Uses Claude's large context window and strength at careful, instruction-bound synthesis. Best with Opus or Fable class models when the document set is long and contradictions matter.",
+    "audience": [
+      "AI practitioner",
+      "Researcher",
+      "Analyst"
+    ],
+    "useCases": [
+      "Research",
+      "Analyze & assess",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "model-playbooks-02",
+    "title": "Extended-Thinking Trade-off Memo",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/02-extended-thinking-tradeoff-memo.md",
+    "placeholders": [
+      "decision",
+      "alternatives",
+      "criteria",
+      "evidence_or_data",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "models": [
+      "Claude"
+    ],
+    "modelNote": "Designed for Claude models with adjustable thinking effort. Ask for high or extended thinking, then request the concise memo so long reasoning does not leak into the deliverable.",
+    "audience": [
+      "Business leader",
+      "Strategy consultant",
+      "AI practitioner"
+    ],
+    "useCases": [
+      "Decide & compare",
+      "Analyze & assess",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "model-playbooks-03",
+    "title": "Spec to Implementation Plan",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/03-spec-to-implementation-plan.md",
+    "placeholders": [
+      "feature_or_system",
+      "tech_stack",
+      "repo_context",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "models": [
+      "Claude"
+    ],
+    "modelNote": "Uses Claude's agentic coding strength and tolerance for long, structured specifications. Supply a repository excerpt and ask for a patch sequence rather than a single giant rewrite.",
+    "audience": [
+      "Developer",
+      "Tech lead",
+      "Product manager"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Build & code",
+      "Decide & compare"
+    ]
+  },
+  {
+    "id": "model-playbooks-04",
+    "title": "Careful Editorial Pass",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/04-careful-editorial-pass.md",
+    "placeholders": [
+      "source",
+      "audience",
+      "style",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "models": [
+      "Claude"
+    ],
+    "modelNote": "Plays to Claude's long-form editing and instruction adherence. Provide the whole draft in one request and ask for a change log so editorial judgement stays visible.",
+    "audience": [
+      "Writer",
+      "Content marketer",
+      "Editor"
+    ],
+    "useCases": [
+      "Write & draft",
+      "Summarize & extract",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "model-playbooks-05",
+    "title": "Template-Faithful Deliverable",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/05-template-faithful-deliverable.md",
+    "placeholders": [
+      "template",
+      "source",
+      "audience",
+      "output_format"
+    ],
+    "difficulty": "Intermediate",
+    "models": [
+      "ChatGPT / GPT"
+    ],
+    "modelNote": "Aligned with GPT-6.2 class strengths in following supplied document and slide templates. Include the actual template text or screenshot so layout conventions can be matched.",
+    "audience": [
+      "Consultant",
+      "Business leader",
+      "AI practitioner"
+    ],
+    "useCases": [
+      "Write & draft",
+      "Plan & organize",
+      "Communicate"
+    ]
+  },
+  {
+    "id": "model-playbooks-06",
+    "title": "Deep Research Brief",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/06-gpt-deep-research-brief.md",
+    "placeholders": [
+      "research_question",
+      "geography",
+      "time_horizon",
+      "decision"
+    ],
+    "difficulty": "Advanced",
+    "models": [
+      "ChatGPT / GPT"
+    ],
+    "modelNote": "Uses ChatGPT deep research and browsing workflows. Explicit source, date and recency requirements keep a long research trace useful rather than decorative.",
+    "audience": [
+      "Researcher",
+      "Strategy consultant",
+      "Analyst"
+    ],
+    "useCases": [
+      "Research",
+      "Check & verify",
+      "Decide & compare"
+    ]
+  },
+  {
+    "id": "model-playbooks-07",
+    "title": "Workbook and Formula Build",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/07-gpt-workbook-formula-build.md",
+    "placeholders": [
+      "workbook",
+      "goal",
+      "criteria",
+      "constraints"
+    ],
+    "difficulty": "Advanced",
+    "models": [
+      "ChatGPT / GPT"
+    ],
+    "modelNote": "Matches GPT-6.2 Astra's reported strength with spreadsheets and workbooks. Ask for formula text you can paste, plus a check row for every derived number.",
+    "audience": [
+      "Analyst",
+      "Finance lead",
+      "Consultant"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Build & code",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "model-playbooks-08",
+    "title": "Visual Campaign Direction",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/08-gpt-visual-campaign-direction.md",
+    "placeholders": [
+      "product",
+      "audience",
+      "platform",
+      "style",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "models": [
+      "ChatGPT / GPT"
+    ],
+    "modelNote": "Uses ChatGPT's combined text and image workflows. Ask for image prompts first, then copy, so generated visuals and wording stay consistent.",
+    "audience": [
+      "Marketer",
+      "Content creator",
+      "Designer"
+    ],
+    "useCases": [
+      "Design visuals",
+      "Write & draft",
+      "Brainstorm & create"
+    ]
+  },
+  {
+    "id": "model-playbooks-09",
+    "title": "Million-Token Codebase Map",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/09-gemini-million-token-codebase-map.md",
+    "placeholders": [
+      "codebase",
+      "focus_area",
+      "tech_stack",
+      "questions"
+    ],
+    "difficulty": "Advanced",
+    "models": [
+      "Gemini"
+    ],
+    "modelNote": "Uses Gemini 4's very large unified context and native multimodal input. Supply the file tree plus key files; do not expect it to know code it cannot see.",
+    "audience": [
+      "Developer",
+      "Architect",
+      "AI practitioner"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Research",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "model-playbooks-10",
+    "title": "Chart and Screenshot Audit",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/10-gemini-chart-and-screenshot-audit.md",
+    "placeholders": [
+      "source",
+      "question",
+      "audience",
+      "criteria"
+    ],
+    "difficulty": "Intermediate",
+    "models": [
+      "Gemini"
+    ],
+    "modelNote": "Uses Gemini's native image and chart understanding. Attach the actual image or PDF rather than describing it in prose.",
+    "audience": [
+      "Analyst",
+      "Designer",
+      "Product manager"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Analyze & assess",
+      "Summarize & extract"
+    ]
+  },
+  {
+    "id": "model-playbooks-11",
+    "title": "Long Video Synthesis",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/11-gemini-long-video-synthesis.md",
+    "placeholders": [
+      "source",
+      "goal",
+      "time_horizon",
+      "audience"
+    ],
+    "difficulty": "Advanced",
+    "models": [
+      "Gemini"
+    ],
+    "modelNote": "Uses Gemini 4 video understanding. Provide the recording or a timestamped transcript; ask for short clip candidates so the result is immediately usable.",
+    "audience": [
+      "Researcher",
+      "Product manager",
+      "Content creator"
+    ],
+    "useCases": [
+      "Summarize & extract",
+      "Research",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "model-playbooks-12",
+    "title": "Workspace-Ready Launch Kit",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/12-gemini-workspace-launch-kit.md",
+    "placeholders": [
+      "product",
+      "audience",
+      "platform",
+      "goal",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "models": [
+      "Gemini"
+    ],
+    "modelNote": "Uses Gemini's structured-output strength and Google Workspace workflows. Ask for plain tables and slide outlines so outputs paste cleanly into Docs, Sheets and Slides.",
+    "audience": [
+      "Product manager",
+      "Marketer",
+      "Operations manager"
+    ],
+    "useCases": [
+      "Plan & organize",
+      "Write & draft",
+      "Communicate"
+    ]
+  },
+  {
+    "id": "model-playbooks-13",
+    "title": "Cited Answer Brief",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/13-perplexity-cited-answer-brief.md",
+    "placeholders": [
+      "question",
+      "geography",
+      "time_horizon",
+      "criteria"
+    ],
+    "difficulty": "Intermediate",
+    "models": [
+      "Perplexity"
+    ],
+    "modelNote": "Uses Perplexity's built-in web search and citation workflow. Recency and source-quality instructions prevent a confident answer built from snippets alone.",
+    "audience": [
+      "Researcher",
+      "Analyst",
+      "Student"
+    ],
+    "useCases": [
+      "Research",
+      "Check & verify",
+      "Summarize & extract"
+    ]
+  },
+  {
+    "id": "model-playbooks-14",
+    "title": "Vendor Landscape Scan",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/14-perplexity-vendor-landscape-scan.md",
+    "placeholders": [
+      "category",
+      "criteria",
+      "geography",
+      "budget"
+    ],
+    "difficulty": "Advanced",
+    "models": [
+      "Perplexity"
+    ],
+    "modelNote": "Uses Perplexity's multi-step search and source comparison. Ask for dated evidence per cell so the landscape can be rechecked before a purchase decision.",
+    "audience": [
+      "Procurement lead",
+      "Consultant",
+      "Business leader"
+    ],
+    "useCases": [
+      "Research",
+      "Decide & compare",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "model-playbooks-15",
+    "title": "Claim Fact-Check",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/15-perplexity-claim-fact-check.md",
+    "placeholders": [
+      "claim",
+      "context",
+      "geography",
+      "time_horizon"
+    ],
+    "difficulty": "Intermediate",
+    "models": [
+      "Perplexity"
+    ],
+    "modelNote": "Uses Perplexity's search-and-citation loop. The narrow claim scope and clear verdict labels keep the answer auditable instead of turning it into a general essay.",
+    "audience": [
+      "Researcher",
+      "Journalist",
+      "Everyone"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Research",
+      "Analyze & assess"
+    ]
+  },
+  {
+    "id": "model-playbooks-16",
+    "title": "Follow-Up Question Set",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/16-perplexity-follow-up-question-set.md",
+    "placeholders": [
+      "topic",
+      "decision",
+      "known_facts",
+      "constraints"
+    ],
+    "difficulty": "Starter",
+    "models": [
+      "Perplexity"
+    ],
+    "modelNote": "Works well after an initial Perplexity search: the model has context to propose sharper follow-ups and can run them with citations.",
+    "audience": [
+      "Researcher",
+      "Analyst",
+      "Student"
+    ],
+    "useCases": [
+      "Research",
+      "Decide & compare",
+      "Plan & organize"
+    ]
+  },
+  {
+    "id": "model-playbooks-17",
+    "title": "Real-Time Sentiment Scan",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/17-grok-realtime-sentiment-scan.md",
+    "placeholders": [
+      "topic",
+      "time_horizon",
+      "geography",
+      "question"
+    ],
+    "difficulty": "Advanced",
+    "models": [
+      "Grok"
+    ],
+    "modelNote": "Uses Grok's real-time X and web search tools. Sampling and noise rules matter because live social data is fast but heavily biased.",
+    "audience": [
+      "Market researcher",
+      "Communications lead",
+      "Analyst"
+    ],
+    "useCases": [
+      "Research",
+      "Analyze & assess",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "model-playbooks-18",
+    "title": "Breaking News Angle",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/18-grok-breaking-news-angle.md",
+    "placeholders": [
+      "event",
+      "audience",
+      "platform",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "models": [
+      "Grok"
+    ],
+    "modelNote": "Uses Grok's real-time search strength for fast framing. The confirmed and unverified split protects against the main failure mode of breaking-news drafting.",
+    "audience": [
+      "Journalist",
+      "Content creator",
+      "Communications lead"
+    ],
+    "useCases": [
+      "Research",
+      "Write & draft",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "model-playbooks-19",
+    "title": "Tone-Aware Reply Draft",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/19-grok-tone-aware-reply-draft.md",
+    "placeholders": [
+      "message",
+      "audience",
+      "style",
+      "goal"
+    ],
+    "difficulty": "Starter",
+    "models": [
+      "Grok"
+    ],
+    "modelNote": "Uses Grok's conversational tone control and short-form context. Ask for multiple variants and escalation flags before posting anything public.",
+    "audience": [
+      "Social media manager",
+      "Founder",
+      "Support agent"
+    ],
+    "useCases": [
+      "Communicate",
+      "Write & draft",
+      "Decide & compare"
+    ]
+  },
+  {
+    "id": "model-playbooks-20",
+    "title": "Multi-Agent Research Brief",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/20-grok-multi-agent-research-brief.md",
+    "placeholders": [
+      "question",
+      "alternatives",
+      "criteria",
+      "evidence_or_data"
+    ],
+    "difficulty": "Advanced",
+    "models": [
+      "Grok"
+    ],
+    "modelNote": "Matches Grok multi-agent research workflows. Explicit lane ownership and a conflict log stop parallel work from becoming a smooth but unsourced summary.",
+    "audience": [
+      "Researcher",
+      "Analyst",
+      "AI practitioner"
+    ],
+    "useCases": [
+      "Research",
+      "Plan & organize",
+      "Analyze & assess"
+    ]
+  },
+  {
+    "id": "model-playbooks-21",
+    "title": "Token-Efficient Reasoning Request",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/21-deepseek-token-efficient-reasoning.md",
+    "placeholders": [
+      "task",
+      "constraints",
+      "criteria",
+      "effort"
+    ],
+    "difficulty": "Intermediate",
+    "models": [
+      "DeepSeek / Open models"
+    ],
+    "modelNote": "Designed for DeepSeek-style models with low, medium and high reasoning effort. Request medium by default and raise it only when the task needs multi-step trade-offs.",
+    "audience": [
+      "AI practitioner",
+      "Developer",
+      "Analyst"
+    ],
+    "useCases": [
+      "Analyze & assess",
+      "Decide & compare",
+      "Check & verify"
+    ]
+  },
+  {
+    "id": "model-playbooks-22",
+    "title": "Local Code Review Pass",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/22-deepseek-local-code-review.md",
+    "placeholders": [
+      "source",
+      "tech_stack",
+      "criteria",
+      "constraints"
+    ],
+    "difficulty": "Intermediate",
+    "models": [
+      "DeepSeek / Open models"
+    ],
+    "modelNote": "Uses open-weight or locally hosted models for private code review. The no-execution rule keeps the review honest when the model has no runtime access.",
+    "audience": [
+      "Developer",
+      "Tech lead",
+      "Security analyst"
+    ],
+    "useCases": [
+      "Check & verify",
+      "Build & code",
+      "Analyze & assess"
+    ]
+  },
+  {
+    "id": "model-playbooks-23",
+    "title": "Small-Model Structured Extraction",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/23-deepseek-small-model-structured-extraction.md",
+    "placeholders": [
+      "source",
+      "format",
+      "criteria",
+      "constraints"
+    ],
+    "difficulty": "Starter",
+    "models": [
+      "DeepSeek / Open models"
+    ],
+    "modelNote": "Built for small or quantised local models that follow short, explicit contracts better than long conversational prompts. The JSON-only rule makes validation easy.",
+    "audience": [
+      "Developer",
+      "Data analyst",
+      "AI practitioner"
+    ],
+    "useCases": [
+      "Summarize & extract",
+      "Check & verify",
+      "Automate"
+    ]
+  },
+  {
+    "id": "model-playbooks-24",
+    "title": "Offline Tutor with Checks",
+    "category": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "path": "prompts/model-playbooks/24-deepseek-offline-tutor.md",
+    "placeholders": [
+      "subject",
+      "learner_level",
+      "goal",
+      "constraints"
+    ],
+    "difficulty": "Starter",
+    "models": [
+      "DeepSeek / Open models"
+    ],
+    "modelNote": "Uses local or open-weight models for private tutoring. The source-boundary rule matters because offline models cannot refresh facts or open links.",
+    "audience": [
+      "Student",
+      "Lifelong learner",
+      "Teacher"
+    ],
+    "useCases": [
+      "Learn & teach",
+      "Write & draft",
+      "Check & verify"
+    ]
   }
 ]

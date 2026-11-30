@@ -1,6 +1,6 @@
-# PromptVault User Guide
+# AI Prompts Library User Guide
 
-This guide explains how to browse, select, customize, run, evaluate, organize, and contribute PromptVault templates.
+This guide explains how to browse, select, customize, run, evaluate, organize, and contribute AI Prompts Library templates.
 
 ## Contents
 
@@ -24,7 +24,7 @@ This guide explains how to browse, select, customize, run, evaluate, organize, a
 
 ## 1. Understanding the library
 
-PromptVault contains 1,000 individual Markdown prompt pages grouped into 75 categories.
+AI Prompts Library contains 1,074 individual Markdown prompt pages grouped into 81 categories. Most templates work with any assistant; a **Model Playbooks** category contains prompts written for particular model capability profiles. The web app lets you search, filter, fill variables and copy the result without reading raw Markdown.
 
 Start from one of three entry points:
 
@@ -73,6 +73,12 @@ Use `CATALOG.md` when you know the function or industry, such as:
 - Cybersecurity and Privacy
 - Cloud and DevOps
 - Open Source and GitHub
+
+### Filter by AI model in the web app
+
+Use the **AI model** facet, or the model tiles on the home page, to narrow the library to prompts tagged for Claude, ChatGPT / GPT, Gemini, Perplexity, Grok or DeepSeek / open models. Each result shows a model badge, and the detail page has a **Model fit** panel explaining the rationale.
+
+Treat these tags as starting points, not performance guarantees. They reflect published capabilities such as long context, web citations, multimodal input, reasoning effort or offline use. Check that your model version and plan actually support the capability before relying on the prompt.
 
 ### Search by outcome
 
@@ -244,7 +250,7 @@ infer unavailable columns or silently remove records.
 
 ## 5. Running a prompt
 
-PromptVault templates can be used with Microsoft Copilot, ChatGPT, Claude, Gemini, local models, or another compatible assistant.
+AI Prompts Library templates can be used with Microsoft Copilot, ChatGPT, Claude, Gemini, local models, or another compatible assistant. For model playbooks, enable the feature the prompt expects: browsing or search grounding for cited research, document or image upload for multimodal analysis, high reasoning effort for trade-off work, or a local/offline setup for private work.
 
 ### Basic workflow
 
@@ -276,7 +282,7 @@ verification method.
 
 #### Stage 3: Analysis
 
-Run the customized PromptVault template with the available evidence.
+Run the customized AI Prompts Library template with the available evidence.
 
 #### Stage 4: Challenge
 
@@ -670,7 +676,7 @@ from pathlib import Path
 root = Path(".")
 catalog = json.loads((root / "prompts.json").read_text(encoding="utf-8"))
 
-assert len(catalog) == 1000
+assert len(catalog) == 1074
 
 for item in catalog:
     prompt_file = root / item["path"]
@@ -690,6 +696,20 @@ results = [
 
 for item in results:
     print(f"{item['category']}: {item['title']}")
+```
+
+### Find prompts for a model family
+
+Model playbook entries in `prompts.json` carry `models`, `modelNote`, `difficulty`, `audience` and `useCases`:
+
+```python
+playbooks = [
+    item for item in catalog
+    if "Claude" in item.get("models", [])
+]
+
+for item in playbooks:
+    print(item["title"], "->", item["modelNote"])
 ```
 
 ---
@@ -750,6 +770,10 @@ Show calculations and units.
 ### Step 6: add a quality checklist
 
 Make acceptance criteria observable.
+
+### Step 6b: record model fit when it matters
+
+If a prompt depends on a particular capability, add `models` and `modelNote` to its source entry in `data/model-prompts.json` or the relevant generator source. Describe the capability, not a benchmark claim, and state what the user must enable. Run `npm run prepare-data` so the metadata reaches the app, the catalog and the Markdown page.
 
 ### Step 7: test
 
@@ -855,14 +879,19 @@ completion evidence, risk, and decision gate.
 
 Use an exact Markdown outline or JSON schema and instruct the model not to add undeclared fields.
 
+### A model playbook does not work as described
+
+Check the **Model fit** note: it may depend on browsing, file upload, extended thinking, a large context window or an offline deployment. Confirm the feature exists in your plan and model version, attach the required material, or switch to a model-agnostic prompt that fits the same use case.
+
 ---
 
 ## Final checklist
 
-Before using a PromptVault output for real work:
+Before using a AI Prompts Library output for real work:
 
 - [ ] All placeholders were replaced.
 - [ ] The audience and decision are explicit.
+- [ ] Any model-specific capability is available in your current model version and plan.
 - [ ] Relevant source material was supplied.
 - [ ] Facts and citations were verified.
 - [ ] Calculations were checked.

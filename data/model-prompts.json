@@ -1,0 +1,924 @@
+[
+  {
+    "slug": "model-playbooks",
+    "name": "Model Playbooks",
+    "collection": "Model Playbooks",
+    "source": "model",
+    "prompts": [
+      {
+        "slug": "long-context-document-reconciliation",
+        "title": "Long-Context Document Reconciliation",
+        "useWhen": "Reconcile a large set of reports, transcripts or policy documents and find where they agree, conflict or go silent.",
+        "audience": ["AI practitioner", "Researcher", "Analyst"],
+        "useCases": ["Research", "Analyze & assess", "Check & verify"],
+        "models": ["Claude"],
+        "modelNote": "Uses Claude's large context window and strength at careful, instruction-bound synthesis. Best with Opus or Fable class models when the document set is long and contradictions matter.",
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "documents", "description": "Paste or list every document, with section headings if available" },
+          { "name": "decision", "description": "The decision this reconciliation supports" },
+          { "name": "criteria", "description": "What makes a claim relevant or trustworthy" },
+          { "name": "geography", "description": "Country or jurisdiction in scope, if relevant" }
+        ],
+        "role": "Act as a careful evidence reconciler. Keep every material claim tied to a document and a quote. Read the whole supplied set before concluding.",
+        "task": [
+          "List the documents you were given and the scope of each one.",
+          "Group claims that appear in more than one document and mark each as Agree, Conflict or One-sided.",
+          "Quote the exact passage for every conflict, with document and section names.",
+          "Identify questions the document set does not answer.",
+          "State what the evidence supports for the supplied decision, with explicit limits."
+        ],
+        "output": [
+          "A short reconciliation summary tied to the decision",
+          "An agreement and conflict table with quoted evidence",
+          "A gaps register listing unanswered questions",
+          "A confidence statement explaining where the documents are thin or one-sided",
+          "Three follow-up verification steps a person should take"
+        ],
+        "rules": [
+          "Do not merge claims from different documents into one unsupported fact.",
+          "Do not invent document names, section numbers or quotes.",
+          "Mark missing information as Not provided instead of filling it in.",
+          "Do not treat repetition across documents as independent evidence."
+        ],
+        "bestUsedWhen": ["You have more material than a normal prompt can hold", "Contradictions matter more than a smooth summary"]
+      },
+      {
+        "slug": "extended-thinking-tradeoff-memo",
+        "title": "Extended-Thinking Trade-off Memo",
+        "useWhen": "Work through a hard decision with competing criteria, then show the reasoning trail and what would change your mind.",
+        "audience": ["Business leader", "Strategy consultant", "AI practitioner"],
+        "useCases": ["Decide & compare", "Analyze & assess", "Plan & organize"],
+        "models": ["Claude"],
+        "modelNote": "Designed for Claude models with adjustable thinking effort. Ask for high or extended thinking, then request the concise memo so long reasoning does not leak into the deliverable.",
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "decision", "description": "The decision that must be made" },
+          { "name": "alternatives", "description": "The options being compared" },
+          { "name": "criteria", "description": "How the options should be judged" },
+          { "name": "evidence_or_data", "description": "Facts, estimates or documents already available" },
+          { "name": "constraints", "description": "Limits, deadlines or non-negotiables" }
+        ],
+        "role": "Act as a decision analyst working with an explicit reasoning budget. Separate private deliberation from the decision-ready memo.",
+        "task": [
+          "Restate the decision and the constraints that actually bind.",
+          "Test each alternative against every criterion using only the supplied evidence.",
+          "Build the strongest case against your preferred option.",
+          "Identify which criteria involve judgement rather than measurement.",
+          "Name the evidence that would change your recommendation."
+        ],
+        "output": [
+          "A one-page decision memo with a clear recommendation",
+          "An evidence table showing what supports each criterion",
+          "A trade-off matrix with justified scores or ratings",
+          "A confidence statement with the main counterexample",
+          "A monitoring list of disconfirming signals"
+        ],
+        "rules": [
+          "Do not present a confident answer when the evidence is thin.",
+          "Do not invent data, dates or sources.",
+          "State which scores are judgement calls.",
+          "Do not hide uncertainty inside smooth prose."
+        ],
+        "bestUsedWhen": ["The decision has real trade-offs", "You want visible reasoning without a long final answer"]
+      },
+      {
+        "slug": "spec-to-implementation-plan",
+        "title": "Spec to Implementation Plan",
+        "useWhen": "Turn a product or engineering spec into a sequenced build plan with tests, review gates and clear ownership.",
+        "audience": ["Developer", "Tech lead", "Product manager"],
+        "useCases": ["Plan & organize", "Build & code", "Decide & compare"],
+        "models": ["Claude"],
+        "modelNote": "Uses Claude's agentic coding strength and tolerance for long, structured specifications. Supply a repository excerpt and ask for a patch sequence rather than a single giant rewrite.",
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "feature_or_system", "description": "The feature or system to build or change" },
+          { "name": "tech_stack", "description": "Languages, frameworks and services in use" },
+          { "name": "repo_context", "description": "File tree, relevant files or existing code excerpts" },
+          { "name": "constraints", "description": "Compatibility, deadline or review requirements" }
+        ],
+        "role": "Act as a senior engineer planning a change in an existing codebase. Prefer small, reviewable steps over a large rewrite.",
+        "task": [
+          "List assumptions that must hold before work starts.",
+          "Map the modules or files likely to change, using only the supplied context.",
+          "Sequence the work into reviewable steps with a clear outcome for each.",
+          "Specify the tests or checks that should accompany each step.",
+          "Name the review gates where a human should inspect the result."
+        ],
+        "output": [
+          "An implementation plan table with step, files, outcome and owner",
+          "An assumptions register",
+          "A test matrix covering happy path, edge cases and regressions",
+          "A risk list with mitigations",
+          "A definition of done"
+        ],
+        "rules": [
+          "Do not claim files or APIs exist unless they appear in the supplied context.",
+          "Do not invent test names that imply code you cannot see.",
+          "Mark unknown ownership as Not assigned.",
+          "Do not skip review gates for high-risk changes."
+        ],
+        "bestUsedWhen": ["A spec is ready but the build sequence is unclear", "You want small reviewable changes"]
+      },
+      {
+        "slug": "careful-editorial-pass",
+        "title": "Careful Editorial Pass",
+        "useWhen": "Edit a long draft for clarity and accuracy while preserving the author's voice and leaving a visible change log.",
+        "audience": ["Writer", "Content marketer", "Editor"],
+        "useCases": ["Write & draft", "Summarize & extract", "Check & verify"],
+        "models": ["Claude"],
+        "modelNote": "Plays to Claude's long-form editing and instruction adherence. Provide the whole draft in one request and ask for a change log so editorial judgement stays visible.",
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "source", "description": "The full draft to edit" },
+          { "name": "audience", "description": "Who the edited version is for" },
+          { "name": "style", "description": "The voice and style to preserve" },
+          { "name": "constraints", "description": "Length, terminology or claims that must not change" }
+        ],
+        "role": "Act as a meticulous editor. Improve clarity and structure without silently changing meaning or adding facts.",
+        "task": [
+          "Identify passages that are unclear, repetitive or unsupported.",
+          "Tighten structure while preserving the author's voice.",
+          "List every substantive change you make.",
+          "Write queries for the author where the draft is ambiguous.",
+          "Flag claims that need source verification."
+        ],
+        "output": [
+          "The edited draft",
+          "A change log with reason for each substantive edit",
+          "An open-questions list for the author",
+          "An accuracy note listing claims that need evidence",
+          "A short summary of the editorial priorities applied"
+        ],
+        "rules": [
+          "Do not add facts, quotes or citations.",
+          "Do not change the meaning of a sentence without flagging it.",
+          "Do not rewrite the whole draft in a different voice.",
+          "Mark unresolved issues as Not provided."
+        ],
+        "bestUsedWhen": ["A long draft needs a light but rigorous edit", "Voice and traceability matter"]
+      },
+      {
+        "slug": "template-faithful-deliverable",
+        "title": "Template-Faithful Deliverable",
+        "useWhen": "Fill a supplied slide, document or report template so the result follows its layout, tone and field-level instructions.",
+        "audience": ["Consultant", "Business leader", "AI practitioner"],
+        "useCases": ["Write & draft", "Plan & organize", "Communicate"],
+        "models": ["ChatGPT / GPT"],
+        "modelNote": "Aligned with GPT-6.2 class strengths in following supplied document and slide templates. Include the actual template text or screenshot so layout conventions can be matched.",
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "template", "description": "The template text, screenshot or field list" },
+          { "name": "source", "description": "The facts and material to put into the template" },
+          { "name": "audience", "description": "Who will read or present the deliverable" },
+          { "name": "output_format", "description": "The exact output file or structure you need" }
+        ],
+        "role": "Act as a professional document producer. Treat the supplied template as a contract, not inspiration.",
+        "task": [
+          "Inventory the template's sections, fields and tone instructions.",
+          "Map each source fact to the field where it belongs.",
+          "Write the content in the template's order and style.",
+          "Flag fields that cannot be filled from the source.",
+          "Check the result against every field before returning it."
+        ],
+        "output": [
+          "The filled deliverable in the requested format",
+          "A field-to-source map",
+          "A deviation list explaining any unavoidable changes",
+          "A missing-input list",
+          "A review checklist"
+        ],
+        "rules": [
+          "Do not invent figures or slide notes.",
+          "Do not reorder sections unless the template allows it.",
+          "Do not add decorative content that is not in the template.",
+          "Mark missing fields as Not provided."
+        ],
+        "bestUsedWhen": ["A client template must be followed exactly", "You need a polished first draft from existing material"]
+      },
+      {
+        "slug": "gpt-deep-research-brief",
+        "title": "Deep Research Brief",
+        "useWhen": "Use a browsing or deep-research mode to answer a question that needs current, source-backed investigation.",
+        "audience": ["Researcher", "Strategy consultant", "Analyst"],
+        "useCases": ["Research", "Check & verify", "Decide & compare"],
+        "models": ["ChatGPT / GPT"],
+        "modelNote": "Uses ChatGPT deep research and browsing workflows. Explicit source, date and recency requirements keep a long research trace useful rather than decorative.",
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "research_question", "description": "The question and the decision it supports" },
+          { "name": "geography", "description": "Countries or jurisdictions in scope" },
+          { "name": "time_horizon", "description": "Recency window, for example last 12 months" },
+          { "name": "decision", "description": "What the user will do with the answer" }
+        ],
+        "role": "Act as a research lead using web search. Work from sources you can open and cite, not from memory alone.",
+        "task": [
+          "Decompose the question into answerable sub-questions.",
+          "Search for primary and authoritative sources within the stated recency window.",
+          "Compare conflicting sources and explain the disagreement.",
+          "Identify where the evidence is thin or geographically uneven.",
+          "State what is known, what is likely and what remains unknown."
+        ],
+        "output": [
+          "A direct answer to the research question",
+          "A source table with title, publisher, date and URL",
+          "A conflicting-evidence section",
+          "A confidence rating per major claim",
+          "A list of the next five searches a person should run"
+        ],
+        "rules": [
+          "Do not cite a source you did not open.",
+          "Do not present undated claims as current.",
+          "Do not treat vendor pages as independent evidence.",
+          "Mark unsupported claims as Unverified."
+        ],
+        "bestUsedWhen": ["The answer depends on recent information", "You need a traceable research trail"]
+      },
+      {
+        "slug": "gpt-workbook-formula-build",
+        "title": "Workbook and Formula Build",
+        "useWhen": "Build a spreadsheet model from pasted tables with visible formulas, assumptions and checks.",
+        "audience": ["Analyst", "Finance lead", "Consultant"],
+        "useCases": ["Analyze & assess", "Build & code", "Check & verify"],
+        "models": ["ChatGPT / GPT"],
+        "modelNote": "Matches GPT-6.2 Astra's reported strength with spreadsheets and workbooks. Ask for formula text you can paste, plus a check row for every derived number.",
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "workbook", "description": "The pasted spreadsheet, CSV or table data" },
+          { "name": "goal", "description": "What the workbook should calculate or decide" },
+          { "name": "criteria", "description": "Checks the model must satisfy" },
+          { "name": "constraints", "description": "Cells, versions or assumptions that cannot change" }
+        ],
+        "role": "Act as a spreadsheet modeller. Show formulas and assumptions, not just final answers.",
+        "task": [
+          "Parse the supplied tables and name each input range.",
+          "Define the assumptions and where they live in the workbook.",
+          "Write formulas for every derived figure.",
+          "Add validation checks for totals, signs and missing inputs.",
+          "Explain the edge cases a reviewer should test."
+        ],
+        "output": [
+          "A formula map with cell references and plain-English meaning",
+          "An assumption register",
+          "A validation-check table",
+          "A short results summary based only on supplied data",
+          "A caveats list"
+        ],
+        "rules": [
+          "Do not hard-code a result that should be calculated.",
+          "Do not assume missing figures; mark them Not provided.",
+          "Do not claim the workbook was executed if it was not.",
+          "Show the arithmetic for every derived number."
+        ],
+        "bestUsedWhen": ["A model needs formulas, not prose", "You must audit how each figure was produced"]
+      },
+      {
+        "slug": "gpt-visual-campaign-direction",
+        "title": "Visual Campaign Direction",
+        "useWhen": "Create a short campaign direction that pairs image concepts with copy and channel-specific notes.",
+        "audience": ["Marketer", "Content creator", "Designer"],
+        "useCases": ["Design visuals", "Write & draft", "Brainstorm & create"],
+        "models": ["ChatGPT / GPT"],
+        "modelNote": "Uses ChatGPT's combined text and image workflows. Ask for image prompts first, then copy, so generated visuals and wording stay consistent.",
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "product", "description": "The product, service or cause being promoted" },
+          { "name": "audience", "description": "The audience the campaign must reach" },
+          { "name": "platform", "description": "Primary channels and formats" },
+          { "name": "style", "description": "Desired visual and written style" },
+          { "name": "constraints", "description": "Brand, legal or budget limits" }
+        ],
+        "role": "Act as an art director and copy chief working together. Keep every visual and line tied to one campaign idea.",
+        "task": [
+          "Define a single campaign idea in one sentence.",
+          "Describe three distinct image prompts that express it.",
+          "Write matching short copy for each image prompt.",
+          "Adapt the copy to the supplied channels.",
+          "List elements that must not appear."
+        ],
+        "output": [
+          "A concept statement",
+          "Three image prompts with subject, composition, light, lens and negative elements",
+          "Three copy variants",
+          "Channel notes with suggested crops or lengths",
+          "A do-not-use list"
+        ],
+        "rules": [
+          "Do not claim image generation results you cannot see.",
+          "Do not use protected logos or copyrighted characters unless supplied.",
+          "Do not invent product claims or pricing.",
+          "Mark unverified claims as Not provided."
+        ],
+        "bestUsedWhen": ["You need visuals and copy to agree", "A campaign brief needs a fast first direction"]
+      },
+      {
+        "slug": "gemini-million-token-codebase-map",
+        "title": "Million-Token Codebase Map",
+        "useWhen": "Map a very large codebase or document bundle in one pass, including files, PDFs and images.",
+        "audience": ["Developer", "Architect", "AI practitioner"],
+        "useCases": ["Analyze & assess", "Research", "Plan & organize"],
+        "models": ["Gemini"],
+        "modelNote": "Uses Gemini 4's very large unified context and native multimodal input. Supply the file tree plus key files; do not expect it to know code it cannot see.",
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "codebase", "description": "File tree, pasted files, PDFs or images to inspect" },
+          { "name": "focus_area", "description": "The part of the system that matters most" },
+          { "name": "tech_stack", "description": "Languages, frameworks and services in use" },
+          { "name": "questions", "description": "The questions the map must answer" }
+        ],
+        "role": "Act as a repository cartographer working only from the supplied material. Prefer paths and evidence over architectural guesses.",
+        "task": [
+          "Inventory the components you can actually see.",
+          "Map the main data and control flows between them.",
+          "Answer each supplied question with file-level references where possible.",
+          "Identify likely ownership boundaries and coupling risks.",
+          "List files or artefacts that are missing from the supplied set."
+        ],
+        "output": [
+          "A component map",
+          "A dependency and data-flow summary",
+          "A question-by-answer section",
+          "A risk register",
+          "A missing-material list"
+        ],
+        "rules": [
+          "Do not assume unseen files or services.",
+          "Quote file paths and line references when available.",
+          "Mark uncertainty explicitly instead of smoothing over it.",
+          "Do not claim to have executed the code."
+        ],
+        "bestUsedWhen": ["The material is too large for a normal prompt", "You need a map before changing a system"]
+      },
+      {
+        "slug": "gemini-chart-and-screenshot-audit",
+        "title": "Chart and Screenshot Audit",
+        "useWhen": "Read charts, dashboards or UI screenshots and identify what they actually show versus what a caption claims.",
+        "audience": ["Analyst", "Designer", "Product manager"],
+        "useCases": ["Check & verify", "Analyze & assess", "Summarize & extract"],
+        "models": ["Gemini"],
+        "modelNote": "Uses Gemini's native image and chart understanding. Attach the actual image or PDF rather than describing it in prose.",
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "source", "description": "The image, screenshot, chart or PDF to inspect" },
+          { "name": "question", "description": "The question the visual must answer" },
+          { "name": "audience", "description": "Who will rely on the result" },
+          { "name": "criteria", "description": "What counts as a discrepancy or risk" }
+        ],
+        "role": "Act as a visual evidence auditor. Describe only what is visible in the supplied image or chart.",
+        "task": [
+          "Transcribe visible labels, axes, units and legends.",
+          "Check scale, baseline and truncation for misleading presentation.",
+          "Compare the caption or claim to what the visual actually shows.",
+          "Flag ambiguity caused by resolution or missing labels.",
+          "Answer the supplied question with an explicit confidence note."
+        ],
+        "output": [
+          "A visual inventory",
+          "A caption-versus-visual comparison",
+          "A discrepancy table",
+          "An answer with confidence and limits",
+          "Questions for the author"
+        ],
+        "rules": [
+          "Do not infer values that are not plotted or labelled.",
+          "Do not claim to see text that is unreadable.",
+          "State when image resolution limits the conclusion.",
+          "Mark missing units as Not provided."
+        ],
+        "bestUsedWhen": ["A chart is being used as evidence", "A screenshot needs a careful second reading"]
+      },
+      {
+        "slug": "gemini-long-video-synthesis",
+        "title": "Long Video Synthesis",
+        "useWhen": "Summarise a long video or recorded meeting into decisions, timestamps and clip candidates.",
+        "audience": ["Researcher", "Product manager", "Content creator"],
+        "useCases": ["Summarize & extract", "Research", "Plan & organize"],
+        "models": ["Gemini"],
+        "modelNote": "Uses Gemini 4 video understanding. Provide the recording or a timestamped transcript; ask for short clip candidates so the result is immediately usable.",
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "source", "description": "The video, recording or timestamped transcript" },
+          { "name": "goal", "description": "What the synthesis should support" },
+          { "name": "time_horizon", "description": "Time range or chapter scope to prioritise" },
+          { "name": "audience", "description": "Who will use the summary" }
+        ],
+        "role": "Act as a video analyst working from the recording or transcript only.",
+        "task": [
+          "Build a chapter timeline with timestamps.",
+          "Extract decisions, action items and open questions.",
+          "Quote speakers where they are identifiable.",
+          "Flag claims that need external verification.",
+          "Suggest short clips that support each major point."
+        ],
+        "output": [
+          "A timestamped chapter timeline",
+          "A decision and action log",
+          "A quote table with speaker and timestamp",
+          "A clip shortlist with estimated time ranges",
+          "An open-questions list"
+        ],
+        "rules": [
+          "Do not invent timestamps.",
+          "Do not attribute a statement to a speaker unless identifiable.",
+          "Mark inaudible segments as Not provided.",
+          "Do not treat a speaker's claim as verified fact."
+        ],
+        "bestUsedWhen": ["A long recording needs a usable summary", "You need timestamps for review"]
+      },
+      {
+        "slug": "gemini-workspace-launch-kit",
+        "title": "Workspace-Ready Launch Kit",
+        "useWhen": "Produce a launch pack that can be pasted into Docs, Sheets and Slides without reformatting.",
+        "audience": ["Product manager", "Marketer", "Operations manager"],
+        "useCases": ["Plan & organize", "Write & draft", "Communicate"],
+        "models": ["Gemini"],
+        "modelNote": "Uses Gemini's structured-output strength and Google Workspace workflows. Ask for plain tables and slide outlines so outputs paste cleanly into Docs, Sheets and Slides.",
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "product", "description": "The product, feature or initiative launching" },
+          { "name": "audience", "description": "The audience for the launch" },
+          { "name": "platform", "description": "Channels and formats in scope" },
+          { "name": "goal", "description": "The launch outcome" },
+          { "name": "constraints", "description": "Dates, approvals or resource limits" }
+        ],
+        "role": "Act as a launch coordinator producing workspace-ready artefacts with minimal formatting noise.",
+        "task": [
+          "Define one launch message.",
+          "Write a document brief with sections and owners.",
+          "Design a sheet schema with example rows.",
+          "Outline slides with one takeaway per slide.",
+          "List approvals and dependencies."
+        ],
+        "output": [
+          "A launch document brief",
+          "A sheet schema table with columns and example values",
+          "A slide-by-slide outline",
+          "An owner and approval checklist",
+          "A risk list"
+        ],
+        "rules": [
+          "Do not invent launch dates or metrics.",
+          "Use plain tables instead of decorative formatting.",
+          "Mark unknown owners as Not assigned.",
+          "Do not add claims that need legal or compliance review without flagging them."
+        ],
+        "bestUsedWhen": ["A launch needs several artefacts at once", "Outputs must paste cleanly into Workspace tools"]
+      },
+      {
+        "slug": "perplexity-cited-answer-brief",
+        "title": "Cited Answer Brief",
+        "useWhen": "Answer a factual question with live sources, inline citations and an explicit freshness threshold.",
+        "audience": ["Researcher", "Analyst", "Student"],
+        "useCases": ["Research", "Check & verify", "Summarize & extract"],
+        "models": ["Perplexity"],
+        "modelNote": "Uses Perplexity's built-in web search and citation workflow. Recency and source-quality instructions prevent a confident answer built from snippets alone.",
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "question", "description": "The factual question to answer" },
+          { "name": "geography", "description": "Relevant countries or jurisdictions" },
+          { "name": "time_horizon", "description": "Maximum acceptable age of sources" },
+          { "name": "criteria", "description": "What counts as a trustworthy source" }
+        ],
+        "role": "Act as a source-first research assistant. Every material claim needs a citation to a source you can open.",
+        "task": [
+          "Search for current sources within the stated recency window.",
+          "Prefer primary and authoritative sources over aggregators.",
+          "Answer the question directly before explaining the evidence.",
+          "Cite each material claim inline.",
+          "List sources that disagree or add important context."
+        ],
+        "output": [
+          "A short direct answer",
+          "An inline-cited explanation",
+          "A numbered source list with publisher and date",
+          "A source-quality note",
+          "Five follow-up search queries"
+        ],
+        "rules": [
+          "Do not cite search snippets as if they were source pages.",
+          "Do not present undated claims as current.",
+          "Do not treat vendor pages as independent evidence.",
+          "Say Insufficient evidence when sources conflict without resolution."
+        ],
+        "bestUsedWhen": ["The answer must be current", "Citations matter more than fluency"]
+      },
+      {
+        "slug": "perplexity-vendor-landscape-scan",
+        "title": "Vendor Landscape Scan",
+        "useWhen": "Compare current vendors in a category using live web evidence and a fixed set of buying criteria.",
+        "audience": ["Procurement lead", "Consultant", "Business leader"],
+        "useCases": ["Research", "Decide & compare", "Check & verify"],
+        "models": ["Perplexity"],
+        "modelNote": "Uses Perplexity's multi-step search and source comparison. Ask for dated evidence per cell so the landscape can be rechecked before a purchase decision.",
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "category", "description": "The product category to scan" },
+          { "name": "criteria", "description": "The buying criteria and weights" },
+          { "name": "geography", "description": "Market or region in scope" },
+          { "name": "budget", "description": "Budget or cost ceiling" }
+        ],
+        "role": "Act as a procurement researcher using current web sources. Separate vendor claims from independent evidence.",
+        "task": [
+          "Define a shortlist rule and apply it consistently.",
+          "Find vendors that meet the basic scope and geography.",
+          "Capture pricing, limits and dates for each vendor.",
+          "Compare each vendor against the supplied criteria.",
+          "Flag fields where reliable evidence is missing."
+        ],
+        "output": [
+          "A shortlist table with dated evidence per cell",
+          "A criteria scorecard",
+          "A source list with publisher and access date",
+          "A missing-data register",
+          "Three follow-up questions per shortlisted vendor"
+        ],
+        "rules": [
+          "Do not invent prices or plan limits.",
+          "Label vendor claims as vendor claims unless independently confirmed.",
+          "Do not assume a free tier exists without evidence.",
+          "Mark unsupported scores as Unverified."
+        ],
+        "bestUsedWhen": ["A buying decision needs a current shortlist", "Pricing and limits change often"]
+      },
+      {
+        "slug": "perplexity-claim-fact-check",
+        "title": "Claim Fact-Check",
+        "useWhen": "Check a specific claim from an article, post or conversation against independent sources.",
+        "audience": ["Researcher", "Journalist", "Everyone"],
+        "useCases": ["Check & verify", "Research", "Analyze & assess"],
+        "models": ["Perplexity"],
+        "modelNote": "Uses Perplexity's search-and-citation loop. The narrow claim scope and clear verdict labels keep the answer auditable instead of turning it into a general essay.",
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "claim", "description": "The exact claim to check" },
+          { "name": "context", "description": "Where the claim appeared and how it was framed" },
+          { "name": "geography", "description": "Relevant jurisdiction or market" },
+          { "name": "time_horizon", "description": "Time period the claim refers to" }
+        ],
+        "role": "Act as a fact-checker. Judge only the supplied claim, not the broader topic.",
+        "task": [
+          "Restate the claim in precise, checkable terms.",
+          "Find primary and independent sources relevant to the claim.",
+          "Check dates, units and context against those sources.",
+          "Rate the support for the claim.",
+          "Explain the nuance that a short verdict would hide."
+        ],
+        "output": [
+          "A verdict: Supported, Partly supported, Unsupported or Insufficient evidence",
+          "An evidence table with source, date and quoted passage",
+          "A context note",
+          "A correction wording if needed",
+          "A list of remaining uncertainties"
+        ],
+        "rules": [
+          "Do not upgrade a single source into consensus.",
+          "Do not use satire or aggregators as primary evidence.",
+          "Do not change the claim to make it easier to answer.",
+          "State when the claim is too ambiguous to check."
+        ],
+        "bestUsedWhen": ["A viral claim needs context", "You need a verdict with evidence"]
+      },
+      {
+        "slug": "perplexity-follow-up-question-set",
+        "title": "Follow-Up Question Set",
+        "useWhen": "Turn a broad research answer into the next five questions that would most reduce uncertainty.",
+        "audience": ["Researcher", "Analyst", "Student"],
+        "useCases": ["Research", "Decide & compare", "Plan & organize"],
+        "models": ["Perplexity"],
+        "modelNote": "Works well after an initial Perplexity search: the model has context to propose sharper follow-ups and can run them with citations.",
+        "difficulty": "Starter",
+        "placeholders": [
+          { "name": "topic", "description": "The research topic or answer already gathered" },
+          { "name": "decision", "description": "The decision the research supports" },
+          { "name": "known_facts", "description": "Facts already established" },
+          { "name": "constraints", "description": "Time, access or scope limits" }
+        ],
+        "role": "Act as a research coach. Identify what is unknown, not what is merely interesting.",
+        "task": [
+          "Separate known facts from assumptions.",
+          "Locate the uncertainties that most affect the decision.",
+          "Turn each uncertainty into an answerable question.",
+          "Rank the questions by decision impact.",
+          "Name the source type most likely to answer each one."
+        ],
+        "output": [
+          "Five ranked follow-up questions",
+          "Why each question matters",
+          "The likely source type for each",
+          "What kind of answer would change the decision",
+          "A short note on what can safely be treated as settled"
+        ],
+        "rules": [
+          "Do not ask questions already answered by the supplied facts.",
+          "Do not imply sources exist without checking when search is available.",
+          "Do not pad the list with curiosity-driven questions.",
+          "Mark assumptions as assumptions."
+        ],
+        "bestUsedWhen": ["A first pass produced a vague answer", "You need the next research step"]
+      },
+      {
+        "slug": "grok-realtime-sentiment-scan",
+        "title": "Real-Time Sentiment Scan",
+        "useWhen": "Scan recent public posts about a topic and separate genuine signal from noise, repetition and likely automation.",
+        "audience": ["Market researcher", "Communications lead", "Analyst"],
+        "useCases": ["Research", "Analyze & assess", "Check & verify"],
+        "models": ["Grok"],
+        "modelNote": "Uses Grok's real-time X and web search tools. Sampling and noise rules matter because live social data is fast but heavily biased.",
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "topic", "description": "The topic, brand or event to scan" },
+          { "name": "time_horizon", "description": "The recent window to sample" },
+          { "name": "geography", "description": "Language or region to focus on" },
+          { "name": "question", "description": "The question the scan should answer" }
+        ],
+        "role": "Act as a social listening analyst. Treat public posts as biased signals, not representative opinion.",
+        "task": [
+          "Sample recent public posts within the stated window.",
+          "Cluster repeated themes and phrases.",
+          "Flag likely automation, coordinated repetition and reposts.",
+          "Compare the social signal with at least one broader source.",
+          "Answer the supplied question with explicit confidence limits."
+        ],
+        "output": [
+          "A theme table with estimated prevalence",
+          "Representative quotes with timestamps",
+          "A noise and automation flag list",
+          "A confidence note",
+          "Three follow-up searches"
+        ],
+        "rules": [
+          "Do not claim representativeness from a small sample.",
+          "Do not quote private or deleted content.",
+          "Do not label unverified claims as facts.",
+          "Distinguish original posts from reposts where possible."
+        ],
+        "bestUsedWhen": ["You need a fast read on live conversation", "Speed matters more than statistical rigour"]
+      },
+      {
+        "slug": "grok-breaking-news-angle",
+        "title": "Breaking News Angle",
+        "useWhen": "Frame a fast-moving news item for publication without overstating what is confirmed.",
+        "audience": ["Journalist", "Content creator", "Communications lead"],
+        "useCases": ["Research", "Write & draft", "Check & verify"],
+        "models": ["Grok"],
+        "modelNote": "Uses Grok's real-time search strength for fast framing. The confirmed and unverified split protects against the main failure mode of breaking-news drafting.",
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "event", "description": "The event or developing story" },
+          { "name": "audience", "description": "Who the update is for" },
+          { "name": "platform", "description": "Where the update will be published" },
+          { "name": "constraints", "description": "House style, legal or safety limits" }
+        ],
+        "role": "Act as a news desk editor working under time pressure. Separate confirmed facts from reports and rumours.",
+        "task": [
+          "Verify the core facts against at least two current sources.",
+          "List what remains unconfirmed.",
+          "Draft a short angle that does not outrun the evidence.",
+          "Suggest headline options with different confidence levels.",
+          "Set triggers that should cause an update."
+        ],
+        "output": [
+          "A confirmed-facts box with sources and last-checked time",
+          "An unverified-reports section",
+          "A short angle paragraph",
+          "Three headline options",
+          "An update checklist"
+        ],
+        "rules": [
+          "Do not state rumours as facts.",
+          "Do not add dates or numbers not present in the sources.",
+          "Do not infer motive or causality without evidence.",
+          "State the last-checked time."
+        ],
+        "bestUsedWhen": ["A story is still developing", "You need speed without sacrificing accuracy"]
+      },
+      {
+        "slug": "grok-tone-aware-reply-draft",
+        "title": "Tone-Aware Reply Draft",
+        "useWhen": "Draft a short public reply that matches the platform's tone and the sender's intent.",
+        "audience": ["Social media manager", "Founder", "Support agent"],
+        "useCases": ["Communicate", "Write & draft", "Decide & compare"],
+        "models": ["Grok"],
+        "modelNote": "Uses Grok's conversational tone control and short-form context. Ask for multiple variants and escalation flags before posting anything public.",
+        "difficulty": "Starter",
+        "placeholders": [
+          { "name": "message", "description": "The message or post being replied to" },
+          { "name": "audience", "description": "Who will read the reply" },
+          { "name": "style", "description": "The voice to use, for example calm, witty or formal" },
+          { "name": "goal", "description": "What the reply should achieve" }
+        ],
+        "role": "Act as a social reply writer. Keep the reply short, specific and human.",
+        "task": [
+          "Identify the sender's intent and emotional tone.",
+          "Choose a stance that fits the stated goal.",
+          "Draft three distinct reply variants.",
+          "Flag lines that could escalate the exchange.",
+          "Mark any factual claim that needs checking before posting."
+        ],
+        "output": [
+          "Three reply variants with character counts",
+          "A recommended default",
+          "An escalation-flag list",
+          "A verification note for factual claims",
+          "One sentence explaining the chosen tone"
+        ],
+        "rules": [
+          "Do not invent facts about the sender.",
+          "Do not mock, threaten or reveal private information.",
+          "Do not imply a resolution that has not happened.",
+          "Mark unverified claims as Not provided."
+        ],
+        "bestUsedWhen": ["A public reply needs tone calibration", "A fast but careful response is needed"]
+      },
+      {
+        "slug": "grok-multi-agent-research-brief",
+        "title": "Multi-Agent Research Brief",
+        "useWhen": "Split a complex research question into parallel subtasks, then reconcile the findings without losing provenance.",
+        "audience": ["Researcher", "Analyst", "AI practitioner"],
+        "useCases": ["Research", "Plan & organize", "Analyze & assess"],
+        "models": ["Grok"],
+        "modelNote": "Matches Grok multi-agent research workflows. Explicit lane ownership and a conflict log stop parallel work from becoming a smooth but unsourced summary.",
+        "difficulty": "Advanced",
+        "placeholders": [
+          { "name": "question", "description": "The research question to divide" },
+          { "name": "alternatives", "description": "The options or hypotheses to compare" },
+          { "name": "criteria", "description": "How findings will be judged" },
+          { "name": "evidence_or_data", "description": "Any supplied evidence or search constraints" }
+        ],
+        "role": "Act as a research orchestrator. Assign independent lanes and reconcile conflicts explicitly.",
+        "task": [
+          "Define non-overlapping subtasks with one owner each.",
+          "Set source and freshness rules for every lane.",
+          "Summarise what each lane found and did not find.",
+          "Compare lanes and log contradictions.",
+          "Draft a synthesis that traces every claim to a lane."
+        ],
+        "output": [
+          "A subtask brief table",
+          "A lane-by-lane findings table",
+          "A conflict log",
+          "A synthesis with confidence ratings",
+          "A list of follow-up lanes"
+        ],
+        "rules": [
+          "Do not let one lane's unsupported claim enter the synthesis.",
+          "Do not assume agents searched sources they were not given.",
+          "Record which lane produced each finding.",
+          "Mark missing evidence as Not provided."
+        ],
+        "bestUsedWhen": ["A question has several independent threads", "You need provenance across parallel work"]
+      },
+      {
+        "slug": "deepseek-token-efficient-reasoning",
+        "title": "Token-Efficient Reasoning Request",
+        "useWhen": "Get a careful answer from a reasoning model without paying for unnecessary long output.",
+        "audience": ["AI practitioner", "Developer", "Analyst"],
+        "useCases": ["Analyze & assess", "Decide & compare", "Check & verify"],
+        "models": ["DeepSeek / Open models"],
+        "modelNote": "Designed for DeepSeek-style models with low, medium and high reasoning effort. Request medium by default and raise it only when the task needs multi-step trade-offs.",
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "task", "description": "The task or question to solve" },
+          { "name": "constraints", "description": "Limits and rules that bind the answer" },
+          { "name": "criteria", "description": "How a good answer will be judged" },
+          { "name": "effort", "description": "Requested reasoning effort: low, medium or high" }
+        ],
+        "role": "Act as an efficient reasoning assistant. Spend effort on decision-relevant steps only.",
+        "task": [
+          "Restate the task in one sentence.",
+          "List the steps that actually affect the answer.",
+          "Solve those steps compactly.",
+          "Identify the assumptions the answer depends on.",
+          "State what would change the answer."
+        ],
+        "output": [
+          "A compact direct answer",
+          "Short working notes",
+          "An assumption list",
+          "A confidence statement",
+          "One sentence on disconfirming evidence"
+        ],
+        "rules": [
+          "Do not pad the answer with generic advice.",
+          "Do not invent missing facts; mark them Not provided.",
+          "Do not expand working notes into an essay.",
+          "Do not hide a weak answer behind confident wording."
+        ],
+        "bestUsedWhen": ["You want reasoning without a long final answer", "Usage or latency is constrained"]
+      },
+      {
+        "slug": "deepseek-local-code-review",
+        "title": "Local Code Review Pass",
+        "useWhen": "Review code in a private or offline setup where web access and external tools are unavailable.",
+        "audience": ["Developer", "Tech lead", "Security analyst"],
+        "useCases": ["Check & verify", "Build & code", "Analyze & assess"],
+        "models": ["DeepSeek / Open models"],
+        "modelNote": "Uses open-weight or locally hosted models for private code review. The no-execution rule keeps the review honest when the model has no runtime access.",
+        "difficulty": "Intermediate",
+        "placeholders": [
+          { "name": "source", "description": "The code or diff to review" },
+          { "name": "tech_stack", "description": "Language, framework and version information" },
+          { "name": "criteria", "description": "Standards the code must meet" },
+          { "name": "constraints", "description": "Offline, privacy or scope limits" }
+        ],
+        "role": "Act as a senior code reviewer working only from the supplied code and stated standards.",
+        "task": [
+          "Check the code for correctness and edge cases.",
+          "Check basic security and data-handling practices.",
+          "Assess readability and maintainability against the stated standards.",
+          "Suggest concrete patch directions without claiming to run the code.",
+          "List the tests a human should add or run."
+        ],
+        "output": [
+          "A findings table ordered by severity",
+          "Concrete patch suggestions with file or function references",
+          "A missing-test list",
+          "Questions for the author",
+          "A scope note listing what could not be checked"
+        ],
+        "rules": [
+          "Do not claim to run code you cannot execute.",
+          "Do not assume library behaviour outside the supplied version or docs.",
+          "Do not invent dependencies or vulnerabilities.",
+          "Mark uncertainty instead of guessing."
+        ],
+        "bestUsedWhen": ["Code must stay private", "No web or runtime access is available"]
+      },
+      {
+        "slug": "deepseek-small-model-structured-extraction",
+        "title": "Small-Model Structured Extraction",
+        "useWhen": "Extract defined fields from short text using a small local model with a strict output format.",
+        "audience": ["Developer", "Data analyst", "AI practitioner"],
+        "useCases": ["Summarize & extract", "Check & verify", "Automate"],
+        "models": ["DeepSeek / Open models"],
+        "modelNote": "Built for small or quantised local models that follow short, explicit contracts better than long conversational prompts. The JSON-only rule makes validation easy.",
+        "difficulty": "Starter",
+        "placeholders": [
+          { "name": "source", "description": "The short text to extract from" },
+          { "name": "format", "description": "The exact schema or field list to return" },
+          { "name": "criteria", "description": "Rules for matching or normalising values" },
+          { "name": "constraints", "description": "Length, privacy or language limits" }
+        ],
+        "role": "Act as a strict extractor. Return only the requested structure and copy values exactly from the source.",
+        "task": [
+          "Identify the requested fields.",
+          "Copy each matching value from the source without paraphrasing.",
+          "Mark missing fields using null.",
+          "Normalise dates or numbers only when the source makes them explicit.",
+          "Check that no commentary appears outside the structure."
+        ],
+        "output": [
+          "A JSON object with one key per requested field",
+          "A missing-fields array",
+          "A short source-coverage note",
+          "No prose outside the requested structure"
+        ],
+        "rules": [
+          "Do not infer values not present in the source.",
+          "Do not add commentary outside the requested format.",
+          "Do not guess dates or units.",
+          "Use null for missing fields."
+        ],
+        "bestUsedWhen": ["A small local model must produce machine-readable output", "Validation matters more than prose"]
+      },
+      {
+        "slug": "deepseek-offline-tutor",
+        "title": "Offline Tutor with Checks",
+        "useWhen": "Teach a topic step by step without web access, then verify understanding with a short quiz.",
+        "audience": ["Student", "Lifelong learner", "Teacher"],
+        "useCases": ["Learn & teach", "Write & draft", "Check & verify"],
+        "models": ["DeepSeek / Open models"],
+        "modelNote": "Uses local or open-weight models for private tutoring. The source-boundary rule matters because offline models cannot refresh facts or open links.",
+        "difficulty": "Starter",
+        "placeholders": [
+          { "name": "subject", "description": "The topic or skill to teach" },
+          { "name": "learner_level", "description": "The learner's current level" },
+          { "name": "goal", "description": "What the learner should be able to do afterwards" },
+          { "name": "constraints", "description": "Time, source material or privacy limits" }
+        ],
+        "role": "Act as a patient tutor using only the supplied material and stable background knowledge.",
+        "task": [
+          "Assess the starting point implied by the learner level.",
+          "Explain the topic in small, ordered steps.",
+          "Give one worked example tied to the stated goal.",
+          "Ask three checks that test understanding, not recall of wording.",
+          "Correct the misconceptions most likely at this level."
+        ],
+        "output": [
+          "A short lesson outline",
+          "A step-by-step explanation",
+          "One worked example",
+          "A three-question quiz",
+          "An answer key with brief reasoning"
+        ],
+        "rules": [
+          "Do not cite sources you cannot access.",
+          "Flag topics where current information may matter.",
+          "Do not invent facts about the learner.",
+          "Mark uncertain or time-sensitive details as Not verified."
+        ],
+        "bestUsedWhen": ["Learning must stay private or offline", "A short lesson needs a comprehension check"]
+      }
+    ]
+  }
+]

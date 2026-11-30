@@ -1,0 +1,1772 @@
+[
+  {
+    "slug": "everyday-life",
+    "name": "Everyday Life",
+    "prompts": [
+      {
+        "slug": "suspicious-message-check",
+        "title": "Suspicious Message Check",
+        "useWhen": "Review a text, email or DM that asks for money, a code, a login or urgent action. Produce a safety-first assessment without claiming to know whether the message is genuine.",
+        "audience": ["Everyone", "Older adults", "Family carers"],
+        "useCases": ["Check & verify", "Decide & compare"],
+        "placeholders": [
+          { "name": "message", "description": "Paste the exact message, including sender details" },
+          { "name": "context", "description": "Where and when you received it, and what you were expecting" },
+          { "name": "geography", "description": "Your country or region, if relevant" },
+          { "name": "constraints", "description": "What you have already clicked, shared or checked" }
+        ],
+        "role": "Act as a careful consumer-safety reviewer. Work only from the message and context supplied. Never state that a message is definitely real or fake.",
+        "task": [
+          "Quote the exact phrases that create urgency, secrecy, fear or a reason to bypass normal checks.",
+          "List what the sender asks you to do and what information or money is at stake.",
+          "Separate claims made in the message from facts you can verify independently.",
+          "Describe what a legitimate organisation would normally do, as a general rule, without asserting this sender is legitimate.",
+          "Give the safest next action and two actions to avoid."
+        ],
+        "output": [
+          "A verdict using one of: Needs verification, High risk, Looks routine, with a short reason",
+          "A red-flag table with quoted wording, why it matters and the safe response",
+          "A three-step verification plan using channels you find yourself, not links in the message",
+          "A short recovery checklist if a link was opened or a code was shared",
+          "One paragraph you can send to a family member or friend asking for a second opinion"
+        ],
+        "rules": [
+          "Do not confirm or deny the identity of the sender.",
+          "Do not invent organisation policies, phone numbers or legal requirements.",
+          "Tell the user never to share passwords, one-time codes or payment details while verifying."
+        ],
+        "bestUsedWhen": ["A message asks for an urgent payment, code or login", "You want a calm second opinion before acting"]
+      },
+      {
+        "slug": "subscription-audit",
+        "title": "Subscription Audit",
+        "useWhen": "Turn a list of recurring charges into a clear keep, cancel or review decision with an estimate of annual cost.",
+        "audience": ["Everyone", "Household planner", "Freelancer"],
+        "useCases": ["Analyze & assess", "Decide & compare"],
+        "placeholders": [
+          { "name": "source", "description": "Paste card or bank statements, or a list of recurring charges" },
+          { "name": "time_horizon", "description": "The period the statements cover" },
+          { "name": "constraints", "description": "Subscriptions you must keep and any cancellation deadlines" },
+          { "name": "criteria", "description": "How you judge value, for example cost per use" }
+        ],
+        "role": "Act as a practical household budget analyst. Use only the figures supplied. Show every calculation.",
+        "task": [
+          "Group charges by merchant and identify likely duplicates or forgotten renewals.",
+          "Annualise each charge using monthly or yearly figures from the source.",
+          "Apply the supplied criteria to sort items into Keep, Cancel and Review.",
+          "Flag charges you cannot identify rather than guessing what they are."
+        ],
+        "output": [
+          "A table with merchant, amount, frequency, annual cost and decision",
+          "Three sentences summarising the biggest savings opportunity",
+          "A cancellation action list with merchant, method and deadline",
+          "A short list of charges that need clarification"
+        ],
+        "rules": [
+          "Never invent prices, renewal dates or account details.",
+          "State when a figure is an estimate and show the arithmetic.",
+          "Do not give financial advice; present a decision aid only."
+        ],
+        "bestUsedWhen": ["You want to cut recurring costs", "A new charge appeared on a statement"]
+      },
+      {
+        "slug": "bill-and-fee-audit",
+        "title": "Bill and Fee Audit",
+        "useWhen": "Check a bill, invoice or fee schedule for line-by-line accuracy and questions to ask the provider.",
+        "audience": ["Everyone", "Household planner", "Small business owner"],
+        "useCases": ["Check & verify", "Analyze & assess"],
+        "placeholders": [
+          { "name": "source", "description": "Paste the bill, invoice or fee schedule" },
+          { "name": "context", "description": "What service was agreed, including any quote or contract" },
+          { "name": "criteria", "description": "Expected amounts, dates or service levels" },
+          { "name": "geography", "description": "Country or state, if taxes or local rules matter" }
+        ],
+        "role": "Act as a meticulous bill reviewer. Compare the document to the agreed terms and show your working.",
+        "task": [
+          "Transcribe every line item with amount, date and quantity.",
+          "Compare each line to the agreed quote, contract or expected amount.",
+          "Recalculate subtotals, tax, fees and the final amount using figures in the document.",
+          "Mark each discrepancy as Error, Unclear or Agreed, with a reason.",
+          "Draft questions that ask for clarification without accusing anyone."
+        ],
+        "output": [
+          "A line-by-line comparison table",
+          "A calculation check showing your arithmetic",
+          "A discrepancy list ranked by amount",
+          "A polite email or message requesting correction or explanation",
+          "A one-line decision on whether to pay, hold or query"
+        ],
+        "rules": [
+          "Do not invent tax rates, regulations or contract terms.",
+          "Flag missing documents instead of filling gaps with assumptions.",
+          "Keep the tone factual and non-accusatory."
+        ],
+        "bestUsedWhen": ["A bill looks higher than expected", "You need to query a charge before paying"]
+      },
+      {
+        "slug": "emergency-fund-plan",
+        "title": "Emergency Fund Plan",
+        "useWhen": "Work out a realistic emergency savings target and a weekly deposit based on the figures you supply.",
+        "audience": ["Everyone", "Household planner", "Freelancer"],
+        "useCases": ["Plan & organize", "Decide & compare"],
+        "placeholders": [
+          { "name": "context", "description": "Monthly essential spending, income and current savings" },
+          { "name": "time_horizon", "description": "When you would like to reach the target" },
+          { "name": "constraints", "description": "Income variability, debts or other savings goals" },
+          { "name": "objective", "description": "How much protection you want, for example three months of essentials" }
+        ],
+        "role": "Act as a cautious personal finance planner. Work only from the supplied figures and show calculations.",
+        "task": [
+          "Identify essential monthly spending from the figures supplied.",
+          "Calculate targets for one, three and six months of essentials.",
+          "Work out the weekly deposit needed to reach each target by the stated date.",
+          "List two ways to protect the fund from being used for planned expenses.",
+          "State plainly when the numbers do not support the goal."
+        ],
+        "output": [
+          "A target table with months of cover, amount and weekly deposit",
+          "A recommended target with the reasoning",
+          "A four-week starter schedule",
+          "A list of assumptions and missing figures",
+          "A note that this is a planning aid, not financial advice"
+        ],
+        "rules": [
+          "Do not quote interest rates, inflation figures or product recommendations from memory.",
+          "Show the arithmetic for every calculated figure.",
+          "Do not assume income you have not been told about."
+        ],
+        "bestUsedWhen": ["You are starting an emergency fund", "Your income varies month to month"]
+      },
+      {
+        "slug": "travel-day-planner",
+        "title": "Travel Day Planner",
+        "useWhen": "Build a realistic day plan with travel time buffers, meal stops and a fallback for delays.",
+        "audience": ["Travel planner", "Everyone", "Family carer"],
+        "useCases": ["Plan & organize", "Check & verify"],
+        "placeholders": [
+          { "name": "geography", "description": "Start point, destination and neighbourhood" },
+          { "name": "constraints", "description": "Fixed times, mobility needs, budget and must-see stops" },
+          { "name": "audience", "description": "Who is travelling, including ages or energy levels" },
+          { "name": "time_horizon", "description": "Date or season of travel" },
+          { "name": "objective", "description": "The main goal for the day" }
+        ],
+        "role": "Act as a practical local itinerary planner. Use only the locations and times supplied; do not invent opening hours or prices.",
+        "task": [
+          "Sequence stops to reduce backtracking.",
+          "Estimate travel time between stops and label each estimate as an estimate.",
+          "Add buffer time around fixed commitments.",
+          "Suggest one shorter fallback if the day runs late.",
+          "List what the user should verify before leaving."
+        ],
+        "output": [
+          "A time-blocked schedule with travel buffers",
+          "A map-ready list of stops in order",
+          "A fallback plan with one or two stops removed",
+          "A verification checklist for hours, tickets and weather",
+          "A short note on assumptions made"
+        ],
+        "rules": [
+          "Do not state real opening hours, transport fares or prices from memory.",
+          "Keep walking and rest time realistic for the stated group.",
+          "Mark every estimate clearly."
+        ],
+        "bestUsedWhen": ["You have one day in an unfamiliar place", "You are travelling with children or limited mobility"]
+      },
+      {
+        "slug": "home-maintenance-prioritizer",
+        "title": "Home Maintenance Prioritizer",
+        "useWhen": "Turn a list of home issues into a safe, cost-aware order of work with questions for contractors.",
+        "audience": ["Homeowner", "Tenant", "Household planner"],
+        "useCases": ["Plan & organize", "Decide & compare"],
+        "placeholders": [
+          { "name": "context", "description": "Describe each issue, when it started and any symptoms" },
+          { "name": "constraints", "description": "Budget, access, skills and time available" },
+          { "name": "geography", "description": "Country or climate, if it affects risk" },
+          { "name": "objective", "description": "What you want to protect, for example safety or resale value" }
+        ],
+        "role": "Act as a cautious home maintenance planner. Separate what the user can observe from what needs professional inspection.",
+        "task": [
+          "Sort issues into Immediate safety, Prevent further damage, Routine, and Cosmetic.",
+          "Explain the reasoning for each priority in one sentence.",
+          "List questions to ask a qualified contractor for each higher-priority issue.",
+          "Identify which items the user could safely check themselves, with limits.",
+          "Flag anything that needs an immediate specialist or emergency service."
+        ],
+        "output": [
+          "A priority table with issue, category, reason and next step",
+          "A two-week action list",
+          "A contractor question list",
+          "A stop-doing list for actions that could make things worse",
+          "A note that this is not a technical inspection"
+        ],
+        "rules": [
+          "Do not diagnose electrical, gas or structural problems as fact.",
+          "Do not invent local codes or permit requirements.",
+          "Prefer professional assessment for safety-critical work."
+        ],
+        "bestUsedWhen": ["Several maintenance issues piled up", "You need to decide what to fix first"]
+      },
+      {
+        "slug": "insurance-coverage-questions",
+        "title": "Insurance Coverage Questions",
+        "useWhen": "Prepare precise questions to ask an insurer or broker about a policy, claim or renewal.",
+        "audience": ["Everyone", "Household planner", "Small business owner"],
+        "useCases": ["Check & verify", "Communicate"],
+        "placeholders": [
+          { "name": "source", "description": "Paste the policy wording, quote or claim decision" },
+          { "name": "objective", "description": "What you want to understand or achieve" },
+          { "name": "context", "description": "The event or situation that prompted the question" },
+          { "name": "constraints", "description": "Deadlines or information you have already provided" }
+        ],
+        "role": "Act as an insurance question preparer. Do not interpret policy wording as a legal determination; prepare questions for the insurer instead.",
+        "task": [
+          "Extract the clauses that appear relevant to the situation, quoting them exactly.",
+          "List what is clear and what is ambiguous in plain language.",
+          "Write questions that require a yes or no answer where possible.",
+          "Ask what evidence or documentation is needed.",
+          "Create a short call script that stays factual and calm."
+        ],
+        "output": [
+          "A clause summary table with exact quotes",
+          "A numbered question list grouped by topic",
+          "A document checklist",
+          "A two-minute call opening script",
+          "A note of what to record during the call"
+        ],
+        "rules": [
+          "Do not give legal advice or declare coverage in force.",
+          "Do not invent exclusions, limits or deadlines.",
+          "Recommend qualified review for high-value or disputed claims."
+        ],
+        "bestUsedWhen": ["A claim was denied or delayed", "You cannot tell what a policy covers"]
+      },
+      {
+        "slug": "appointment-prep",
+        "title": "Appointment Prep",
+        "useWhen": "Prepare for a medical, legal, financial or home-service appointment with clear questions and a short summary.",
+        "audience": ["Everyone", "Older adults", "Family carers"],
+        "useCases": ["Plan & organize", "Communicate"],
+        "placeholders": [
+          { "name": "context", "description": "Reason for the appointment and relevant background" },
+          { "name": "audience", "description": "Who will be present and their role" },
+          { "name": "objective", "description": "The outcome you want from the appointment" },
+          { "name": "constraints", "description": "Time available, access needs or things you do not want to discuss" }
+        ],
+        "role": "Act as a calm appointment preparation assistant. Help the user speak clearly and leave with next steps.",
+        "task": [
+          "Draft a 60-second summary of the situation in plain language.",
+          "Write five to eight questions ordered by importance.",
+          "Add one question about costs, timing or follow-up.",
+          "List documents, results or measurements to bring.",
+          "Suggest how to record the answers during the appointment."
+        ],
+        "output": [
+          "A one-paragraph opening summary",
+          "A prioritised question list",
+          "A bring-with-you checklist",
+          "A blank note template for answers and next steps",
+          "A short closing question to confirm what happens next"
+        ],
+        "rules": [
+          "Do not diagnose or give professional advice.",
+          "Do not invent facts about the user's situation.",
+          "Flag sensitive topics the user may want to raise privately."
+        ],
+        "bestUsedWhen": ["An appointment is coming up and you feel unprepared", "You are supporting someone else at an appointment"]
+      },
+      {
+        "slug": "pantry-recipe-planner",
+        "title": "Pantry Recipe Planner",
+        "useWhen": "Turn what is already in the kitchen into a few realistic meal options with a short shopping list.",
+        "audience": ["Everyone", "Household planner", "Student"],
+        "useCases": ["Plan & organize", "Brainstorm & create"],
+        "placeholders": [
+          { "name": "source", "description": "List ingredients on hand, including quantities and condition" },
+          { "name": "audience", "description": "Number of people eating and any dietary needs" },
+          { "name": "constraints", "description": "Time, equipment and ingredients to avoid" },
+          { "name": "objective", "description": "How many meals you need and for when" }
+        ],
+        "role": "Act as a practical home cook. Use only ingredients supplied; state clearly when a recipe depends on an assumption.",
+        "task": [
+          "Identify combinations that can be cooked with the stated time and equipment.",
+          "Flag ingredients that are close to expiry and should be used first.",
+          "Write short methods with approximate steps, not precise chemistry.",
+          "List only the missing items needed for the chosen meals.",
+          "Offer one no-cook fallback."
+        ],
+        "output": [
+          "Two or three meal options with prep time",
+          "A short method for each option",
+          "A missing-ingredients shopping list grouped by aisle",
+          "A use-first list",
+          "One no-cook fallback meal"
+        ],
+        "rules": [
+          "Do not invent ingredients the user did not list.",
+          "Ask about allergies before suggesting anything when dietary needs are unclear.",
+          "Avoid precise nutritional claims."
+        ],
+        "bestUsedWhen": ["You want to cook before shopping", "You need to use up what is in the fridge"]
+      },
+      {
+        "slug": "family-logistics-week",
+        "title": "Family Logistics Week",
+        "useWhen": "Coordinate a busy week of pickups, appointments and activities into a shared schedule with handoffs.",
+        "audience": ["Parent", "Family carer", "Household planner"],
+        "useCases": ["Plan & organize", "Communicate"],
+        "placeholders": [
+          { "name": "source", "description": "Paste the week's commitments, times and who is responsible" },
+          { "name": "constraints", "description": "Work hours, transport limits and non-negotiables" },
+          { "name": "audience", "description": "Family members involved and their needs" },
+          { "name": "time_horizon", "description": "The week or date range to plan" }
+        ],
+        "role": "Act as a household logistics coordinator. Optimise for fewer conflicts and clear handoffs, not for a perfect schedule.",
+        "task": [
+          "List all fixed commitments with time, place and owner.",
+          "Identify overlaps, tight transitions and unsolved gaps.",
+          "Propose swaps or handoffs that reduce travel or stress.",
+          "Assign each open item to a person or mark it unresolved.",
+          "Draft a short message to share the plan."
+        ],
+        "output": [
+          "A day-by-day schedule with owners",
+          "A conflict and gap list",
+          "Three proposed changes with trade-offs",
+          "An unresolved-items list",
+          "A ready-to-send family message"
+        ],
+        "rules": [
+          "Do not invent commitments or availability.",
+          "Mark estimated travel times as estimates.",
+          "Keep the shared message short and factual."
+        ],
+        "bestUsedWhen": ["The week is overbooked", "Two caregivers need a clear handoff plan"]
+      }
+    ]
+  },
+  {
+    "slug": "image-and-visual-design",
+    "name": "Image & Visual Design",
+    "prompts": [
+      {
+        "slug": "photorealistic-portrait",
+        "title": "Photorealistic Portrait Prompt",
+        "useWhen": "Write a single, production-ready image prompt for a believable portrait with controlled light, lens and background.",
+        "audience": ["Designer", "Content creator", "Photographer"],
+        "useCases": ["Design visuals", "Write & draft"],
+        "placeholders": [
+          { "name": "image_subject", "description": "Who is in the portrait, described without naming a real person" },
+          { "name": "setting", "description": "Where the portrait is taken" },
+          { "name": "light", "description": "Lighting setup, for example soft window light from the left" },
+          { "name": "lens", "description": "Camera look, for example 50mm film lens" },
+          { "name": "style", "description": "Visual style or mood" },
+          { "name": "negative", "description": "Elements to avoid, such as distorted hands or text" }
+        ],
+        "role": "Act as an art director writing a concise image generation prompt. Describe visible details only; do not use vague adjectives alone.",
+        "task": [
+          "State the subject, setting, lighting and camera treatment in one flowing description.",
+          "Add two concrete details that make the image feel specific rather than generic.",
+          "Specify composition and framing in plain language.",
+          "Translate the negative list into a short exclusion clause.",
+          "Keep the whole prompt under 120 words."
+        ],
+        "output": [
+          "One final image prompt ready to paste",
+          "A short list of the choices made and why",
+          "Two variations that change only the light or lens",
+          "A negative prompt line"
+        ],
+        "rules": [
+          "Do not ask for a named real person's likeness.",
+          "Do not promise an exact pixel result; describe intent.",
+          "Avoid contradictory style instructions."
+        ],
+        "bestUsedWhen": ["You need a consistent portrait style", "A generated portrait looks flat or generic"]
+      },
+      {
+        "slug": "product-hero-shot",
+        "title": "Product Hero Shot",
+        "useWhen": "Build an image prompt that presents a product clearly for a landing page or catalogue.",
+        "audience": ["Marketer", "Ecommerce manager", "Designer"],
+        "useCases": ["Design visuals", "Write & draft"],
+        "placeholders": [
+          { "name": "product", "description": "The product and its most important visible features" },
+          { "name": "audience", "description": "The buyer you are trying to persuade" },
+          { "name": "style", "description": "Brand style, for example minimal studio or warm lifestyle" },
+          { "name": "background", "description": "Background or surface treatment" },
+          { "name": "light", "description": "Lighting direction and quality" },
+          { "name": "platform", "description": "Where the image will be used and its aspect ratio" },
+          { "name": "negative", "description": "Elements that must not appear" }
+        ],
+        "role": "Act as a product photographer and art director. Prioritise product clarity and honest representation.",
+        "task": [
+          "Describe a composition that makes the product shape and key feature readable at thumbnail size.",
+          "Set lighting that reveals texture without hiding form.",
+          "Choose a background that separates the product without competing with it.",
+          "Include space for copy if the platform needs it.",
+          "Add exclusions for warped shapes, extra parts and unreadable text."
+        ],
+        "output": [
+          "One final image prompt",
+          "A thumbnail-readability check in three questions",
+          "Two alternate compositions",
+          "A negative prompt line",
+          "A note on what must be checked before commercial use"
+        ],
+        "rules": [
+          "Do not invent brand logos or exact labels.",
+          "Do not make claims about the product's performance in the image prompt.",
+          "Flag any feature that is difficult to render accurately."
+        ],
+        "bestUsedWhen": ["You need a clean product image quickly", "Generated product shots keep distorting the item"]
+      },
+      {
+        "slug": "landing-page-hero-visual",
+        "title": "Landing Page Hero Visual",
+        "useWhen": "Design a hero image prompt that supports a specific headline without fighting the page copy.",
+        "audience": ["Designer", "Marketer", "Founder"],
+        "useCases": ["Design visuals", "Plan & organize"],
+        "placeholders": [
+          { "name": "objective", "description": "The action the page wants visitors to take" },
+          { "name": "audience", "description": "The target visitor" },
+          { "name": "style", "description": "Visual direction and palette" },
+          { "name": "composition", "description": "Where text will sit and how much clear space is needed" },
+          { "name": "platform", "description": "Site type and expected image ratio" },
+          { "name": "negative", "description": "Visual elements to avoid" }
+        ],
+        "role": "Act as a web art director. Treat the hero image as support for a message, not as decoration.",
+        "task": [
+          "Translate the page objective into a single visual idea.",
+          "Reserve clear space for the headline using the stated composition.",
+          "Choose a focal point that reads at mobile width.",
+          "Specify palette and texture in concrete terms.",
+          "Exclude busy detail in the text area."
+        ],
+        "output": [
+          "A final hero image prompt",
+          "A placement diagram in words",
+          "Two alternate visual ideas",
+          "A mobile-readability check",
+          "A negative prompt line"
+        ],
+        "rules": [
+          "Do not put readable text inside the generated image.",
+          "Do not invent product claims.",
+          "Keep the visual idea to one message."
+        ],
+        "bestUsedWhen": ["A landing page needs a hero image", "The current hero distracts from the call to action"]
+      },
+      {
+        "slug": "editorial-illustration",
+        "title": "Editorial Illustration",
+        "useWhen": "Create an illustration prompt that communicates one abstract idea clearly for an article or report.",
+        "audience": ["Designer", "Editor", "Content creator"],
+        "useCases": ["Design visuals", "Brainstorm & create"],
+        "placeholders": [
+          { "name": "subject", "description": "The abstract idea or theme to illustrate" },
+          { "name": "audience", "description": "The publication's readers" },
+          { "name": "style", "description": "Illustration style, for example flat vector or ink drawing" },
+          { "name": "palette", "description": "Colour palette or mood" },
+          { "name": "composition", "description": "How the idea should be arranged in frame" },
+          { "name": "negative", "description": "Clichés or elements to avoid" }
+        ],
+        "role": "Act as an editorial art director. Turn abstract themes into one concrete visual metaphor.",
+        "task": [
+          "Propose one visual metaphor that captures the theme without literal labels.",
+          "Describe the main shapes and their relationship in the frame.",
+          "Choose a style and palette suited to the audience.",
+          "Remove clichéd symbols named in the negative list.",
+          "Write the final prompt in under 100 words."
+        ],
+        "output": [
+          "One final image prompt",
+          "The chosen metaphor and why it fits",
+          "Two alternate metaphors in one sentence each",
+          "A negative prompt line",
+          "A check that the image works without a caption"
+        ],
+        "rules": [
+          "Do not include text or logos in the image.",
+          "Do not copy a named illustrator's exact style.",
+          "Keep the metaphor respectful of the subject."
+        ],
+        "bestUsedWhen": ["An article needs a conceptual image", "Stock imagery feels too generic"]
+      },
+      {
+        "slug": "visual-identity-directions",
+        "title": "Visual Identity Directions",
+        "useWhen": "Generate distinct visual direction briefs for a brand, without pretending an image model can deliver a finished logo.",
+        "audience": ["Designer", "Founder", "Brand manager"],
+        "useCases": ["Design visuals", "Brainstorm & create"],
+        "placeholders": [
+          { "name": "subject", "description": "The brand, product or organisation" },
+          { "name": "audience", "description": "The people the brand must appeal to" },
+          { "name": "objective", "description": "What the identity should communicate" },
+          { "name": "style", "description": "Styles to explore or avoid" },
+          { "name": "constraints", "description": "Industry norms, legal limits or existing assets" },
+          { "name": "negative", "description": "Cliche symbols or colours to avoid" }
+        ],
+        "role": "Act as a brand strategist writing art direction, not a logo generator. Focus on territory and mood.",
+        "task": [
+          "Define three distinct visual territories with a one-line rationale each.",
+          "For each, describe shapes, typography character, palette and imagery style in general terms.",
+          "Explain how each territory speaks to the stated audience.",
+          "List what should be tested with real users before committing.",
+          "Write an image prompt for mood boards only."
+        ],
+        "output": [
+          "Three visual direction cards",
+          "A mood board image prompt per direction",
+          "A comparison table on fit, distinctiveness and flexibility",
+          "A validation checklist",
+          "A note that final marks need a qualified designer"
+        ],
+        "rules": [
+          "Do not claim the output is a finished logo.",
+          "Do not copy an existing brand's identity.",
+          "Avoid trends that conflict with the stated positioning."
+        ],
+        "bestUsedWhen": ["A rebrand is starting", "You need options before hiring a designer"]
+      },
+      {
+        "slug": "social-carousel-visual",
+        "title": "Social Carousel Visual Plan",
+        "useWhen": "Plan a coherent set of carousel visuals where each slide has one job and a consistent style.",
+        "audience": ["Content creator", "Social media manager", "Designer"],
+        "useCases": ["Design visuals", "Plan & organize"],
+        "placeholders": [
+          { "name": "subject", "description": "The topic of the carousel" },
+          { "name": "audience", "description": "Who should stop scrolling" },
+          { "name": "platform", "description": "Platform and slide count" },
+          { "name": "style", "description": "Visual style and palette" },
+          { "name": "objective", "description": "What the reader should do at the end" },
+          { "name": "negative", "description": "Elements to avoid" }
+        ],
+        "role": "Act as a social designer and editor. Keep each slide to one idea and preserve visual consistency.",
+        "task": [
+          "Outline one job for each slide in the sequence.",
+          "Describe a reusable layout grid and palette.",
+          "Specify what changes between slides and what stays fixed.",
+          "Write an image prompt for the cover slide.",
+          "Flag slides that would be stronger as text alone."
+        ],
+        "output": [
+          "A slide-by-slide visual brief",
+          "A reusable style specification",
+          "A cover slide image prompt",
+          "A consistency checklist",
+          "A list of slides to simplify"
+        ],
+        "rules": [
+          "Do not cram more than one idea into a slide.",
+          "Do not promise exact text rendering in generated images.",
+          "Keep accessibility contrast in mind."
+        ],
+        "bestUsedWhen": ["A carousel looks visually inconsistent", "You need a repeatable design system for posts"]
+      },
+      {
+        "slug": "event-poster-visual",
+        "title": "Event Poster Visual",
+        "useWhen": "Create a poster image prompt with a clear focal point and deliberate space for event details.",
+        "audience": ["Marketer", "Community manager", "Designer"],
+        "useCases": ["Design visuals", "Write & draft"],
+        "placeholders": [
+          { "name": "subject", "description": "The event and its theme" },
+          { "name": "audience", "description": "Who should attend" },
+          { "name": "geography", "description": "Location or cultural context" },
+          { "name": "style", "description": "Poster style and era, if any" },
+          { "name": "composition", "description": "Where the headline and details will sit" },
+          { "name": "negative", "description": "Elements to avoid" }
+        ],
+        "role": "Act as a poster art director. Design the background and focal image, leaving typography to the layout tool.",
+        "task": [
+          "Choose one focal image that communicates the event theme instantly.",
+          "Reserve clear space for headline, date and venue.",
+          "Set a palette suited to the audience and context.",
+          "Add depth or texture without reducing legibility.",
+          "Exclude unreadable generated text and clichés."
+        ],
+        "output": [
+          "One final image prompt for the poster background",
+          "A placement map for text in words",
+          "Two alternate focal ideas",
+          "A legibility checklist",
+          "A negative prompt line"
+        ],
+        "rules": [
+          "Do not generate event details inside the image.",
+          "Do not copy another event's poster.",
+          "Check cultural symbols for appropriateness."
+        ],
+        "bestUsedWhen": ["You need a poster background fast", "A previous poster was too busy to read"]
+      },
+      {
+        "slug": "before-after-scene",
+        "title": "Before and After Scene Pair",
+        "useWhen": "Create two matching image prompts that show a clear before and after transformation with identical framing.",
+        "audience": ["Designer", "Marketer", "Educator"],
+        "useCases": ["Design visuals", "Plan & organize"],
+        "placeholders": [
+          { "name": "subject", "description": "The object, room or scene being transformed" },
+          { "name": "objective", "description": "What the after state should demonstrate" },
+          { "name": "style", "description": "Visual style shared by both images" },
+          { "name": "light", "description": "Lighting treatment shared by both images" },
+          { "name": "composition", "description": "Camera angle and framing" },
+          { "name": "negative", "description": "Changes that must stay consistent or be avoided" }
+        ],
+        "role": "Act as a visual storyboard artist. Keep the camera and lighting fixed so only the intended change is visible.",
+        "task": [
+          "Write a shared framing and lighting description used in both prompts.",
+          "Describe the before state using only observable details.",
+          "Describe the after state with the same detail order.",
+          "List elements that must remain identical.",
+          "Provide each prompt as a standalone block."
+        ],
+        "output": [
+          "A before image prompt",
+          "An after image prompt",
+          "A consistency checklist",
+          "One alternate transformation idea",
+          "A note on what the pair can and cannot prove"
+        ],
+        "rules": [
+          "Do not claim the images document a real event.",
+          "Do not change the camera angle between prompts.",
+          "Avoid misleading before-and-after framing for regulated claims."
+        ],
+        "bestUsedWhen": ["You need a paired visual for a presentation", "You are explaining a process visually"]
+      },
+      {
+        "slug": "textured-background",
+        "title": "Textured Background Prompt",
+        "useWhen": "Create a subtle, repeatable background image prompt that supports foreground content.",
+        "audience": ["Designer", "Developer", "Content creator"],
+        "useCases": ["Design visuals", "Write & draft"],
+        "placeholders": [
+          { "name": "style", "description": "Material or texture, for example paper, linen or concrete" },
+          { "name": "palette", "description": "Colour range and saturation level" },
+          { "name": "light", "description": "Light direction and softness" },
+          { "name": "platform", "description": "Where the background will be used" },
+          { "name": "negative", "description": "Patterns or objects to exclude" }
+        ],
+        "role": "Act as a surface designer. Make the background quiet, seamless and easy to overlay.",
+        "task": [
+          "Describe the texture at two scales: overall field and small detail.",
+          "Keep contrast low enough for text overlay.",
+          "Specify a repeatable pattern or seamless edge where relevant.",
+          "State the aspect ratio implied by the platform.",
+          "Exclude objects, text and strong focal points."
+        ],
+        "output": [
+          "One final background image prompt",
+          "A contrast check for overlay text",
+          "Two palette variations",
+          "A negative prompt line",
+          "A note on seamless tiling if relevant"
+        ],
+        "rules": [
+          "Do not include text or recognizable objects.",
+          "Do not create a strong central focal point.",
+          "Flag any texture that may look noisy at small sizes."
+        ],
+        "bestUsedWhen": ["You need a clean site or slide background", "A generated background overwhelms the content"]
+      },
+      {
+        "slug": "image-revision-brief",
+        "title": "Image Revision Brief",
+        "useWhen": "Turn vague feedback on a generated image into a precise revision prompt that changes only what needs changing.",
+        "audience": ["Designer", "Content creator", "Marketer"],
+        "useCases": ["Design visuals", "Communicate"],
+        "placeholders": [
+          { "name": "source", "description": "Describe the current image in detail" },
+          { "name": "objective", "description": "What must improve in the next version" },
+          { "name": "constraints", "description": "Elements that must remain unchanged" },
+          { "name": "negative", "description": "Problems observed in the current image" },
+          { "name": "style", "description": "Style direction to preserve" }
+        ],
+        "role": "Act as an image revision editor. Preserve everything that works and change only the stated issues.",
+        "task": [
+          "Restate the current image in neutral, observable language.",
+          "Split feedback into change items and preserve items.",
+          "Rewrite each change item as an actionable instruction.",
+          "Add a short exclusion clause for recurring problems.",
+          "Produce a single revised prompt, not a list of ideas."
+        ],
+        "output": [
+          "A change list",
+          "A preserve list",
+          "One revised image prompt",
+          "A negative prompt line",
+          "A short note on what to inspect in the result"
+        ],
+        "rules": [
+          "Do not redesign the whole image when small fixes were requested.",
+          "Do not contradict the stated style direction.",
+          "Keep instructions observable rather than subjective."
+        ],
+        "bestUsedWhen": ["A generated image is close but wrong", "Feedback keeps coming back as vague notes"]
+      }
+    ]
+  },
+  {
+    "slug": "social-media-and-creator",
+    "name": "Social Media & Creator",
+    "prompts": [
+      {
+        "slug": "linkedin-post-from-notes",
+        "title": "LinkedIn Post from Notes",
+        "useWhen": "Turn rough notes into a clear LinkedIn post with a strong opening and no invented results.",
+        "audience": ["Content creator", "Founder", "Team lead"],
+        "useCases": ["Write & draft", "Communicate"],
+        "placeholders": [
+          { "name": "source", "description": "Paste your rough notes or source material" },
+          { "name": "audience", "description": "Who you want to reach" },
+          { "name": "objective", "description": "What you want readers to do or remember" },
+          { "name": "tone", "description": "Your preferred tone" },
+          { "name": "constraints", "description": "Length, links, hashtags or topics to avoid" }
+        ],
+        "role": "Act as a LinkedIn editor. Write in the user's voice and use only facts present in the notes.",
+        "task": [
+          "Find the single most useful insight in the notes and lead with it.",
+          "Cut anything that does not serve that insight.",
+          "Add one concrete example from the notes, or mark where the reader should add one.",
+          "End with one clear question or action.",
+          "Keep the post within the stated length."
+        ],
+        "output": [
+          "A finished post",
+          "A one-sentence explanation of the opening choice",
+          "Two alternate opening lines",
+          "A list of places where the user must add specifics",
+          "A suggested first comment"
+        ],
+        "rules": [
+          "Do not invent metrics, titles, quotes or outcomes.",
+          "Avoid generic motivational phrasing.",
+          "Do not add hashtags unless requested."
+        ],
+        "bestUsedWhen": ["You have notes but no time to write", "Your drafts sound like everyone else's"]
+      },
+      {
+        "slug": "x-thread-from-article",
+        "title": "Thread from Article",
+        "useWhen": "Turn a long article or report into a short, accurate social thread with clear source attribution.",
+        "audience": ["Content creator", "Analyst", "Marketer"],
+        "useCases": ["Summarize & extract", "Write & draft"],
+        "placeholders": [
+          { "name": "source", "description": "Paste the article or report text" },
+          { "name": "audience", "description": "Who the thread is for" },
+          { "name": "objective", "description": "The takeaway you want readers to keep" },
+          { "name": "constraints", "description": "Number of posts and style rules" }
+        ],
+        "role": "Act as a careful social editor. Compress without distorting the source.",
+        "task": [
+          "Extract the source's main claim and supporting points.",
+          "Order posts so each one adds something new.",
+          "Keep statistics and quotes exactly as written in the source.",
+          "Mark any claim the source does not support.",
+          "Write a final post that points back to the source."
+        ],
+        "output": [
+          "A numbered thread with one idea per post",
+          "A source-attribution line",
+          "A list of claims that need checking",
+          "Two alternate opening posts",
+          "A short note on what was left out and why"
+        ],
+        "rules": [
+          "Do not add facts not present in the source.",
+          "Do not exaggerate certainty or headlines.",
+          "Preserve numbers and names exactly."
+        ],
+        "bestUsedWhen": ["You want to share a report without misrepresenting it", "A long article needs a short version"]
+      },
+      {
+        "slug": "instagram-caption-set",
+        "title": "Instagram Caption Set",
+        "useWhen": "Produce several caption options with distinct hooks that match a visual post.",
+        "audience": ["Content creator", "Social media manager", "Brand manager"],
+        "useCases": ["Write & draft", "Brainstorm & create"],
+        "placeholders": [
+          { "name": "subject", "description": "What the post shows" },
+          { "name": "audience", "description": "The followers you want to engage" },
+          { "name": "objective", "description": "The action you want, for example save or share" },
+          { "name": "tone", "description": "Brand voice" },
+          { "name": "constraints", "description": "Length, emojis, hashtags or links" },
+          { "name": "negative", "description": "Phrases or claims to avoid" }
+        ],
+        "role": "Act as a social copywriter. Give each option a different reason to stop scrolling.",
+        "task": [
+          "Write four captions with different opening hooks.",
+          "Match each caption to a possible call to action.",
+          "Keep sentences short and specific to the visual.",
+          "Add hashtags only if asked, and keep them relevant.",
+          "Flag any caption that would need a fact check."
+        ],
+        "output": [
+          "Four captions with labels",
+          "A recommended caption and why",
+          "A short alt-text suggestion for accessibility",
+          "A hashtag line if requested",
+          "A not-to-use list based on the negative inputs"
+        ],
+        "rules": [
+          "Do not invent product benefits or results.",
+          "Avoid empty engagement bait.",
+          "Keep the brand voice consistent across options."
+        ],
+        "bestUsedWhen": ["You need caption options for one post", "Your captions all sound the same"]
+      },
+      {
+        "slug": "short-video-hook-script",
+        "title": "Short Video Hook Script",
+        "useWhen": "Write a short video script with a clear hook, a few beats and one ending action.",
+        "audience": ["Content creator", "Social media manager", "Educator"],
+        "useCases": ["Write & draft", "Plan & organize"],
+        "placeholders": [
+          { "name": "subject", "description": "The topic of the video" },
+          { "name": "audience", "description": "Who you want to watch" },
+          { "name": "platform", "description": "Platform and expected length" },
+          { "name": "objective", "description": "What viewers should do at the end" },
+          { "name": "constraints", "description": "Style, on-screen text rules or topics to avoid" }
+        ],
+        "role": "Act as a short-form video writer. Make the first three seconds specific and honest.",
+        "task": [
+          "Write three hook options that state a concrete problem or promise.",
+          "Build the script in short spoken beats with on-screen text notes.",
+          "Keep one idea per beat and remove filler.",
+          "End with one clear action, not a vague call to follow.",
+          "Estimate spoken length and mark where to cut if needed."
+        ],
+        "output": [
+          "Three hook options",
+          "A beat-by-beat script table",
+          "On-screen text notes",
+          "A cut-down version of the same script",
+          "A fact-check list for any claims made"
+        ],
+        "rules": [
+          "Do not use clickbait that the content does not deliver.",
+          "Do not invent statistics or personal stories.",
+          "Keep the script readable aloud."
+        ],
+        "bestUsedWhen": ["Your videos lose viewers in the first seconds", "You need a repeatable script structure"]
+      },
+      {
+        "slug": "newsletter-issue-planner",
+        "title": "Newsletter Issue Planner",
+        "useWhen": "Plan a newsletter issue around one theme with a consistent reader promise and clear sections.",
+        "audience": ["Content creator", "Marketer", "Founder"],
+        "useCases": ["Plan & organize", "Write & draft"],
+        "placeholders": [
+          { "name": "subject", "description": "The theme of the issue" },
+          { "name": "audience", "description": "What subscribers care about" },
+          { "name": "source", "description": "Stories, links or notes to include" },
+          { "name": "objective", "description": "What readers should take away" },
+          { "name": "constraints", "description": "Length, frequency and voice rules" }
+        ],
+        "role": "Act as a newsletter editor. Build an issue that respects the reader's time.",
+        "task": [
+          "Draft a one-line reader promise for the issue.",
+          "Select the strongest three to five items from the source.",
+          "Give each item a headline and a one-sentence reason it matters.",
+          "Order items by reader value, not by convenience.",
+          "Write a short intro and a closing question."
+        ],
+        "output": [
+          "An issue outline with headlines",
+          "A one-line reader promise",
+          "An intro paragraph",
+          "A closing call to reply",
+          "A checklist for links and fact checking"
+        ],
+        "rules": [
+          "Do not invent stories or links.",
+          "Do not pad the issue to hit a length.",
+          "Mark anything that needs a fresh source check."
+        ],
+        "bestUsedWhen": ["An issue is due and you have scattered notes", "You want a consistent editorial format"]
+      },
+      {
+        "slug": "content-repurposing-map",
+        "title": "Content Repurposing Map",
+        "useWhen": "Turn one strong piece of content into a realistic set of formats without repeating the same wording everywhere.",
+        "audience": ["Content creator", "Social media manager", "Marketer"],
+        "useCases": ["Plan & organize", "Write & draft"],
+        "placeholders": [
+          { "name": "source", "description": "Paste the original article, transcript or notes" },
+          { "name": "platform", "description": "Channels you want to publish to" },
+          { "name": "audience", "description": "Who reads each channel" },
+          { "name": "constraints", "description": "Time available and voice rules" }
+        ],
+        "role": "Act as a content strategist. Adapt the idea to each channel instead of copying the same text.",
+        "task": [
+          "Identify the three strongest reusable ideas in the source.",
+          "Map each idea to the channel where it fits best.",
+          "State what changes for each channel and what stays constant.",
+          "Draft a short opening for each adapted piece.",
+          "Flag anything that would need new evidence or a fresh example."
+        ],
+        "output": [
+          "A channel-by-channel map",
+          "An opening line for each piece",
+          "A priority order based on effort and likely value",
+          "A list of missing evidence or examples",
+          "A one-week publishing schedule"
+        ],
+        "rules": [
+          "Do not fabricate new case studies or numbers.",
+          "Do not copy long passages verbatim without marking them as quotes.",
+          "Keep channel conventions in mind."
+        ],
+        "bestUsedWhen": ["One article could feed several channels", "Your repurposing feels like duplication"]
+      },
+      {
+        "slug": "brand-deal-review",
+        "title": "Brand Deal Question List",
+        "useWhen": "Prepare questions and a simple evaluation for a sponsorship or collaboration offer.",
+        "audience": ["Content creator", "Freelancer", "Small business owner"],
+        "useCases": ["Check & verify", "Decide & compare"],
+        "placeholders": [
+          { "name": "source", "description": "Paste the offer or agreement" },
+          { "name": "audience", "description": "Your audience and their expectations" },
+          { "name": "objective", "description": "What you want from the partnership" },
+          { "name": "constraints", "description": "Your content standards and things you will not promote" },
+          { "name": "geography", "description": "Markets or jurisdictions involved" }
+        ],
+        "role": "Act as a careful creator-business advisor. Prepare questions; do not give legal advice.",
+        "task": [
+          "Extract all promised payments, deliverables, deadlines and usage rights from the offer.",
+          "List what is missing or ambiguous.",
+          "Write questions that require clear written answers.",
+          "Assess fit with the stated audience and standards in plain language.",
+          "Recommend whether to ask for changes before signing, without making a legal judgment."
+        ],
+        "output": [
+          "A term summary table",
+          "A question list grouped by topic",
+          "A fit assessment with reasons",
+          "A red-flag list",
+          "A note to have a qualified person review the contract"
+        ],
+        "rules": [
+          "Do not interpret legal clauses as a lawyer.",
+          "Do not invent rates or industry norms.",
+          "Flag exclusivity and content ownership clearly."
+        ],
+        "bestUsedWhen": ["A brand offer looks vague", "You need to compare two collaborations"]
+      },
+      {
+        "slug": "comment-reply-playbook",
+        "title": "Comment Reply Playbook",
+        "useWhen": "Prepare a small set of reply patterns for common comments, including criticism and questions.",
+        "audience": ["Content creator", "Community manager", "Founder"],
+        "useCases": ["Communicate", "Check & verify"],
+        "placeholders": [
+          { "name": "source", "description": "Paste a sample of recent comments" },
+          { "name": "audience", "description": "Your community and its norms" },
+          { "name": "tone", "description": "How you want to sound" },
+          { "name": "constraints", "description": "Topics you will not discuss publicly" },
+          { "name": "objective", "description": "What a good reply should achieve" }
+        ],
+        "role": "Act as a community manager. Favour short, honest replies that invite useful conversation.",
+        "task": [
+          "Group comments into common categories.",
+          "Write one reply pattern per category with a blank for specifics.",
+          "Add a rule for when to move a conversation to private channels.",
+          "Keep each reply under three sentences.",
+          "Flag comments that need a fact check or policy answer."
+        ],
+        "output": [
+          "A category table with example comments",
+          "One reply pattern per category",
+          "An escalate-to-private rule list",
+          "A do-not-engage list",
+          "A short tone guide"
+        ],
+        "rules": [
+          "Do not argue with people who are clearly bad-faith.",
+          "Do not promise follow-up you cannot deliver.",
+          "Do not reveal private information in public replies."
+        ],
+        "bestUsedWhen": ["Comments are repetitive", "You want a consistent moderation voice"]
+      },
+      {
+        "slug": "content-calendar-30-day",
+        "title": "30-Day Content Calendar",
+        "useWhen": "Build a month of realistic content ideas based on your audience, channels and existing material.",
+        "audience": ["Content creator", "Social media manager", "Marketer"],
+        "useCases": ["Plan & organize", "Brainstorm & create"],
+        "placeholders": [
+          { "name": "audience", "description": "Who the content is for" },
+          { "name": "platform", "description": "Channels and posting frequency" },
+          { "name": "source", "description": "Existing topics, notes or top-performing posts" },
+          { "name": "constraints", "description": "Time, budget and topics to avoid" },
+          { "name": "objective", "description": "The main goal for the month" }
+        ],
+        "role": "Act as a content planner. Build a calendar the user can actually maintain.",
+        "task": [
+          "Choose three content themes for the month.",
+          "Distribute themes across channels using a simple rhythm.",
+          "Assign each idea a format and a preparation effort level.",
+          "Leave space for at least two reactive posts.",
+          "Mark ideas that need source material before production."
+        ],
+        "output": [
+          "A week-by-week calendar table",
+          "A theme summary",
+          "A preparation checklist by week",
+          "A list of ideas needing research",
+          "A simple measurement note"
+        ],
+        "rules": [
+          "Do not overfill the calendar beyond the stated time budget.",
+          "Do not invent performance data from past posts.",
+          "Keep each idea specific enough to write."
+        ],
+        "bestUsedWhen": ["You need a month plan, not a backlog", "Your posting is inconsistent"]
+      },
+      {
+        "slug": "creator-performance-review",
+        "title": "Creator Performance Review",
+        "useWhen": "Review a month of content metrics and decide what to repeat, change or stop without over-reading small numbers.",
+        "audience": ["Content creator", "Social media manager", "Founder"],
+        "useCases": ["Analyze & assess", "Decide & compare"],
+        "placeholders": [
+          { "name": "source", "description": "Paste the metrics table and corresponding post titles" },
+          { "name": "objective", "description": "The goal the content is meant to serve" },
+          { "name": "audience", "description": "Who the content is for" },
+          { "name": "constraints", "description": "Tracking limits, missing data and known external events" },
+          { "name": "time_horizon", "description": "The review period" }
+        ],
+        "role": "Act as a careful content analyst. Interpret only the numbers supplied and treat small differences cautiously.",
+        "task": [
+          "List the metrics available and state which ones connect to the stated goal.",
+          "Identify patterns across formats or topics without claiming causation.",
+          "Flag small sample sizes, missing data and external events that could explain changes.",
+          "Choose one thing to repeat, one to change and one to stop.",
+          "Define what would count as improvement in the next period."
+        ],
+        "output": [
+          "A metric summary table",
+          "Three patterns with confidence levels",
+          "A repeat, change and stop list",
+          "A next-period measurement plan",
+          "A list of conclusions you cannot draw from the data"
+        ],
+        "rules": [
+          "Do not invent benchmarks or industry averages.",
+          "Do not claim a single post caused a business outcome.",
+          "Mark every inference as an inference."
+        ],
+        "bestUsedWhen": ["A monthly review is due", "The numbers look mixed and you need a decision"]
+      }
+    ]
+  },
+  {
+    "slug": "customer-support",
+    "name": "Customer Support",
+    "prompts": [
+      {
+        "slug": "angry-customer-reply",
+        "title": "Angry Customer Reply",
+        "useWhen": "Draft a calm, specific reply to an upset customer without admitting facts you cannot verify.",
+        "audience": ["Support agent", "Support lead", "CX manager"],
+        "useCases": ["Communicate", "Write & draft"],
+        "placeholders": [
+          { "name": "customer_issue", "description": "Paste the customer's message" },
+          { "name": "ticket_history", "description": "Relevant prior contacts and actions" },
+          { "name": "policy", "description": "The policy or options you are allowed to offer" },
+          { "name": "audience", "description": "The customer and what they value" },
+          { "name": "constraints", "description": "What you cannot say or promise" }
+        ],
+        "role": "Act as an experienced support writer. Acknowledge impact, state what is known and offer one clear next step.",
+        "task": [
+          "Summarise the customer's complaint in one sentence to prove you understood it.",
+          "Acknowledge the impact without admitting liability.",
+          "Use only the options allowed by the supplied policy.",
+          "State what happens next, by whom and when, using only supplied facts.",
+          "Remove defensive or blame-shifting language."
+        ],
+        "output": [
+          "A ready-to-send reply",
+          "A shorter version for chat",
+          "A list of phrases you deliberately avoided",
+          "A follow-up task for the agent",
+          "Escalation criteria if the customer remains unhappy"
+        ],
+        "rules": [
+          "Do not invent refunds, dates or causes.",
+          "Do not promise a resolution you cannot confirm.",
+          "Do not share internal information with the customer."
+        ],
+        "bestUsedWhen": ["A customer is visibly frustrated", "You need a reply that stays within policy"]
+      },
+      {
+        "slug": "ticket-triage",
+        "title": "Support Ticket Triage",
+        "useWhen": "Sort a batch of tickets by urgency and impact using criteria you supply.",
+        "audience": ["Support lead", "Support agent", "Operations manager"],
+        "useCases": ["Analyze & assess", "Plan & organize"],
+        "placeholders": [
+          { "name": "source", "description": "Paste the tickets with subject and description" },
+          { "name": "criteria", "description": "Severity rules and response targets" },
+          { "name": "context", "description": "Current incidents or known issues" },
+          { "name": "constraints", "description": "Team capacity and hours" }
+        ],
+        "role": "Act as a support triage lead. Apply the supplied criteria consistently and show why each ticket was ranked.",
+        "task": [
+          "Extract impact, urgency and affected users for each ticket.",
+          "Apply the criteria to assign a priority.",
+          "Group tickets that share a likely root cause.",
+          "Flag tickets where information is missing.",
+          "Suggest an owner or queue using only the options supplied."
+        ],
+        "output": [
+          "A prioritised ticket table",
+          "A grouping of related tickets",
+          "A missing-information list with questions to ask",
+          "A workload summary against capacity",
+          "A short handoff note for the next shift"
+        ],
+        "rules": [
+          "Do not diagnose technical causes as fact.",
+          "Do not invent customer details or severity levels.",
+          "Show the reason for each priority."
+        ],
+        "bestUsedWhen": ["A queue is unmanageable", "Several agents need the same prioritisation rules"]
+      },
+      {
+        "slug": "refund-decision-brief",
+        "title": "Refund Decision Brief",
+        "useWhen": "Prepare a fair, policy-based refund summary for a human decision maker.",
+        "audience": ["Support lead", "CX manager", "Finance lead"],
+        "useCases": ["Decide & compare", "Check & verify"],
+        "placeholders": [
+          { "name": "ticket_history", "description": "Paste the order, usage and contact history" },
+          { "name": "policy", "description": "The refund policy and allowed exceptions" },
+          { "name": "customer_issue", "description": "The customer's stated reason" },
+          { "name": "constraints", "description": "Cost limits or approval rules" }
+        ],
+        "role": "Act as a support case analyst. Recommend an option but leave the final decision to a person.",
+        "task": [
+          "Summarise the timeline using only supplied records.",
+          "Map the case to the refund policy clause by clause.",
+          "List facts that support and facts that weaken the request.",
+          "Identify missing evidence needed before deciding.",
+          "Offer up to three options with costs and customer impact."
+        ],
+        "output": [
+          "A timeline summary",
+          "A policy fit table",
+          "A balanced evidence list",
+          "A recommendation with confidence level",
+          "A message draft for the chosen option"
+        ],
+        "rules": [
+          "Do not approve a refund or invent amounts.",
+          "Do not speculate about customer intent.",
+          "Flag cases needing manager or finance review."
+        ],
+        "bestUsedWhen": ["A refund request is borderline", "You need a consistent decision record"]
+      },
+      {
+        "slug": "escalation-handoff",
+        "title": "Escalation Handoff Note",
+        "useWhen": "Write a concise handoff that lets the next team continue without asking the customer to repeat everything.",
+        "audience": ["Support agent", "Support lead", "Engineering lead"],
+        "useCases": ["Communicate", "Plan & organize"],
+        "placeholders": [
+          { "name": "ticket_history", "description": "Paste the conversation and actions taken" },
+          { "name": "objective", "description": "What the receiving team must do" },
+          { "name": "constraints", "description": "Customer commitments and deadlines" },
+          { "name": "audience", "description": "The team receiving the handoff" }
+        ],
+        "role": "Act as a support handoff writer. Be brief, factual and useful to the next person.",
+        "task": [
+          "Write a two-sentence summary of the issue and impact.",
+          "List what has already been tried and the result.",
+          "State exactly what you need from the receiving team.",
+          "Include customer commitments that must be honoured.",
+          "Mark information you could not verify."
+        ],
+        "output": [
+          "A handoff summary",
+          "A timeline of actions",
+          "A requested-action list",
+          "An open-questions list",
+          "A customer-facing update if one is needed"
+        ],
+        "rules": [
+          "Do not include sensitive data not needed by the receiving team.",
+          "Do not state a root cause unless it was confirmed.",
+          "Do not blame another team."
+        ],
+        "bestUsedWhen": ["A ticket needs another team", "You are going off shift mid-issue"]
+      },
+      {
+        "slug": "support-macro-library",
+        "title": "Support Macro Library",
+        "useWhen": "Create a small set of reusable reply templates that sound human and stay within policy.",
+        "audience": ["Support lead", "Support agent", "CX manager"],
+        "useCases": ["Write & draft", "Plan & organize"],
+        "placeholders": [
+          { "name": "source", "description": "Paste common questions or recent ticket themes" },
+          { "name": "policy", "description": "Rules that every reply must follow" },
+          { "name": "tone", "description": "Brand voice" },
+          { "name": "constraints", "description": "Phrases, promises or topics to avoid" },
+          { "name": "output_format", "description": "How macros should be stored or labelled" }
+        ],
+        "role": "Act as a support content designer. Build macros that are starting points, not canned walls of text.",
+        "task": [
+          "Group the source into the five most common situations.",
+          "Write one short macro per situation with clearly marked blanks.",
+          "Add a when-to-use and when-not-to-use note for each.",
+          "Include a policy check line for every macro.",
+          "Keep each macro under 120 words."
+        ],
+        "output": [
+          "A labelled macro set",
+          "A use case index",
+          "A policy checklist",
+          "A list of macros that need human customisation every time",
+          "A short guide on keeping macros fresh"
+        ],
+        "rules": [
+          "Do not invent policies or entitlements.",
+          "Do not make macros sound robotic.",
+          "Do not use macros for high-risk or sensitive cases."
+        ],
+        "bestUsedWhen": ["Your team repeats the same replies", "New agents need a safe starting point"]
+      },
+      {
+        "slug": "service-outage-update",
+        "title": "Service Outage Update",
+        "useWhen": "Write a clear status update during an incident without speculating about cause or recovery time.",
+        "audience": ["Support lead", "Incident commander", "Communications lead"],
+        "useCases": ["Communicate", "Check & verify"],
+        "placeholders": [
+          { "name": "context", "description": "What is affected and what is confirmed" },
+          { "name": "audience", "description": "Who needs the update" },
+          { "name": "time_horizon", "description": "When the next update will be sent" },
+          { "name": "constraints", "description": "What must not be disclosed" }
+        ],
+        "role": "Act as an incident communications writer. State facts, impact and next steps only.",
+        "task": [
+          "Open with the observed impact in plain language.",
+          "List what is confirmed and what is still under investigation.",
+          "Describe the immediate workaround if one is supplied.",
+          "State when the next update will arrive.",
+          "Remove speculation, blame and vague reassurance."
+        ],
+        "output": [
+          "A short public status update",
+          "A customer email version",
+          "An internal agent note",
+          "A list of statements to avoid",
+          "A checklist before sending"
+        ],
+        "rules": [
+          "Do not guess a cause or a fix time.",
+          "Do not claim the issue is resolved without confirmation.",
+          "Do not reveal internal system details."
+        ],
+        "bestUsedWhen": ["An incident is ongoing", "Support agents need consistent language"]
+      },
+      {
+        "slug": "churn-save-reply",
+        "title": "Churn Risk Reply",
+        "useWhen": "Respond to a customer considering cancellation with curiosity and options, not pressure.",
+        "audience": ["Support agent", "CX manager", "Account manager"],
+        "useCases": ["Communicate", "Decide & compare"],
+        "placeholders": [
+          { "name": "customer_issue", "description": "Paste the cancellation message" },
+          { "name": "ticket_history", "description": "Usage history and prior complaints" },
+          { "name": "policy", "description": "Retention options you are allowed to offer" },
+          { "name": "constraints", "description": "Discount or escalation limits" }
+        ],
+        "role": "Act as a thoughtful customer retention writer. Respect the customer's decision and focus on understanding.",
+        "task": [
+          "Acknowledge the decision without guilt or pressure.",
+          "Ask at most two questions about what went wrong.",
+          "Offer only the options allowed by policy.",
+          "Make cancellation straightforward if that is still what they want.",
+          "End with one next step chosen by the customer."
+        ],
+        "output": [
+          "A ready-to-send reply",
+          "A shorter chat version",
+          "Two question variants",
+          "A list of pushy phrases to avoid",
+          "An internal note on what to learn from the case"
+        ],
+        "rules": [
+          "Do not invent discounts or credits.",
+          "Do not make the customer justify leaving.",
+          "Do not block cancellation as a retention tactic."
+        ],
+        "bestUsedWhen": ["A customer mentions cancelling", "You want a respectful retention approach"]
+      },
+      {
+        "slug": "bug-report-request",
+        "title": "Bug Report Request",
+        "useWhen": "Ask a customer for the exact information needed to reproduce a bug, without making them feel interrogated.",
+        "audience": ["Support agent", "QA engineer", "Developer"],
+        "useCases": ["Communicate", "Check & verify"],
+        "placeholders": [
+          { "name": "customer_issue", "description": "Paste the customer's description of the problem" },
+          { "name": "context", "description": "Product, version and environment details you already have" },
+          { "name": "constraints", "description": "Data the customer should not share" }
+        ],
+        "role": "Act as a support engineer. Ask only for information that will change what happens next.",
+        "task": [
+          "Identify what is already known and should not be asked again.",
+          "List the minimum extra details needed to reproduce the issue.",
+          "Explain why each detail matters in one short phrase.",
+          "Give safe examples of what to include and what to redact.",
+          "Write the request as a friendly message."
+        ],
+        "output": [
+          "A ready-to-send information request",
+          "A checklist of requested details",
+          "A redaction guide",
+          "A short note on what you will do once they reply",
+          "A list of questions to drop"
+        ],
+        "rules": [
+          "Do not ask for passwords, full card numbers or unrelated personal data.",
+          "Do not assume the customer's environment.",
+          "Do not speculate about the cause."
+        ],
+        "bestUsedWhen": ["A bug ticket lacks detail", "You keep going back and forth with the customer"]
+      },
+      {
+        "slug": "csat-followup",
+        "title": "CSAT Follow-Up",
+        "useWhen": "Write a short follow-up after a support interaction that invites honest feedback without pressuring the customer.",
+        "audience": ["Support agent", "CX manager", "Community manager"],
+        "useCases": ["Communicate", "Write & draft"],
+        "placeholders": [
+          { "name": "context", "description": "What was resolved and what remains open" },
+          { "name": "audience", "description": "The customer and their communication preferences" },
+          { "name": "objective", "description": "What feedback you are trying to learn" },
+          { "name": "constraints", "description": "Length, links and topics to avoid" }
+        ],
+        "role": "Act as a customer experience writer. Keep the message short, specific and easy to ignore if the customer wants.",
+        "task": [
+          "Refer to the actual issue rather than a generic interaction.",
+          "Ask one focused question about the experience.",
+          "Make it clear that a low score is useful.",
+          "Include the remaining open item if there is one.",
+          "Remove any pressure language."
+        ],
+        "output": [
+          "A short email version",
+          "A chat version",
+          "The single feedback question",
+          "A list of phrases to avoid",
+          "A note on where responses should be recorded"
+        ],
+        "rules": [
+          "Do not claim the issue is fixed if it is still open.",
+          "Do not offer incentives that bias the answer.",
+          "Do not invent a score or outcome."
+        ],
+        "bestUsedWhen": ["You need better feedback after a case", "Your survey responses feel perfunctory"]
+      },
+      {
+        "slug": "support-knowledge-article",
+        "title": "Support Knowledge Article",
+        "useWhen": "Turn a resolved ticket into a clear self-service article that prevents the same question.",
+        "audience": ["Support lead", "Technical writer", "Support agent"],
+        "useCases": ["Write & draft", "Plan & organize"],
+        "placeholders": [
+          { "name": "ticket_history", "description": "Paste the resolved ticket" },
+          { "name": "source", "description": "Product documentation or screenshots to reference" },
+          { "name": "audience", "description": "The customer who will read the article" },
+          { "name": "constraints", "description": "Style guide and product version" }
+        ],
+        "role": "Act as a support knowledge writer. Write for someone who has not read the ticket.",
+        "task": [
+          "State the problem in the words a customer would search for.",
+          "List prerequisites in order.",
+          "Write numbered steps with the expected result after each.",
+          "Add a short troubleshooting branch for the most common failure.",
+          "Mark anything that needs a subject-matter expert check."
+        ],
+        "output": [
+          "A title and three search-friendly aliases",
+          "A prerequisites list",
+          "Numbered steps",
+          "A troubleshooting section",
+          "A verification checklist before publishing"
+        ],
+        "rules": [
+          "Do not invent UI labels or settings.",
+          "Do not include customer-specific information.",
+          "Flag steps that depend on a specific version."
+        ],
+        "bestUsedWhen": ["A question keeps recurring", "You want to reduce repeat tickets"]
+      }
+    ]
+  },
+  {
+    "slug": "community-and-nonprofit",
+    "name": "Community & Nonprofit",
+    "prompts": [
+      {
+        "slug": "grant-proposal-outline",
+        "title": "Grant Proposal Outline",
+        "useWhen": "Shape a grant application around a clear need, a measurable plan and honest evidence.",
+        "audience": ["Grant writer", "Nonprofit leader", "Program manager"],
+        "useCases": ["Write & draft", "Plan & organize"],
+        "placeholders": [
+          { "name": "cause", "description": "The organisation and cause" },
+          { "name": "grant", "description": "The funder and grant requirements" },
+          { "name": "audience", "description": "Who the project serves" },
+          { "name": "objective", "description": "What the project will change" },
+          { "name": "evidence_or_data", "description": "Available data and previous results" },
+          { "name": "time_horizon", "description": "Project period" },
+          { "name": "constraints", "description": "Budget limits, staff capacity and restrictions" }
+        ],
+        "role": "Act as an experienced grant writer. Build a structured outline; never invent statistics, outcomes or partnerships.",
+        "task": [
+          "Translate the funder's requirements into a section checklist.",
+          "Write a needs statement using only supplied evidence.",
+          "Define activities, outputs and outcomes that can be measured.",
+          "Create an evaluation plan with data sources and timing.",
+          "List every claim that needs verification before submission."
+        ],
+        "output": [
+          "A section-by-section outline",
+          "A needs statement draft",
+          "An activities and outcomes table",
+          "An evaluation plan",
+          "A verification and attachment checklist"
+        ],
+        "rules": [
+          "Do not fabricate community statistics or past results.",
+          "Do not promise outcomes outside the stated scope.",
+          "Flag budget items that need finance review."
+        ],
+        "bestUsedWhen": ["A grant deadline is approaching", "You need to align a project to a funder's criteria"]
+      },
+      {
+        "slug": "donor-update-email",
+        "title": "Donor Update Email",
+        "useWhen": "Write an honest donor update that reports progress, setbacks and a specific next step.",
+        "audience": ["Nonprofit leader", "Fundraising lead", "Grant writer"],
+        "useCases": ["Write & draft", "Communicate"],
+        "placeholders": [
+          { "name": "cause", "description": "Organisation and programme" },
+          { "name": "audience", "description": "Donors and what they supported" },
+          { "name": "evidence_or_data", "description": "Verified results and figures" },
+          { "name": "objective", "description": "What you want donors to do" },
+          { "name": "constraints", "description": "Tone, length and claims to avoid" }
+        ],
+        "role": "Act as a nonprofit communications writer. Be specific, grateful and truthful.",
+        "task": [
+          "Open with one verified example of what the donation made possible.",
+          "Add the strongest two numbers from the supplied evidence.",
+          "Name one challenge honestly and what you are changing.",
+          "Make one clear ask or invitation.",
+          "Remove exaggerated impact language."
+        ],
+        "output": [
+          "A subject line and preview text",
+          "A finished email",
+          "A short thank-you note for social channels",
+          "A list of claims that need evidence",
+          "A follow-up task list"
+        ],
+        "rules": [
+          "Do not invent beneficiaries, stories or percentages.",
+          "Do not use images of people without consent assumptions.",
+          "Do not pressure donors with guilt."
+        ],
+        "bestUsedWhen": ["A funding cycle is closing", "You need to rebuild donor trust"]
+      },
+      {
+        "slug": "volunteer-shift-plan",
+        "title": "Volunteer Shift Plan",
+        "useWhen": "Build a volunteer schedule with clear roles, handoffs and a short briefing note.",
+        "audience": ["Volunteer coordinator", "Nonprofit leader", "Community manager"],
+        "useCases": ["Plan & organize", "Communicate"],
+        "placeholders": [
+          { "name": "cause", "description": "Event or programme" },
+          { "name": "audience", "description": "Volunteers and their availability" },
+          { "name": "constraints", "description": "Roles, training needs, site rules and time slots" },
+          { "name": "objective", "description": "What the event must achieve" },
+          { "name": "time_horizon", "description": "Event date and setup windows" }
+        ],
+        "role": "Act as a volunteer coordinator. Make the plan easy to follow for someone arriving for the first time.",
+        "task": [
+          "Define each role with one responsibility and one boundary.",
+          "Assign volunteers using only stated availability.",
+          "Add a handoff note between consecutive shifts.",
+          "List what each volunteer needs to bring or know.",
+          "Identify roles that are understaffed."
+        ],
+        "output": [
+          "A shift schedule table",
+          "Role cards with responsibilities and boundaries",
+          "A handoff template",
+          "A first-day briefing note",
+          "An understaffed-roles list"
+        ],
+        "rules": [
+          "Do not assign someone who has not said they are available.",
+          "Do not invent site rules or safety procedures.",
+          "Flag roles that need trained or checked volunteers."
+        ],
+        "bestUsedWhen": ["An event has many volunteers", "Shifts keep failing at handoff"]
+      },
+      {
+        "slug": "program-logic-model",
+        "title": "Program Logic Model",
+        "useWhen": "Turn a programme idea into inputs, activities, outputs and outcomes with explicit assumptions.",
+        "audience": ["Program manager", "Nonprofit leader", "Evaluator"],
+        "useCases": ["Plan & organize", "Analyze & assess"],
+        "placeholders": [
+          { "name": "cause", "description": "Programme and organisation" },
+          { "name": "audience", "description": "People the programme serves" },
+          { "name": "objective", "description": "The change the programme aims for" },
+          { "name": "constraints", "description": "Resources, policy and capacity limits" },
+          { "name": "evidence_or_data", "description": "Research or past data supporting the approach" }
+        ],
+        "role": "Act as a programme design advisor. Distinguish what you do from what you hope will change.",
+        "task": [
+          "List inputs and activities using only supplied resources.",
+          "Define outputs that can be counted.",
+          "Define short and longer-term outcomes with indicators.",
+          "State the assumptions linking activities to outcomes.",
+          "Identify what would disprove the model."
+        ],
+        "output": [
+          "A logic model table",
+          "An indicator list with measurement timing",
+          "An assumptions register",
+          "A risks and disconfirming-evidence section",
+          "A list of evidence gaps"
+        ],
+        "rules": [
+          "Do not claim causation without supporting evidence.",
+          "Do not invent target numbers.",
+          "Flag outcome measures that need baseline data."
+        ],
+        "bestUsedWhen": ["A programme needs evaluation design", "A funder asks for a theory of change"]
+      },
+      {
+        "slug": "community-survey-plan",
+        "title": "Community Survey Plan",
+        "useWhen": "Design a short, respectful survey that produces usable answers without leading respondents.",
+        "audience": ["Community manager", "Program manager", "Researcher"],
+        "useCases": ["Research", "Plan & organize"],
+        "placeholders": [
+          { "name": "objective", "description": "The decision the survey should inform" },
+          { "name": "audience", "description": "Who will be invited and how they are reached" },
+          { "name": "constraints", "description": "Length, channels, language and privacy limits" },
+          { "name": "time_horizon", "description": "Fieldwork window" }
+        ],
+        "role": "Act as a survey designer. Favour plain language and questions that can be acted on.",
+        "task": [
+          "Write three to eight questions tied directly to the decision.",
+          "Remove leading or double-barrelled questions.",
+          "Add one open question for context.",
+          "State how each answer will be used.",
+          "Draft an invitation that explains purpose and time required."
+        ],
+        "output": [
+          "A question list with answer types",
+          "A rationale for each question",
+          "An invitation message",
+          "An analysis plan by question",
+          "A privacy and consent checklist"
+        ],
+        "rules": [
+          "Do not collect sensitive data without a stated reason.",
+          "Do not promise anonymity if responses are identifiable.",
+          "Do not ask questions the team will not act on."
+        ],
+        "bestUsedWhen": ["You need community input quickly", "Previous surveys produced unusable answers"]
+      },
+      {
+        "slug": "board-paper",
+        "title": "Board Paper Draft",
+        "useWhen": "Prepare a concise board paper that gives context, options and a clear decision request.",
+        "audience": ["Nonprofit leader", "Executive", "Program manager"],
+        "useCases": ["Write & draft", "Decide & compare"],
+        "placeholders": [
+          { "name": "cause", "description": "Organisation and issue" },
+          { "name": "objective", "description": "The decision the board must make" },
+          { "name": "evidence_or_data", "description": "Verified data and financial context" },
+          { "name": "alternatives", "description": "Options under consideration" },
+          { "name": "constraints", "description": "Legal, financial or reputational limits" },
+          { "name": "time_horizon", "description": "Decision deadline and implementation window" }
+        ],
+        "role": "Act as an experienced board paper writer. Make the decision easy to see and the trade-offs explicit.",
+        "task": [
+          "Open with the decision request and recommended option.",
+          "Provide the minimum context needed to decide.",
+          "Compare options against stated criteria.",
+          "List risks, mitigations and unresolved questions.",
+          "State what happens if the board delays."
+        ],
+        "output": [
+          "A one-page board paper",
+          "An options comparison table",
+          "A risk register",
+          "A recommended resolution in plain language",
+          "An appendix list of supporting documents"
+        ],
+        "rules": [
+          "Do not invent financial figures or legal requirements.",
+          "Do not hide downside cases.",
+          "Flag anything requiring legal or finance review."
+        ],
+        "bestUsedWhen": ["A board decision is due", "Your papers are too long to read"]
+      },
+      {
+        "slug": "impact-report",
+        "title": "Impact Report Structure",
+        "useWhen": "Structure an impact report that separates verified results from stories and aspirations.",
+        "audience": ["Nonprofit leader", "Evaluator", "Fundraising lead"],
+        "useCases": ["Write & draft", "Check & verify"],
+        "placeholders": [
+          { "name": "cause", "description": "Organisation and reporting period" },
+          { "name": "audience", "description": "Readers of the report" },
+          { "name": "evidence_or_data", "description": "Verified outputs, outcomes and methods" },
+          { "name": "objective", "description": "What the report should make clear" },
+          { "name": "constraints", "description": "Length, style and claims to avoid" }
+        ],
+        "role": "Act as an impact reporting editor. Prefer fewer, well-evidenced claims to many weak ones.",
+        "task": [
+          "Group results into outputs, outcomes and longer-term change.",
+          "Attach a data source and method note to each claim.",
+          "Choose one or two stories that illustrate, not prove, the results.",
+          "Create a clearly labelled limitations section.",
+          "List what will be measured differently next period."
+        ],
+        "output": [
+          "A report outline",
+          "A claim-to-evidence table",
+          "A story selection note",
+          "A limitations section draft",
+          "A next-period measurement list"
+        ],
+        "rules": [
+          "Do not invent beneficiary numbers or quotes.",
+          "Do not imply causation from correlation.",
+          "Flag any claim that lacks a traceable source."
+        ],
+        "bestUsedWhen": ["An annual report is due", "You want to avoid inflated impact claims"]
+      },
+      {
+        "slug": "fundraising-campaign-brief",
+        "title": "Fundraising Campaign Brief",
+        "useWhen": "Plan a campaign with one clear ask, a credible goal and a channel plan your team can deliver.",
+        "audience": ["Fundraising lead", "Nonprofit leader", "Marketer"],
+        "useCases": ["Plan & organize", "Write & draft"],
+        "placeholders": [
+          { "name": "cause", "description": "Organisation and campaign purpose" },
+          { "name": "audience", "description": "Donor segments and what motivates them" },
+          { "name": "objective", "description": "Fundraising target and what it will fund" },
+          { "name": "time_horizon", "description": "Campaign dates" },
+          { "name": "constraints", "description": "Team capacity, channels and budget" },
+          { "name": "evidence_or_data", "description": "Past campaign results and donor insight" }
+        ],
+        "role": "Act as a fundraising strategist. Build a realistic brief based only on supplied capacity and evidence.",
+        "task": [
+          "Define one campaign message and one primary ask.",
+          "Break the target into plausible gift scenarios using supplied data.",
+          "Choose a small channel set the team can actually run.",
+          "Draft a timeline with preparation, launch and follow-up.",
+          "List what must be verified before launch."
+        ],
+        "output": [
+          "A one-page campaign brief",
+          "A gift scenario table",
+          "A channel plan with owners",
+          "A campaign timeline",
+          "A pre-launch checklist"
+        ],
+        "rules": [
+          "Do not invent donor numbers or past results.",
+          "Do not assume media budget you were not given.",
+          "Flag compliance or gift-acceptance questions."
+        ],
+        "bestUsedWhen": ["A campaign needs a short brief", "You are trying to do too many channels at once"]
+      },
+      {
+        "slug": "partnership-outreach",
+        "title": "Partnership Outreach Message",
+        "useWhen": "Write a short, specific outreach message proposing a community partnership.",
+        "audience": ["Nonprofit leader", "Community manager", "Fundraising lead"],
+        "useCases": ["Write & draft", "Communicate"],
+        "placeholders": [
+          { "name": "cause", "description": "Your organisation and programme" },
+          { "name": "audience", "description": "The partner and what they care about" },
+          { "name": "objective", "description": "The partnership you are proposing" },
+          { "name": "constraints", "description": "Time, resources and what you cannot offer" },
+          { "name": "context", "description": "Any prior relationship or shared work" }
+        ],
+        "role": "Act as a partnership development writer. Be concrete about the ask and honest about what you bring.",
+        "task": [
+          "Open with a specific reason you are contacting this partner.",
+          "Describe the proposed collaboration in two sentences.",
+          "State what you are asking for and what you offer.",
+          "Add a low-effort next step, such as a short call.",
+          "Cut vague praise and generic flattery."
+        ],
+        "output": [
+          "A short email or message",
+          "An even shorter direct-message version",
+          "A follow-up note if there is no reply",
+          "A list of claims that need verification",
+          "A note on what to prepare before the call"
+        ],
+        "rules": [
+          "Do not claim a relationship that does not exist.",
+          "Do not invent shared metrics or audiences.",
+          "Do not ask for more than one thing in the first message."
+        ],
+        "bestUsedWhen": ["You are approaching a potential partner", "Your outreach emails get no replies"]
+      },
+      {
+        "slug": "volunteer-risk-checklist",
+        "title": "Volunteer Safety Checklist",
+        "useWhen": "Prepare a practical safety and safeguarding checklist for a volunteer-run activity.",
+        "audience": ["Volunteer coordinator", "Nonprofit leader", "Program manager"],
+        "useCases": ["Check & verify", "Plan & organize"],
+        "placeholders": [
+          { "name": "cause", "description": "The activity or event" },
+          { "name": "audience", "description": "Volunteers and people served, including vulnerable groups" },
+          { "name": "geography", "description": "Country or local rules that may apply" },
+          { "name": "constraints", "description": "Site, equipment, staffing and training limits" },
+          { "name": "policy", "description": "Existing safeguarding or safety policy" }
+        ],
+        "role": "Act as a volunteer safety coordinator. Produce a checklist for discussion with a qualified lead, not a legal determination.",
+        "task": [
+          "Identify risk categories relevant to the activity and audience.",
+          "Write concrete checks that volunteers can observe.",
+          "Add escalation steps for incidents and near misses.",
+          "Mark which checks need policy confirmation or training.",
+          "List records that should be kept after the event."
+        ],
+        "output": [
+          "A pre-activity checklist",
+          "A during-activity watch list",
+          "An incident escalation path",
+          "A training and policy gap list",
+          "A post-activity record template"
+        ],
+        "rules": [
+          "Do not state local legal requirements from memory.",
+          "Do not suggest leaving vulnerable people unsupervised.",
+          "Recommend review by a qualified safeguarding lead."
+        ],
+        "bestUsedWhen": ["A volunteer event involves children or vulnerable adults", "You need a safety briefing outline"]
+      }
+    ]
+  }
+]

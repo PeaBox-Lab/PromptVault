@@ -1,18 +1,20 @@
-# PromptVault
+# AI Prompts Library
 
-> **1,000 structured AI prompt templates across 75 categories, stored as Markdown and designed for real work.**
+**by [Peabox Labs](https://peabox.in)**
 
-PromptVault is an open-source, Markdown-first prompt knowledge base for research, software development, business strategy, HR, finance, marketing, analytics, regulated industries, professional operations, and personal productivity.
+> **1,074 structured AI prompt templates across 81 categories, with a fast, filterable web app. Stored as Markdown and designed for real work.**
 
-Instead of hiding prompts inside an application or database, PromptVault stores every prompt as an individual Markdown page. You can browse the library directly on GitHub, clone it for offline use, adapt templates in any text editor, or consume the machine-readable catalog in your own application.
+AI Prompts Library is an open-source, Markdown-first prompt knowledge base for research, software development, business strategy, HR, finance, marketing, analytics, regulated industries, professional operations, everyday life, and personal productivity.
 
-[Browse the prompt catalog](./CATALOG.md) · [Read the user guide](./docs/USER_GUIDE.md) · [View contribution guidelines](./CONTRIBUTING.md) · [See release notes](./RELEASE_NOTES_v0.5.0.md)
+Every prompt lives as an individual Markdown page, so you can still browse the library directly on GitHub, clone it for offline use, adapt templates in any text editor, or consume the machine-readable catalog in your own application. The included web app makes that same library searchable and usable: fill variables in a form, copy or download the finished prompt, and open it in your assistant.
+
+[Run the app locally](#quick-start) · [Browse the prompt catalog](./CATALOG.md) · [Read the user guide](./docs/USER_GUIDE.md) · [Product and competitor review](./docs/PRODUCT_REVIEW.md) · [View contribution guidelines](./CONTRIBUTING.md) · [See release notes](./RELEASE_NOTES_v0.5.0.md)
 
 ---
 
-## Why PromptVault?
+## Why AI Prompts Library?
 
-Most prompt collections are long lists of short instructions with limited context. PromptVault is structured around practical execution. Templates may include:
+Most prompt collections are long lists of short instructions with limited context. AI Prompts Library is structured around practical execution. Templates may include:
 
 - role and domain context;
 - objective and decision to be supported;
@@ -32,22 +34,25 @@ The result is a library that works as both a ready-to-use collection and a refer
 
 ## Library at a glance
 
-- **1,000** individual prompt templates
-- **75** categories
+- **1,074** individual prompt templates
+- **81** categories
 - **1 Markdown page per prompt**
-- **Model-agnostic** templates
-- **Reusable placeholders** using `{{placeholder_name}}`
+- **A local web app** with search, filters, collections, variable forms and saved prompts
+- **Mostly model-agnostic** templates, plus **24 model playbooks** for six assistant families
+- **Model fit metadata** for filtering prompts by Claude, ChatGPT / GPT, Gemini, Perplexity, Grok or open models
+- **Reusable placeholders** using `{{placeholder_name}}` (legacy single-brace variables are normalized in the app catalog)
+- **Derived metadata** for every prompt: audience, use cases, output type, difficulty, estimated time and a structural quality score
 - **Central catalog** for human browsing
 - **JSON catalog** for applications and automation
 - **Research-grade patterns** for evidence, sources, uncertainty, and contradiction handling
 - **Professional safeguards** for high-impact and regulated use cases
-- **No runtime, API key, account, or database required**
+- **No backend, API key, account, or database required**
 
 ---
 
 ## Coverage
 
-PromptVault spans broad functional and industry use cases, including:
+AI Prompts Library spans broad functional and industry use cases, including:
 
 ### Business and leadership
 
@@ -64,6 +69,14 @@ Product management, product discovery, UX research, marketing, sales, customer s
 ### People and organization
 
 HR, HR systems, workforce planning, talent management, organization design, career development, education, knowledge management, and learning.
+
+### Everyday life, visual work and creators
+
+Life admin, household and personal planning, everyday decisions, image and visual design prompts, social media and creator workflows, customer support, and community/nonprofit operations.
+
+### Model playbooks
+
+Short, task-focused prompts shaped around published model capabilities: long-context analysis for Claude, template-faithful documents and spreadsheet work for GPT, multimodal and very-long-context work for Gemini, source-grounded answers for Perplexity, fast live-signal work for Grok, and efficient or offline work with DeepSeek and other open models.
 
 ### Finance and research
 
@@ -91,9 +104,28 @@ promptvault/
 │   ├── deep-research/
 │   ├── healthcare-life-sciences/
 │   ├── enterprise-architecture/
+│   ├── everyday-life/
+│   ├── image-visual-design/
+│   ├── social-media-creator/
+│   ├── customer-support/
+│   ├── community-nonprofit/
+│   ├── model-playbooks/
 │   └── ... 70 more categories
+├── src/                      # React + TypeScript web app
+│   ├── components/
+│   ├── lib/
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── styles.css
+├── scripts/
+│   └── build-catalog.mjs     # Rebuilds app data from Markdown + prompts.json
+├── data/
+│   ├── new-prompts.json      # Source for the 50 added task prompts
+│   └── model-prompts.json    # Source for the 24 model playbooks
+├── public/data/catalog.json  # Generated catalog consumed by the app
 ├── docs/
-│   └── USER_GUIDE.md
+│   ├── USER_GUIDE.md
+│   └── PRODUCT_REVIEW.md
 ├── CATALOG.md
 ├── prompts.json
 ├── GITHUB_METADATA.md
@@ -108,7 +140,36 @@ promptvault/
 
 ## Quick start
 
-### Option 1: Browse on GitHub
+### Option 1: Run the web app (recommended)
+
+Requires Node.js 20.19+ or 22.12+ (Vite 8).
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite (usually `http://localhost:5173`). For a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run build` regenerates `public/data/catalog.json` from the Markdown files and `prompts.json`, type-checks the app and writes static files to `dist/`. The `dist/` folder can be hosted on any static site service; routing uses URL hashes, so no server rewrites are needed.
+
+In the app you can:
+
+- search titles, descriptions, tags and prompt bodies;
+- filter by domain, category, audience, use case, output, AI model, difficulty and collection;
+- sort by relevance, quality, title, newest or shortest;
+- open a prompt, fill its variables in a generated form, then copy, download or open it in an assistant;
+- save favourites, revisit recent prompts, switch between light and dark themes;
+- browse curated collections and the quality report.
+
+Favourites, recents and theme preference stay in your browser. No account or API key is used.
+
+### Option 2: Browse on GitHub
 
 1. Open [CATALOG.md](./CATALOG.md).
 2. Select a category.
@@ -117,14 +178,14 @@ promptvault/
 5. Replace every `{{placeholder}}` with your context.
 6. Paste the completed prompt into your preferred AI assistant.
 
-### Option 2: Download the repository
+### Option 3: Download the repository
 
 1. Select **Code → Download ZIP** on GitHub.
 2. Extract the archive.
 3. Open `CATALOG.md` or `prompts/README.md` in a Markdown editor.
 4. Search the repository using Visual Studio Code, Obsidian, Typora, or another Markdown-capable tool.
 
-### Option 3: Clone with Git
+### Option 4: Clone with Git
 
 ```bash
 git clone https://github.com/<your-github-username>/promptvault.git
@@ -133,7 +194,7 @@ cd promptvault
 
 Replace `<your-github-username>` after publishing the repository.
 
-### Option 4: Search from the command line
+### Option 5: Search from the command line
 
 Search titles and content with `ripgrep`:
 
@@ -181,7 +242,7 @@ Good inputs are specific enough to constrain the response while leaving the mode
 
 ## Recommended prompt workflow
 
-For important tasks, use PromptVault as a workflow rather than a one-shot command.
+For important tasks, use AI Prompts Library as a workflow rather than a one-shot command.
 
 ### 1. Select
 
@@ -276,7 +337,7 @@ Unverified and explain how they can be validated.
 
 ## Working with `prompts.json`
 
-`prompts.json` provides a machine-readable catalog for search tools, websites, desktop applications, agents, and automation workflows.
+`prompts.json` provides a machine-readable catalog for search tools, websites, desktop applications, agents, and automation workflows. `public/data/catalog.json` is the enriched catalog generated from it plus the Markdown files, and is what the web app loads at runtime. Rerun `npm run prepare-data` after editing prompts or generator rules.
 
 A catalog entry follows this general shape:
 
@@ -286,6 +347,8 @@ A catalog entry follows this general shape:
   "title": "Prompt title",
   "category": "Category name",
   "path": "prompts/category/01-prompt-title.md",
+  "models": ["Claude"],
+  "modelNote": "Why this prompt suits that model family",
   "placeholders": [
     "context",
     "objective",
@@ -354,7 +417,7 @@ Never treat a citation-shaped answer as verified evidence. Open the source, conf
 
 ## Professional and high-impact use
 
-PromptVault includes templates touching healthcare, finance, legal work, cybersecurity, public policy, engineering, HR, and other consequential domains.
+AI Prompts Library includes templates touching healthcare, finance, legal work, cybersecurity, public policy, engineering, HR, and other consequential domains.
 
 These templates are intended for:
 
@@ -375,9 +438,11 @@ Do not place secrets, credentials, personal data, medical records, privileged le
 
 ## Supported AI assistants
 
-The prompts are intentionally model-agnostic. They can be adapted for tools such as Microsoft Copilot, ChatGPT, Claude, Gemini, locally hosted models, or application-specific agents.
+Most prompts are intentionally model-agnostic. They can be adapted for tools such as Microsoft Copilot, ChatGPT, Claude, Gemini, locally hosted models, or application-specific agents.
 
-Results will vary by model, enabled tools, context-window limits, access to external sources, and organization-level policies. A prompt requiring current research will only produce source-grounded results when the chosen tool has appropriate search or document access.
+A separate **Model Playbooks** collection contains prompts written for particular capability profiles. Each one carries a `Best with` note explaining why it suits that family, and the app shows it as a model badge with a link to browse similar prompts. These notes are guidelines derived from published model features, **not** head-to-head benchmarks or claims that a prompt was tested in every model or version.
+
+Results will vary by model version, enabled tools, context-window limits, access to external sources, and organization-level policies. A prompt requiring current research will only produce source-grounded results when the chosen tool has appropriate search or document access. Confirm feature availability in your own plan before relying on a capability.
 
 ---
 
@@ -396,42 +461,46 @@ Contributions are welcome. New prompts should:
 - avoid secrets, personal data, fabricated claims, and copyrighted source text;
 - be added to the category index, `CATALOG.md`, and `prompts.json`.
 
+The easiest way to keep every index in sync is to add a Markdown prompt page, run `npm run prepare-data`, and review the regenerated `prompts.json`, `CATALOG.md`, category READMEs and `public/data/catalog.json`.
+
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for the repository contribution process.
 
 ---
 
 ## Roadmap
 
+Delivered in this release: metadata and task classification, difficulty levels, structural quality scores, related prompts, automated catalog generation, a local web interface, favourites, curated collections, model-specific playbooks and a product review.
+
 Potential future improvements include:
 
-- richer metadata and task classification;
-- beginner, intermediate, and advanced difficulty levels;
-- prompt quality scores and automated linting;
-- related-prompt links;
-- example inputs and validated example outputs;
+- validated example inputs and model-tested example outputs;
+- model comparison runs for a focused set of high-use prompts;
+- browser extension that inserts filled prompts into ChatGPT, Claude and Gemini;
+- personal collections, version history and import/export;
 - prompt chains and multi-step workflows;
 - YAML and JSON prompt schemas;
-- automated catalog generation;
-- a local PromptVault desktop or web interface;
-- favorites, collections, version history, and import/export;
-- community review and domain-expert validation.
+- community submissions behind a review queue and domain-expert validation.
+
+See [docs/PRODUCT_REVIEW.md](./docs/PRODUCT_REVIEW.md) for the competitor comparison, gap analysis and full improvement plan.
 
 ---
 
 ## Release
 
-Current release: **v0.5.0 — 1,000 Prompt Library**
+Current release: **v1.0.0 — AI Prompts Library Web App by Peabox Labs**
 
-See [RELEASE_NOTES_v0.5.0.md](./RELEASE_NOTES_v0.5.0.md) and [CHANGELOG.md](./CHANGELOG.md).
+Previous release: [v0.5.0 — 1,000 Prompt Library](./RELEASE_NOTES_v0.5.0.md).
+
+See [CHANGELOG.md](./CHANGELOG.md) for the complete history.
 
 ---
 
 ## License
 
-PromptVault is released under the MIT License. See [LICENSE](./LICENSE).
+AI Prompts Library is released under the MIT License. See [LICENSE](./LICENSE).
 
 ---
 
 ## Acknowledgment
 
-PromptVault is maintained as part of the PeaBox product and open-source experimentation ecosystem.
+AI Prompts Library is built and maintained by [Peabox Labs](https://peabox.in) as part of its open-source product ecosystem.

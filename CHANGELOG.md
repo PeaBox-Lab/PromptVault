@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.0.0
+
+- Rebranded the web app as **AI Prompts Library by Peabox Labs**.
+- Added a Vite + React + TypeScript web app with hash routing for static hosting.
+- Added home, browse, prompt detail, collection and quality report views.
+- Added full-text search and filters for domain, category, audience, use case, output, difficulty, collection and saved prompts, with shareable URL state.
+- Added related prompts, sorting options, curated collections and a prompt quality report.
+- Added a generated variable form with live filling, editable output, copy/download actions and assistant links on every prompt page.
+- Added local favourites, recently viewed prompts and light/dark themes.
+- Added `public/data/catalog.json`, generated from Markdown and `prompts.json` by `npm run prepare-data`, with derived audience, use cases, output type, difficulty, time estimates, quality scores and related prompts.
+- Normalized 270 legacy single-brace placeholders to `{{double_brace}}` in the app catalog.
+- Added 50 task-focused prompts across five new categories: Everyday Life, Image & Visual Design, Social Media & Creator, Customer Support and Community & Nonprofit.
+- Added 24 model playbooks across six assistant families (Claude, ChatGPT / GPT, Gemini, Perplexity, Grok and DeepSeek / open models), bringing the library to 1,074 prompts in 81 categories.
+- Added model-fit metadata, an AI model filter, model badges, a model fit panel with capability guidance, and a curated Model Playbooks collection.
+- Added `docs/PRODUCT_REVIEW.md` with competitor findings, corpus audit and improvement plan.
+
 ## v0.5.0
 
 - Expanded PromptVault to exactly 1,000 prompts.
